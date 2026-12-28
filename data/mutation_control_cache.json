@@ -1,0 +1,90 @@
+{
+  "amn_convention_map.py": {
+    "hash": "a1ee2eebcfe7bce5",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "amn_shift_dictionary.py": {
+    "hash": "8a81c647ab3b70a9",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "bc_scheme_check.py": {
+    "hash": "643ce03c40fc6ec6",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "claims_check.py": {
+    "hash": "53f56109b4fb3fd8",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "cn_epsilon_regulator.py": {
+    "hash": "67c5538ce82a6bd9",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "covariant_bc.py": {
+    "hash": "fb5f5e3aa6b19c7d",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "dtl_normalization.py": {
+    "hash": "db922f7f1d28d86e",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "dtls_window_check.py": {
+    "hash": "188891e6073a6bbc",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "external_sources.py": {
+    "hash": "a8360f4a95319c01",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "final_battery.py": {
+    "hash": "11a04b4809ffa328",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "general_alpha.py": {
+    "hash": "43174d7dc27137b2",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "indep_check.py": {
+    "hash": "3f8cfff5b4dccdf1",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "lambda_ensemble.py": {
+    "hash": "46d3909ea169fa1f",
+    "marker": "ALL CHECKS PASSED"
+  },
+  "limits_check.py": {
+    "hash": "544cbed9d703f649",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "mc_predictions.py": {
+    "hash": "774b298e0ef1fd1e",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "pert_derive.py": {
+    "hash": "31fe0f81a3eaa017",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "pert_eq26_final.py": {
+    "hash": "251dfdf79e78d328",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "pl_flow_general.py": {
+    "hash": "ce38fedf0c6b2591",
+    "marker": null
+  },
+  "series_audit.py": {
+    "hash": "29bd1fb7a27f9374",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "two_param_scan.py": {
+    "hash": "d68a89da058063cd",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "two_sided_robin.py": {
+    "hash": "7a752c85bc4e8f60",
+    "marker": "ASSERTIONS PASSED"
+  },
+  "unique_crossing.py": {
+    "hash": "a29daaf7c8e2ad5a",
+    "marker": "ASSERTIONS PASSED"
+  }
+}

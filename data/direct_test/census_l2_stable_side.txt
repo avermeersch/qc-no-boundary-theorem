@@ -1,0 +1,75 @@
+
+r = 0.55000 (u = -0.10), l = 2
+  state           c_l at saddle   zeros in box   crossed   excess Re F of the crossed ones        nearest zero to the real axis
+  Dirichlet         -350.47         5            1        -0.16                                  3.080-0.057i
+  fixed b=0.01      -185.94         6            0        -                                      3.227+0.034i
+  fixed b=0.025     -116.38         7            0        -                                      3.360-0.082i
+  fixed b=0.05       -82.12         7            0        -                                      3.362-0.154i
+  fixed b=0.1        -62.02         7            0        -                                      3.356-0.188i
+  fixed b=0.3        -47.36         7            0        -                                      2.559+0.156i
+  fixed b=1          -41.97         7            0        -                                      2.553+0.143i
+  fixed b=3          -40.40         7            0        -                                      2.551+0.139i
+  fixed b=10         -39.85         7            0        -                                      2.550+0.138i
+  vacuum g=0.3      -238.33         5            0        -                                      3.127+0.009i
+  vacuum g=1        -138.13         5            0        -                                      3.419+0.088i
+  vacuum g=3         -79.09         6            0        -                                      3.385-0.171i
+
+r = 0.60000 (u = -0.20), l = 2
+  state           c_l at saddle   zeros in box   crossed   excess Re F of the crossed ones        nearest zero to the real axis
+  Dirichlet         -242.33         4            1        -0.14                                  3.111-0.088i
+  fixed b=0.01      -162.92         6            1        -1.77                                  3.268-0.012i
+  fixed b=0.025     -125.20         6            0        -                                      3.383-0.127i
+  fixed b=0.05      -103.66         7            0        -                                      3.386-0.193i
+  fixed b=0.1        -89.80         7            0        -                                      2.604+0.182i
+  fixed b=0.3        -79.03         5            0        -                                      2.587+0.145i
+  fixed b=1          -74.91         5            0        -                                      2.581+0.132i
+  fixed b=3          -73.70         6            0        -                                      2.580+0.128i
+  fixed b=10         -73.27         6            0        -                                      2.579+0.127i
+  vacuum g=0.3      -186.74         4            1        -0.26                                  3.159-0.025i
+  vacuum g=1        -136.49         4            0        -                                      3.440+0.053i
+  vacuum g=3        -100.91         5            0        -                                      3.413-0.208i
+
+r = 0.80000 (u = -0.60), l = 2
+  state           c_l at saddle   zeros in box   crossed   excess Re F of the crossed ones        nearest zero to the real axis
+  Dirichlet         -137.48         4            1        +1.01                                  3.200-0.210i
+  fixed b=0.01      -134.55         5            1        -2.21                                  3.371-0.185i
+  fixed b=0.025     -132.44         5            1        -4.20                                  2.758+0.285i
+  fixed b=0.05      -130.85         5            1        -4.13                                  2.716+0.182i
+  fixed b=0.1       -129.61         5            1        -3.97                                  2.694+0.131i
+  fixed b=0.3       -128.48         5            1        -3.84                                  2.680+0.097i
+  fixed b=1         -128.01         5            1        -3.79                                  2.675+0.085i
+  fixed b=3         -127.87         5            1        -3.77                                  2.674+0.082i
+  fixed b=10        -127.82         5            1        -3.77                                  2.673+0.081i
+  vacuum g=0.3      -134.89         4            1        +0.82                                  3.252-0.153i
+  vacuum g=1        -132.16         3            1        -5.71                                  3.502-0.085i
+  vacuum g=3        -129.88         6            1        -4.94                                  2.747+0.281i
+
+r = 0.90000 (u = -0.80), l = 2
+  state           c_l at saddle   zeros in box   crossed   excess Re F of the crossed ones        nearest zero to the real axis
+  Dirichlet         -132.18         3            1        +1.86                                  3.227-0.266i
+  fixed b=0.01      -131.99         4            1        -2.06                                  3.398-0.263i
+  fixed b=0.025     -131.82         4            1        -4.07                                  2.789+0.254i
+  fixed b=0.05      -131.66         4            1        -4.12                                  2.750+0.154i
+  fixed b=0.1       -131.51         4            1        -4.03                                  2.731+0.106i
+  fixed b=0.3       -131.36         4            1        -3.93                                  2.717+0.073i
+  fixed b=1         -131.29         4            1        -3.90                                  2.713+0.061i
+  fixed b=3         -131.27         4            1        -3.89                                  2.711+0.058i
+  fixed b=10        -131.26         4            1        -3.88                                  2.711+0.057i
+  vacuum g=0.3      -131.92         3            1        +1.56                                  3.281-0.213i
+  vacuum g=1        -131.66         3            1        -5.41                                  3.520-0.150i
+  vacuum g=3        -131.45         3            1        -5.17                                  2.797+0.262i
+
+r = 0.98000 (u = -0.96), l = 2
+  state           c_l at saddle   zeros in box   crossed   excess Re F of the crossed ones        nearest zero to the real axis
+  Dirichlet         -131.60         2            1        +2.45                                  3.243-0.309i
+  fixed b=0.01      -131.60         6            1        -1.96                                  3.410-0.321i
+  fixed b=0.025     -131.60         4            1        -3.97                                  2.812+0.230i
+  fixed b=0.05      -131.60         4            1        -4.10                                  2.775+0.133i
+  fixed b=0.1       -131.60         4            1        -4.05                                  2.756+0.085i
+  fixed b=0.3       -131.59         4            1        -3.98                                  2.744+0.053i
+  fixed b=1         -131.59         4            1        -3.96                                  2.739+0.042i
+  fixed b=3         -131.59         4            1        -3.95                                  2.738+0.039i
+  fixed b=10        -131.59         4            1        -3.94                                  2.737+0.038i
+  vacuum g=0.3      -131.60         3            1        +2.03                                  3.298-0.258i
+  vacuum g=1        -131.60         2            1        -5.28                                  3.530-0.200i
+  vacuum g=3        -131.59         3            1        -5.34                                  2.833+0.245i

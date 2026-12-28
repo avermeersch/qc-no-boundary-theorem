@@ -1,0 +1,54 @@
+r=0.5 (V): D_est[n=24]=-9.86732+1.14859e-05j  D_est[n=29]=-9.86803+7.81043e-06j  D_pred=-9.8696+0j  (-8pi^2 w^3=-9.8696)
+r=0.8 (V): D_est[n=24]=-0.631508+4.70461e-08j  D_est[n=29]=-0.631554+3.19915e-08j  D_pred=-0.631655+0j  (-8pi^2 w^3=-0.631655)
+r=1.2 (HH): D_est[n=24]=-0.631508+4.70461e-08j  D_est[n=29]=-0.631554+3.19915e-08j  D_pred=-0.631655+0j  (-8pi^2 w^3=0.631655)
+r=1.5 (HH): D_est[n=24]=-9.86732+1.14859e-05j  D_est[n=29]=-9.86803+7.81043e-06j  D_pred=-9.8696+0j  (-8pi^2 w^3=9.8696)
+convergence check (r=0.5, l=2): K=3000 vs 6000 vs 12000:
+   K=3000: y(1)=0.01+0j  c=-0
+   K=6000: y(1)=0.01+0j  c=-0
+   K=12000: y(1)=0.01+0j  c=-0
+
+HH side (r>1, background beta-independent) - c_l and DTL scaling -l(l+1)(l+2)/2:
+   l=2: c=-131.595   c/[pi^2 l(l+1)(l+2)/2] = -1.111111
+   l=3: c=-236.871   c/[pi^2 l(l+1)(l+2)/2] = -0.800000
+   l=5: c=-460.582   c/[pi^2 l(l+1)(l+2)/2] = -0.444444
+   l=10: c=-1002.14   c/[pi^2 l(l+1)(l+2)/2] = -0.153846
+
+Dirichlet endpoint r=0 (FLT tunneling saddle):
+   l=2: c=131.595   c/[pi^2 l(l+1)(l+2)/2] = 1.111111
+   l=3: c=236.871   c/[pi^2 l(l+1)(l+2)/2] = 0.800000
+   l=5: c=460.582   c/[pi^2 l(l+1)(l+2)/2] = 0.444444
+
+large-qf check (HH side, qf=1000) vs -pi^2 l(l+1)(l+2)/2:
+   l=2: c/[pi^2 l(l+1)(l+2)/2] = -1.984127
+   l=3: c/[pi^2 l(l+1)(l+2)/2] = -1.970443
+
+antisymmetry c(1-r) = -c(r) (l=3, qf=10):
+   r=0.2: c=234.98903   c(1-r)=-234.98903   sum=0.00e+00
+   r=0.35: c=202.85821   c(1-r)=-202.85821   sum=0.00e+00
+
+mpmath odefun cross-check (r=0.3, l=2, qf=10):
+   numpy RK4: 159.1892381   mpmath: 159.1892381
+{'r': 0.02, 'c2': np.float64(131.5988), 'absy2': np.float64(0.1363), 'c3': np.float64(236.8704), 'absy3': np.float64(0.6703), 'c5': np.float64(460.5815), 'absy5': np.float64(20.8718), 'c10': np.float64(1002.1444), 'absy10': np.float64(188957.0671)}
+{'r': 0.05, 'c2': np.float64(131.6614), 'absy2': np.float64(0.1285), 'c3': np.float64(236.8662), 'absy3': np.float64(0.3899), 'c5': np.float64(460.5815), 'absy5': np.float64(4.6718), 'c10': np.float64(1002.1444), 'absy10': np.float64(3936.6774)}
+{'r': 0.1, 'c2': np.float64(132.1795), 'absy2': np.float64(0.1152), 'c3': np.float64(236.789), 'absy3': np.float64(0.2376), 'c5': np.float64(460.5817), 'absy5': np.float64(1.332), 'c10': np.float64(1002.1444), 'absy10': np.float64(171.6789)}
+{'r': 0.15, 'c2': np.float64(133.7882), 'absy2': np.float64(0.1017), 'c3': np.float64(236.3784), 'absy3': np.float64(0.1652), 'c5': np.float64(460.5842), 'absy5': np.float64(0.5759), 'c10': np.float64(1002.1444), 'absy10': np.float64(23.1329)}
+{'r': 0.2, 'c2': np.float64(137.4788), 'absy2': np.float64(0.0878), 'c3': np.float64(234.989), 'absy3': np.float64(0.1204), 'c5': np.float64(460.6023), 'absy5': np.float64(0.2921), 'c10': np.float64(1002.1443), 'absy10': np.float64(4.8681)}
+{'r': 0.3, 'c2': np.float64(159.1892), 'absy2': np.float64(0.0596), 'c3': np.float64(222.3005), 'absy3': np.float64(0.0678), 'c5': np.float64(461.0305), 'absy5': np.float64(0.0914), 'c10': np.float64(1002.098), 'absy10': np.float64(0.3891)}
+{'r': 0.4, 'c2': np.float64(242.3347), 'absy2': np.float64(0.0312), 'c3': np.float64(163.9261), 'absy3': np.float64(0.0413), 'c5': np.float64(459.0165), 'absy5': np.float64(0.0308), 'c10': np.float64(996.1109), 'absy10': np.float64(0.043)}
+{'r': 0.5, 'c2': np.float64(-0.0), 'absy2': np.float64(0.01), 'c3': np.float64(-0.0), 'absy3': np.float64(0.0329), 'c5': np.float64(0.0), 'absy5': np.float64(0.0137), 'c10': np.float64(0.0), 'absy10': np.float64(0.0079)}
+{'r': 0.6, 'c2': np.float64(-242.3347), 'absy2': np.float64(0.0312), 'c3': np.float64(-163.9261), 'absy3': np.float64(0.0413), 'c5': np.float64(-459.0165), 'absy5': np.float64(0.0308), 'c10': np.float64(-996.1109), 'absy10': np.float64(0.043)}
+{'r': 0.7, 'c2': np.float64(-159.1892), 'absy2': np.float64(0.0596), 'c3': np.float64(-222.3005), 'absy3': np.float64(0.0678), 'c5': np.float64(-461.0305), 'absy5': np.float64(0.0914), 'c10': np.float64(-1002.098), 'absy10': np.float64(0.3891)}
+{'r': 0.8, 'c2': np.float64(-137.4788), 'absy2': np.float64(0.0878), 'c3': np.float64(-234.989), 'absy3': np.float64(0.1204), 'c5': np.float64(-460.6023), 'absy5': np.float64(0.2921), 'c10': np.float64(-1002.1443), 'absy10': np.float64(4.8681)}
+{'r': 0.85, 'c2': np.float64(-133.7882), 'absy2': np.float64(0.1017), 'c3': np.float64(-236.3784), 'absy3': np.float64(0.1652), 'c5': np.float64(-460.5842), 'absy5': np.float64(0.5759), 'c10': np.float64(-1002.1444), 'absy10': np.float64(23.1329)}
+{'r': 0.9, 'c2': np.float64(-132.1795), 'absy2': np.float64(0.1152), 'c3': np.float64(-236.789), 'absy3': np.float64(0.2376), 'c5': np.float64(-460.5817), 'absy5': np.float64(1.332), 'c10': np.float64(-1002.1444), 'absy10': np.float64(171.6789)}
+{'r': 0.95, 'c2': np.float64(-131.6614), 'absy2': np.float64(0.1285), 'c3': np.float64(-236.8662), 'absy3': np.float64(0.3899), 'c5': np.float64(-460.5815), 'absy5': np.float64(4.6718), 'c10': np.float64(-1002.1444), 'absy10': np.float64(3936.6774)}
+{'r': 0.98, 'c2': np.float64(-131.5988), 'absy2': np.float64(0.1363), 'c3': np.float64(-236.8704), 'absy3': np.float64(0.6703), 'c5': np.float64(-460.5815), 'absy5': np.float64(20.8718), 'c10': np.float64(-1002.1444), 'absy10': np.float64(188957.0671)}
+{'r': 0.995, 'c2': np.float64(-131.5948), 'absy2': np.float64(0.1401), 'c3': np.float64(-236.8705), 'absy3': np.float64(1.3956), 'c5': np.float64(-460.5815), 'absy5': np.float64(177.201), 'c10': np.float64(-1002.1444), 'absy10': np.float64(53481787.6401)}
+{'r': 1.05, 'c2': np.float64(-131.5947), 'absy2': np.float64(1.8524), 'c3': np.float64(-236.8705), 'absy3': np.float64(2.7698), 'c5': np.float64(-460.5815), 'absy5': np.float64(0.6083), 'c10': np.float64(-1002.1444), 'absy10': np.float64(0.0002)}
+{'r': 1.2, 'c2': np.float64(-131.5947), 'absy2': np.float64(1.8524), 'c3': np.float64(-236.8705), 'absy3': np.float64(2.7698), 'c5': np.float64(-460.5815), 'absy5': np.float64(0.6083), 'c10': np.float64(-1002.1444), 'absy10': np.float64(0.0002)}
+{'r': 1.5, 'c2': np.float64(-131.5947), 'absy2': np.float64(1.8524), 'c3': np.float64(-236.8705), 'absy3': np.float64(2.7698), 'c5': np.float64(-460.5815), 'absy5': np.float64(0.6083), 'c10': np.float64(-1002.1444), 'absy10': np.float64(0.0002)}
+
+GY scaling as r->1- : |y(1)| vs eps=4r(1-r)  (expect power law):
+   l=2: local exponents -0.0203, -0.0049   (candidates: -l/2=-1.0, others)
+   l=3: local exponents -0.5349, -0.5085   (candidates: -l/2=-1.5, others)
+   l=5: local exponents -1.5600, -1.5147   (candidates: -l/2=-2.5, others)

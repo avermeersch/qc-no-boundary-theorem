@@ -1,0 +1,21 @@
+# macOS / Python
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+
+# mutation-testing scratch files
+verification/tmp*.py
+
+# LaTeX build byproducts
+*.aux
+*.bbl
+*.blg
+*Notes.bib
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.tmp

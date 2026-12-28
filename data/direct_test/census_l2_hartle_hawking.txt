@@ -1,0 +1,33 @@
+
+r = 1.20000 (u = -1.00), l = 2
+  state           c_l at saddle   zeros in box   crossed   excess Re F of the crossed ones        nearest zero to the real axis
+  Dirichlet         -131.59         2            1        +2.90                                  3.264-0.414i
+  fixed b=0.01      -131.59         4            1        -2.48                                  3.417-0.458i
+  fixed b=0.025     -131.59         4            1        -4.44                                  2.862+0.166i
+  fixed b=0.05      -131.59         4            1        -4.68                                  2.830+0.075i
+  fixed b=0.1       -131.59         3            1        -4.70                                  2.813+0.030i
+  fixed b=0.3       -131.59         3            2        +31.43, -4.68                          2.802-0.000i
+  fixed b=1         -131.59         3            2        +30.61, -4.67                          2.798-0.011i
+  fixed b=3         -131.59         3            2        +30.37, -4.67                          2.797-0.014i
+  fixed b=10        -131.59         2            2        +30.29, -4.67                          2.796-0.015i
+  vacuum g=0.3      -131.59         2            1        +2.13                                  3.320-0.370i
+  vacuum g=1        -131.59         2            1        -6.05                                  3.537-0.325i
+  vacuum g=3        -131.59         2            1        -6.42                                  2.918+0.196i
+
+r = 2.00000 (u = -1.00), l = 2
+  state           c_l at saddle   zeros in box   crossed   excess Re F of the crossed ones        nearest zero to the real axis
+  Dirichlet         -131.58         1            1        +0.77                                  3.213-0.641i
+  fixed b=0.01      -131.58         3            1        -4.38                                  3.000+0.217i
+  fixed b=0.025     -131.58         3            2        +58.73, -5.62                          2.951-0.025i
+  fixed b=0.05      -131.58         3            2        +50.93, -5.79                          2.927-0.104i
+  fixed b=0.1       -131.58         3            2        +47.24, -5.79                          2.915-0.143i
+  fixed b=0.3       -131.58         2            2        +44.83, -5.76                          2.906-0.169i
+  fixed b=1         -131.58         2            2        +44.00, -5.75                          2.903-0.178i
+  fixed b=3         -131.58         3            2        +43.76, -5.74                          2.902-0.181i
+  fixed b=10        -131.58         3            3        +43.68, -0.00, -5.74                   2.901-0.181i
+  vacuum g=0.3      -131.58         1            1        -0.95                                  3.264-0.618i
+  vacuum g=1        -131.58         1            1        -10.41                                 3.431-0.610i
+  vacuum g=3        -131.58         2            1        -7.89                                  3.094+0.003i
+../../.venv/bin/python census.py 1.2,2.0 2  1629.08s user 2.20s system 99% cpu 27:13.12 total
+
+[exited with code 0]

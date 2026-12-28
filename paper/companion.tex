@@ -1,0 +1,1371 @@
+% ============================================================================
+%  Saddle-point stability and one-loop obstructions in Lorentzian quantum cosmology
+%  Physical Review D format (revtex4-2). Figures live in ../figs_pub/.
+% ============================================================================
+\documentclass[aps,prd,onecolumn,nofootinbib,superscriptaddress,floatfix,11pt]{revtex4-2}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\graphicspath{{../figs_pub/}{figs_pub/}{./}}
+
+\newcommand{\bt}{\tilde\beta}
+\newcommand{\btc}{\tilde\beta_c}
+\newcommand{\Ree}{\mathrm{Re}}
+\newcommand{\Imm}{\mathrm{Im}}
+\newcommand{\Ai}{\mathrm{Ai}}
+\newcommand{\Bi}{\mathrm{Bi}}
+\newcommand{\Seff}{S_{\rm eff}}
+\newcommand{\SD}{S_{\rm D}}
+
+\begin{document}
+
+\title{Saddle-point stability and one-loop obstructions in Lorentzian quantum cosmology}
+
+\author{Aaron Vermeersch}
+\email{aaron.vermeersch@egen.ai}
+\affiliation{Egen AI, Chicago, IL, USA}
+
+\begin{abstract}
+In the Lorentzian path integral for a closed de~Sitter universe, Dirichlet initial data select
+the tunneling saddle with unstable perturbations, whereas wide Robin data select the
+Hartle--Hawking saddles with stable perturbations. We find exactly when the saddle's
+perturbations are stable, and prove that at high multipole the same saddle does not control
+the one-loop integral. The contributing saddles form a one-parameter family of complex
+de~Sitter geometries labelled by $u=\Imm\bar N$, on which $u\to-u$ acts as complex conjugation.
+At the saddle-point level, both the $\Lambda$-derivative of $\ln|\Psi|$ and (for $\phi(0)=0$
+or real mode Robin data) the fluctuation exponents $c_\ell$ are odd in $u$: tensor modes,
+Bianchi~IX anisotropies, and massive scalars are unstable with tunneling weight for $u>0$ and
+stable with no-boundary weight for $u<0$, switching at the real bounce $u=0$ whenever
+$|u|\le1$, on both half-line and full-line contours. An exact formula for $c_\ell(u)$ for
+arbitrary linear initial data proves that normalizable Gaussian states stay stable throughout
+$-1<u<0$ (and at $u=0$ for non-vanishing damping) and that stability for $a=-1$ begins at
+$r=1/2$ without a Hartle--Hawking saddle. Beyond the saddle, deforming the lapse contour
+crosses complex-$N$ zeros of the fluctuation determinants: although the quadrupole passes at
+every width tested for the mode vacuum, we prove that for $a<0$, $0<|u|\le1$, and every
+untuned initial state, sufficiently high multipoles enclose dominant zeros whose excess
+approaches an exact positive limit on both contours.
+\end{abstract}
+
+\maketitle
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ============================================================================
+
+For more than forty years, two competing proposals have dominated the study of the wave
+function of a closed universe with a positive cosmological constant: the no-boundary state of
+Hartle and Hawking \cite{HartleHawking1983} and the tunneling state of Vilenkin
+\cite{Vilenkin1982,Vilenkin1984}. Working in natural units where $8\pi G$ and Planck's constant
+are set to one, they carry opposite leading semiclassical weights, $e^{+12\pi^2/\Lambda}$ and
+$e^{-12\pi^2/\Lambda}$ respectively, and make opposite predictions for the probability of an
+inflationary beginning. Feldbrugge, Lehners and Turok \cite{FLT2017} reframed the problem in
+Lorentzian signature using Picard--Lefschetz theory \cite{Witten2010}, showing that Dirichlet
+initial data ($q(0)=0$) select the tunneling saddle with unstable tensor perturbations
+\cite{FLTnosmooth,FLTinconsistencies} (see also \cite{Matsui2024}, and
+\cite{DiazDorronsoro2017,DiazDorronsoro2018,Janssen2019} for a different perspective). Di~Tucci
+and Lehners \cite{DTL2019,DTLS2019} showed that replacing Dirichlet by Robin initial data turns
+the initial state into a Gaussian wave packet whose width selects between tunneling and
+Hartle--Hawking saddles \cite{AMN2023,AMN2024GB,AMN2025degen,ChouNishimura2025,HMOT2024,AMN2024oneloop}.
+
+In this paper we answer two sharp questions across the entire Robin family: \emph{we find
+exactly when the saddle's perturbations are stable, and prove that at high multipole the same
+saddle does not control the one-loop integral.} Specifically, our two main results are:
+
+\begin{enumerate}
+\item \emph{Exact saddle-point stability criterion (section~\ref{sec:oneloop},
+proposition~1).} The contributing saddle sits at $\bar N = s_f + iu$ ($s_f=\sqrt{q_f-1}$),
+where $u=\Imm\bar N$ labels a one-parameter family of complex de~Sitter geometries on which
+$u\to-u$ acts as complex conjugation. We derive an exact closed-form expression
+\eqref{eq:generalT}--\eqref{eq:rhogeneral} for the fluctuation exponent $c_\ell(u)$ for every
+$\ell\ge2$, $q_f>1$, $|u|<1$, and arbitrary linear initial perturbation data $(\kappa,1)$. It
+yields an elementary proof that for $|u|\le1$ ($\bar q(0)=1-u^2\ge0$, covering all widths for
+$-1\le a\le1$ and the primary branch $r<r_-$ for $a<-1$), the $\Lambda$-derivative of
+$\ln|\Psi|$ at fixed physical boundary data and all fluctuation exponents share the sign of $u$:
+no-boundary weight and all-mode stability occupy $-1\le u<0$, switching at the real bounce
+$u=0$ (so stability for $a=-1$ starts at $r=1/2$, not at the Hartle--Hawking transition
+$r=1$). Normalizable Gaussian and vacuum initial states stabilize only finitely many multipoles at any
+fixed $u>0$ and remain strictly stable (with non-vanishing determinant $y_\ell(1)\neq0$)
+throughout $-1<u\le0$, on both half-line and full-line lapse contours.
+
+\item \emph{High-multipole one-loop obstruction (section~\ref{sec:zeros}, proposition~2).}
+The criterion above is a saddle-point statement. Deforming the defining lapse contour onto the
+steepest-descent thimble $\mathcal J(\bar N)$ sweeps across complex-$N$ zeros of the off-shell
+fluctuation determinants $y_\kappa(1;N)$. For any $a<0$ and admissible width with $0<|u|\le1$
+(both $1/2<r<1$ and the Hartle--Hawking branch $r>1$), we prove that every enclosed zero obeys
+the strict universal upper bound $\Ree F(N_b)-\Ree F(\bar N)<2\pi^2u^2(3r+2u)$, where
+$F(N)\equiv i\Seff(N)$. Moreover, for every untuned initial state satisfying
+$|\ln\tau_0|=o(\ell)$ uniformly away from $N_0=\sqrt{q_f+2ar}$ (including Dirichlet,
+fixed-width, and vacuum states), sufficiently high multipoles enclose simple zeros whose excess
+converges to the exact limit $2\pi^2u^2(3r+2u)>0$ on both half-line and full-line contours.
+Already at low multipoles ($\ell=3,5$), the mode vacuum ($\gamma=1$) encloses dominant zeros
+at the tested widths $r=0.90$, $1.2$, and $2.0$.
+\end{enumerate}
+
+While the real bounce at $r=1/2$, qualitative Wick-rotation arguments, a large-$q_f$ numerical
+sign change, and real-lapse perturbation singularities have appeared separately in prior work,
+what is new here is the exact conjugation criterion and exact single-line formula
+\eqref{eq:generalT}--\eqref{eq:rhogeneral}, the elementary proof of stability throughout
+$-1\le u\le0$ (and massive-scalar uniqueness), and proposition~2's universal bound and exact
+large-$\ell$ limit for complex-$N$ determinant zeros. We work throughout in minisuperspace with
+quadratic perturbations; section~\ref{sec:discussion} places these results in the context of
+the Robin family and prior literature and discusses open questions. Conventions, the action
+reduction, the massive-scalar proof, width bounds, and a brief summary of numerical methods
+appear in appendices~\ref{app:conventions}--\ref{app:numerics}.
+
+% ============================================================================
+\section{The saddles and the variable \texorpdfstring{$u$}{u}}
+\label{sec:family}
+% ============================================================================
+
+\subsection{Action, contour and boundary data}
+\label{sec:action}
+
+Consider a closed Friedmann--Robertson--Walker universe with positive cosmological constant
+$\Lambda = 3H^2$ and metric $ds^2 = -(N^2/q)\,dt^2 + q\,d\Omega_3^2$, where $q(t)$ is the
+squared scale factor, $N$ is the lapse, $t\in[0,1]$, and $d\Omega_3^2$ is the unit three-sphere
+of volume $V_3 = 2\pi^2$. In the gauge $\dot N = 0$, the Einstein--Hilbert action plus its
+Gibbons--Hawking--York boundary term is quadratic in $q$ (appendix~\ref{app:derivations}),
+\begin{equation}
+S[q,N] = 6\pi^2\int_0^1 dt\left\{-\frac{\dot q^2}{4N} + N\big(1 - H^2 q\big)\right\}
+\label{eq:action}
+\end{equation}
+Rescaling $q \to q/H^2$ and $N \to N/H^2$ pulls $1/H^2$ out as an overall prefactor, so the
+path-integral weight becomes $e^{iS/\hbar}$ with
+\begin{equation}
+\hbar \;\equiv\; H^2 \;=\; \Lambda/3
+\label{eq:hbar}
+\end{equation}
+Throughout this paper we work in these rescaled variables unless stated otherwise
+(appendix~\ref{app:conventions} gives conversions to physical units). The equation of motion is
+$\ddot q = 2N^2$, and the de~Sitter throat lies at $q=1$.
+
+Integrating the lapse over the positive real axis, as causality requires
+\cite{Teitelboim1983,FLT2017,HMOT2024,ChouNishimura2025}, yields a Green's function of the
+Wheeler--DeWitt operator. At the final boundary we impose $q(1) = q_f > 1$. At the initial
+boundary we follow \cite{DTL2019} and add
+\begin{equation}
+S_B = \alpha\,q_0 + \frac{q_0^2}{2\beta}, \qquad q_0 \equiv q(0)
+\label{eq:SB}
+\end{equation}
+integrating over $q_0$. Varying $q_0$ imposes the Robin condition
+$3\pi^2\dot q(0)/N + \alpha + q_0/\beta = 0$, interpolating between Dirichlet ($q_0=0$) as
+$\beta\to0$ and Neumann as $\beta\to\infty$. We parametrize the boundary data by
+\begin{equation}
+\alpha = 6\pi^2 i\,a, \qquad \beta = -i\bt, \qquad a\in\mathbb R,\quad \bt\in\mathbb R_+,
+\qquad r \;\equiv\; 3\pi^2\bt
+\label{eq:nbdata}
+\end{equation}
+With imaginary $\alpha$ and $\beta$, $e^{iS_B/\hbar}$ is a real Gaussian wave packet in $q_0$
+of width set by $\bt$, zero mean momentum, and centre $q_0=-2ar$ \cite{DTLS2019}. The choice
+$a=-1$ of \cite{DTL2019,DTLS2019,ChouNishimura2025} is the \emph{no-boundary coefficient}: for
+$a=-1$, the Hartle--Hawking saddle satisfies $q_0=0$ for every $\bt$, and $r$ is the width in
+units of the critical width $\btc=1/3\pi^2$.
+
+\subsection{Reduction to Dirichlet form and exact wave function}
+\label{sec:reduction}
+\label{sec:exactwf}
+
+Because both bulk and boundary actions are quadratic, integrating over $q(t)$ and $q_0$ is exact
+(appendix~\ref{app:derivations}), leaving the lapse integral
+\begin{equation}
+\Psi \;=\; \int_0^\infty \frac{dN}{\sqrt{N - 3\pi^2\beta}}\;e^{\,i\Seff(N)/\hbar}
+\label{eq:lapseintegral}
+\end{equation}
+up to an $N$-independent normalization, with
+\begin{equation}
+\Seff(N) = \frac{\begin{aligned}[b]&\pi^2\{N^4 - 6N^2(q_f-2) - 3q_f^2\}\\
+  &\quad{}- \beta\{6\pi^2\alpha(q_f-N^2) + 12\pi^4N(N^2-3q_f+3) + \alpha^2 N\}\end{aligned}}{2(N - 3\pi^2\beta)}
+\label{eq:Seff}
+\end{equation}
+Defining the shifted lapse and effective initial size (generalizing
+\cite{ChouNishimura2025,DTLS2019} to arbitrary $a$),
+\begin{equation}
+X \;\equiv\; N - 3\pi^2\beta \;=\; N + ir, \qquad
+A \;\equiv\; 9\pi^4\beta^2 - \alpha\beta \;=\; -r\,(r+2a)
+\label{eq:XA}
+\end{equation}
+gives the exact identity
+\begin{equation}
+\Seff(N) \;=\; \SD\big(X;\,A,\,q_f\big) \;+\; C
+\label{eq:mapping}
+\end{equation}
+where
+\begin{equation}
+\SD(X;q_i,q_f) \;=\; \pi^2\left\{\frac{X^3}{2} - 3X\big(q_f+q_i-2\big)
+  - \frac{3\big(q_f-q_i\big)^2}{2X}\right\}
+\label{eq:SDdef}
+\end{equation}
+and $C$ is independent of $N$ (agreeing with
+\cite[Eq.~(40)]{AMN2025degen} at $a=-1$),
+\begin{equation}
+C \;=\; \frac{\beta}{2}\left(36\pi^4 - \alpha^2 + 36\pi^4\alpha\beta - 216\pi^8\beta^2\right)
+\;=\; -2\pi^2 i\,r\left(3a^2 + 6ar + 2r^2 + 3\right)
+\label{eq:constant}
+\end{equation}
+As a function of $r>0$, $A(r)=-r(r+2a)$ satisfies
+\begin{equation}
+\sup_{r>0} A \;=\;
+\begin{cases} a^2, & a<0,\\[2pt] 0, & a\ge0\end{cases}
+\label{eq:Amax}
+\end{equation}
+so $a=-1$ is the unique coefficient whose effective initial size just touches the throat $A=1$
+(at $r=1$).
+
+In rescaled variables the Wheeler--DeWitt equation is Airy's equation with argument
+\begin{equation}
+z(q) \;\equiv\; k^{2/3}\,(1-q), \qquad k \;\equiv\; \frac{6\pi^2}{\hbar}
+\label{eq:zdef}
+\end{equation}
+Using the half-line Dirichlet propagator of \cite[Eq.~(85)]{FLT2017} for $q_i<q_f$,
+\begin{equation}
+G_{\rm D}(q_i,q_f) \;\equiv\; \int_0^\infty \frac{dX}{\sqrt X}\,e^{\,i\SD(X;q_i,q_f)/\hbar}
+\;=\; 2\pi^{3/2}k^{-1/6}e^{-i\pi/4}\,\Ai\big(z(q_i)\big)\,
+\Big[\Ai\big(z(q_f)\big) + i\,\Bi\big(z(q_f)\big)\Big]
+\label{eq:GD}
+\end{equation}
+Cauchy's theorem deforms $[ir,ir+\infty)$ to $[0,\infty)-[0,ir]$, yielding for $A<q_f$
+\begin{equation}
+\boxed{\;\Psi \;=\; e^{iC/\hbar}\,\Big[\,G_{\rm D}(A,q_f) \;-\; E\,\Big],
+\qquad
+E \;\equiv\; \int_0^{ir}\frac{dX}{\sqrt X}\,e^{\,i\SD(X;A,q_f)/\hbar}\;}
+\label{eq:exact}
+\end{equation}
+Direct high-precision quadrature of \eqref{eq:lapseintegral} confirms \eqref{eq:exact} to
+$10^{-38}$ or better at $22$ points (worst case $4.4\times10^{-39}$) and beyond $10^{-160}$ at
+two endpoint-dominated points (appendix~\ref{app:numerics}). On the full real line
+\cite{AMN2023,AMN2025degen} (see also \cite{HMOT2024}), the same reduction gives
+$4\pi^{3/2}k^{-1/6}e^{-i\pi/4}e^{iC/\hbar}\Ai(z(A))\Ai(z(q_f))$, matching
+\cite[Eq.~(106)]{AMN2023} under the dictionary of appendix~\ref{app:conventions}.
+
+\subsection{The contributing saddle and the variable \texorpdfstring{$u$}{u}}
+\label{sec:saddles}
+
+Solving $\partial_X\SD=0$ with $s_f\equiv\sqrt{q_f-1}$ and
+\begin{equation}
+D \;\equiv\; 1-A \;=\; 1+2ar+r^2
+\label{eq:Ddef}
+\end{equation}
+yields four saddles,
+\begin{equation}
+\bar N \;=\; \pm s_f \;\pm\; i\sqrt{D} \;-\; i r
+\label{eq:saddlesgeneral}
+\end{equation}
+For $D>0$, $z(A)=k^{2/3}D>0$ puts the decaying Airy function $\Ai(z)\sim e^{-\frac23 z^{3/2}}$
+in \eqref{eq:exact}, giving the leading exponent
+\begin{equation}
+\hbar\ln|\Psi| \;=\; 2\pi^2 r\left(3a^2+6ar+2r^2+3\right) \;-\; 4\pi^2D^{3/2}
+\label{eq:weights}
+\end{equation}
+and unambiguously selecting the subdominant saddle with upper sign of $\sqrt{D}$ (smaller in
+weight by $8\pi^2 D^{3/2}$) and $+s_f$:
+\begin{equation}
+\bar N \;=\; s_f + i\,u, \qquad u \;\equiv\; \sqrt{D} - r
+\label{eq:udef}
+\end{equation}
+Picard--Lefschetz flow computations at $\theta=\arg\hbar=\pm0.05$ confirm \eqref{eq:udef}
+(figure~\ref{fig:flows}), yielding at $a=-1$, $q_f=10$ the intersection numbers
+\begin{equation}
+(n_1,n_2,n_3,n_4) \;=\;
+\begin{cases}
+(1,0,0,0), & r<1,\\
+(0,0,0,1), & r>1
+\end{cases}
+\label{eq:intersection}
+\end{equation}
+for both signs of $\theta$ (the $\hbar$-expansion around \eqref{eq:udef} is Borel summable
+with singularity at $t_0=-8\pi^2D^{3/2}$ \cite{HMOT2024}), and likewise at $a=0$, $-1<a<0$,
+and $a<-1$ below $r_-$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{fig1_saddles}
+\caption{The saddle points and pole of the lapse integrand in the complex $N$-plane for
+$a=-1$ and $q_f=10$. The saddles $\bar N_{1,2}=\pm\sqrt{q_f-1}+i(1-2r)$ move downwards as $r$
+increases, $\bar N_{3,4}=\mp\sqrt{q_f-1}-i$ are fixed, and the pole sits at $N_p=-ir$ (dashed).
+The contributing saddle \eqref{eq:udef} is $\bar N_1$ for $r<1$ and $\bar N_4$ for $r>1$.}
+\label{fig:saddles}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig6_pl_flows}
+\caption{Steepest-ascent cycles of the four saddles for $a=-1$, $q_f=10$, and $\arg\hbar=+0.05$,
+determining \eqref{eq:intersection}: $\bar N_{1,2}$ in blue, Hartle--Hawking saddles in
+vermillion, integration contour in green, and pole marked by the square. In (a), $r=0.7$; in
+(b), $r=1.2$.}
+\label{fig:flows}
+\end{figure}
+
+Crucially, the saddle geometry depends on $(a,r)$ \emph{only through $u$}:
+\begin{equation}
+\bar q(t) \;=\; \big(\bar N t - i u\big)^2 + 1
+\label{eq:qbar}
+\end{equation}
+with $\bar q(0)=1-u^2$ (and $r=(1-u^2)/[2(u-a)]$). Every family starts at $u=1$ ($r=0$):
+\begin{itemize}
+\item $0\le a\le1$: $u$ decreases toward $a$ from above ($u\equiv1$ for $a=1$), staying in $0<u\le1$.
+\item $a>1$: $u$ rises toward $a$ with $\bar q(0)<0$, outside $|u|\le1$ (where
+$\partial_\Lambda\ln|\Psi|<0$ for $u>\sqrt{3}$ and $c_2<0$ above $u=\sqrt{3+2\sqrt{3}}\simeq2.54$).
+\item $-1<a<0$: $u$ crosses zero at $r=-1/(2a)$ and approaches $a\in(-1,0)$, staying at finite
+initial size $1-a^2>0$.
+\item $a=-1$: $u=1-2r$ reaches $-1$ at $r=1$ (collision of $\bar N_1$ and $\bar N_4$;
+figure~\ref{fig:saddles}) and stays at the Hartle--Hawking saddle $u=-1$ for $r>1$.
+\item $a<-1$: on the primary branch $0\le r<r_-=-a-\sqrt{a^2-1}$, $u$ crosses zero at
+$r=-1/(2a)$ and reaches $-r_-\in(-1,0)$. Between $r_-$ and $r_+=-a+\sqrt{a^2-1}$ lies the
+oscillatory regime $A>1$ (appendix~\ref{sec:further}); above $r_+$ (on the full line, or at
+large $q_f$), $D>0$ resumes with $u<-r_+<-1$ (the conjugate mirror of $a>1$).
+\end{itemize}
+
+\subsection{Conjugation and \texorpdfstring{$\Lambda$}{Lambda}-dependence}
+\label{sec:criterion}
+\label{sec:conjugation}
+\label{sec:weight}
+\label{sec:norm}
+\label{sec:lambda}
+
+In the coordinate $s=\bar N t-iu$, the saddle metric is $-ds^2/(s^2+1)+(s^2+1)d\Omega_3^2$,
+traversed along the straight segment from $s=-iu$ to $s=s_f$. Reversing $u$ reflects this
+segment across the real axis:
+\begin{equation}
+u\to-u: \qquad \bar N \to \bar N^*, \qquad \bar q(t) \to \bar q(t)^*
+\label{eq:conjugation}
+\end{equation}
+for real $t$. Any quantity built from $\bar N$ and $\bar q$ with real coefficients is
+conjugated under $u\to-u$, so its imaginary part is odd in $u$ and vanishes at the real bounce
+$u=0$.
+
+For the background weight, the boundary factor \eqref{eq:SB} with \eqref{eq:nbdata} is
+\begin{equation}
+e^{\,iS_B/\hbar} \;=\; \exp\!\left(\frac{6\pi^2a^2r}{\hbar}\right)
+\exp\!\left(-\frac{(q_0+2ar)^2}{2\bt\hbar}\right)
+\label{eq:gaussian}
+\end{equation}
+a real Gaussian centred at $q_0=-2ar$ \cite{DTLS2019} times an unnormalized constant
+$e^{6\pi^2a^2r/\hbar}$. Thus the sign change of \eqref{eq:weights} at $r=1-2^{-1/3}\simeq0.206$
+for $a=-1$ \cite{AMN2023} is an artifact of leaving the initial packet unnormalized; normalizing
+to unit peak yields
+\begin{equation}
+\hbar\ln|\Psi|_{\rm norm} \;=\; -2\pi^2\,u^2\,\big(3r+2u\big)
+\label{eq:wnorm}
+\end{equation}
+which is never positive ($3r+2u=r+2\sqrt{D}>0$) and vanishes solely at $u=0$
+(figure~\ref{fig:weight}a). (This normalization is distinct from normalizing no-boundary
+probabilities in the full gravitational path integral \cite{Abdalla2026,Lehners2026}.)
+
+The convention-free distinction between tunneling and no-boundary weights is
+$\partial_\Lambda\ln|\Psi|$ at fixed physical boundary data: in physical units
+$r=\pi^2\Lambda\bt_{\rm phys}$, so the prefactor $\exp(18\pi^4a^2\bt_{\rm phys})$ in
+\eqref{eq:gaussian} is $\Lambda$-independent. By stationarity of the saddle,
+\begin{equation}
+\frac{\partial\ln|\Psi|}{\partial\Lambda} \;=\; \Imm V_4
+\label{eq:dlam}
+\end{equation}
+where $V_4 = 2\pi^2\int_0^1 N q\,dt$ is the four-volume of the saddle. Evaluating
+$V_4 = 2\pi^2[\tfrac13 s_f^3+s_f+i(u-\tfrac13 u^3)]$ and restoring $H^{-4}$ gives
+\begin{equation}
+\boxed{\;\frac{\partial\ln|\Psi|}{\partial\Lambda} \;=\; \frac{6\pi^2}{\Lambda^2}\;u\,\big(3-u^2\big)\;}
+\label{eq:dlamu}
+\end{equation}
+which interpolates monotonically from $+12\pi^2/\Lambda^2$ ($u=1$) to $-12\pi^2/\Lambda^2$
+($u=-1$), changing sign at $u=0$ (figure~\ref{fig:weight}b). Exact evaluation of
+\eqref{eq:exact} at fixed physical width confirms that $|\Psi(\Lambda)|$ peaks at
+$r=-1/(2a)$ to five digits for $a=-0.5,-1,-1.5,-2$ (appendix~\ref{app:numerics}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig8_weight}
+\caption{In (a), the leading exponent of $|\Psi|$ for $a=-1$ in units of $4\pi^2$: unnormalized
+\eqref{eq:envelope} (dashed, crossing zero at $r\simeq0.206$) versus normalized \eqref{eq:wnorm}
+(solid, non-positive and vanishing only at $r=1/2$). In (b), the convention-free derivative
+\eqref{eq:dlamu} and the normalized quadrupole exponent $c_2(u)/|c_2^{\rm HH}|$ at $q_f=10$ as
+functions of $u$; both are odd and change sign at $u=0$.}
+\label{fig:weight}
+\end{figure}
+
+% ============================================================================
+\section{Result 1: exact stability criterion at the saddle}
+\label{sec:oneloop}
+\label{sec:twoparam}
+% ============================================================================
+
+\subsection{Mode problem and elementary solutions}
+\label{sec:modes}
+\label{sec:modedata}
+
+Expanding transverse-traceless tensor perturbations on $S^3$ in harmonics $\ell\ge2$ with
+amplitude $\phi(t)$, each decoupled mode obeys \cite{DTL2019}
+\begin{equation}
+S^{(2)} = \pi^2\int_0^1 dt\,N\left[\frac{\bar q^2\dot\phi^2}{N^2} - \ell(\ell+2)\phi^2\right],
+\qquad \big(\bar q^2\dot\phi\big)^{\textstyle\cdot} = -N^2\ell(\ell+2)\phi
+\label{eq:modeaction}
+\end{equation}
+Allowing a quadratic boundary term for $\phi_0\equiv\phi(0)$ \cite{DTL2019,AMN2026IR},
+\begin{equation}
+S^{(2)}_{\rm tot} \;=\; S^{(2)} + \alpha_\phi\phi_0 + \frac{\phi_0^2}{2\beta_\phi}
+\label{eq:pertbdy}
+\end{equation}
+and integrating out $\phi_0$ sets the Gelfand--Yaglom initial data $(y(0),y'(0))=(\kappa,1)$
+with
+\begin{equation}
+\kappa \;=\; \frac{2\pi^2\,\bar q(0)^2\,\beta_\phi}{\bar N},
+\qquad
+\beta_\phi = 0 \;\Rightarrow\; \text{Dirichlet},
+\qquad
+\beta_\phi\to\infty \;\Rightarrow\; \text{Neumann}
+\label{eq:kappa}
+\end{equation}
+(a linear source $\alpha_\phi$ merely shifts the mean of the final distribution without altering
+its variance:
+\begin{equation}
+S^{(2)}_{\rm eff}(\phi_1) \;=\; \tfrac12\left(R - \frac{Q^2}{P}\right)\phi_1^2
+  \;-\; \frac{Q\alpha_\phi}{P}\,\phi_1 \;-\; \frac{\alpha_\phi^2}{2P}
+\label{eq:alphaphi}
+\end{equation}
+so we set $\alpha_\phi=0$). The resulting distribution is $|\Psi|\propto\exp(c_\ell\phi_1^2/\hbar)$
+with fluctuation exponent
+\begin{equation}
+c_\ell \;\equiv\; \frac{\Ree\big[iS^{(2)}\big]}{\phi_1^2}
+\;=\; \Ree\left[\frac{i\pi^2q_f^2\,y'(1)}{\bar N\,y(1)}\right]
+\label{eq:cell}
+\end{equation}
+Gaussian (stable) fluctuations correspond to $c_\ell<0$ and inverse-Gaussian (unstable)
+fluctuations \cite{FLTnosmooth} to $c_\ell>0$. (See also \cite{MN2026} for field-parametrization
+dependence of the surface term.)
+
+For \emph{any} quadratic background $\bar q(t)=N^2t^2+c_1t+c_0$ (on-shell or off-shell in $N$),
+setting $s=(2N^2t+c_1)/\sqrt{\Delta}$ with $\Delta=4N^2c_0-c_1^2$ completes the square
+($\bar q=\Delta(1+s^2)/(4N^2)$) and transforms \eqref{eq:modeaction} into
+\begin{equation}
+\frac{d}{ds}\left[(1+s^2)^2\frac{dY}{ds}\right] + (\nu^2-1)\,Y \;=\; 0,
+\qquad \nu^2 \;=\; 1 + \frac{4N^2L^2}{\Delta}
+\label{eq:zode}
+\end{equation}
+with $L\equiv\sqrt{\ell(\ell+2)}$. Substituting $s=\cot\theta$ and $Y=G(\theta)\sin\theta$
+gives the P\"oschl--Teller equation $G''+[\nu^2-2/\sin^2\theta]G=0$, with elementary basis
+\begin{equation}
+Y_\pm(s) \;=\; \frac{s\pm i\nu}{\sqrt{1+s^2}}\left(\frac{s-i}{s+i}\right)^{\pm\nu/2},
+\qquad
+(1+s^2)^2\big(Y_+Y_-'-Y_-Y_+'\big) \;=\; -2i\nu(\nu^2-1)
+\label{eq:generalzsol}
+\end{equation}
+and $Y_\pm'(s)=-(\nu^2-1)(1+s^2)^{-3/2}((s-i)/(s+i))^{\pm\nu/2}$. On-shell, $\Delta=4\bar N^2$
+so $\nu=\ell+1$ for every $u$; off-shell, \eqref{eq:generalzsol} reduces the associated
+Legendre solutions $P_1^{\pm\xi_\ell},Q_1^{\pm\xi_\ell}$ of \cite{MN2026} (with $\xi_\ell=\nu$)
+to elementary functions. Both $\sqrt{1+s^2}$ and $((s-i)/(s+i))^{\pm\nu/2}$ are continued
+analytically along $t\in[0,1]$ through the partial-fraction logarithms of
+$\Phi(t)=\int_0^t dt'/\bar q(t')$, which are continuous whenever $\bar q$ has no root on $[0,1]$.
+
+\subsection{Exact formula and stability proposition}
+\label{sec:flip}
+\label{sec:general}
+\label{sec:closedform}
+
+\medskip\noindent\textbf{Proposition 1.}
+\emph{Let $\ell\ge2$, $q_f>1$, and $|u|<1$, and set $\nu=\ell+1$, $L=\sqrt{\ell(\ell+2)}$,
+$s_f=\sqrt{q_f-1}$, and $\lambda_u\equiv\ln[(1-u)/(1+u)]$. For any linear initial datum
+$(y(0),y'(0))=(\kappa,1)$ with $\kappa\in\mathbb C$, the fluctuation exponent \eqref{eq:cell}
+is given identically by}
+\begin{equation}
+\boxed{\;c_\ell(u) \;=\; -\,\pi^2 \ell(\ell+1)(\ell+2)\,q_f\;
+\frac{1-|\tau(u)|^2}{\big|(s_f+i\nu)+(s_f-i\nu)\,\tau(u)\big|^2},
+\qquad |\tau(u)| \;=\; |\tau_0|\,e^{-\nu\lambda_u}\;}
+\label{eq:generalT}
+\end{equation}
+\emph{where}
+\begin{equation}
+\tau_0 \;=\; \frac{\nu-u-K}{\nu+u+K},
+\qquad K \;\equiv\; \frac{i\bar N\kappa L^2}{1-u^2}
+\label{eq:rhogeneral}
+\end{equation}
+\emph{Consequently:
+(a) Away from conjugate points, $\operatorname{sgn} c_\ell(u)=\operatorname{sgn}(|\tau(u)|-1)$,
+so the mode obeys $\operatorname{sgn} c_\ell=\operatorname{sgn} u$ whenever}
+\begin{equation}
+\nu\,|\lambda_u| \;>\; \big|\ln|\tau_0|\big|
+\label{eq:generalcond}
+\end{equation}
+\emph{(b) For $\phi(0)=0$ ($K=0$), $c_\ell(-u)=-c_\ell(u)$ holds for every real $u$,}
+\begin{equation}
+c_\ell(u) \;>\; 0 \quad (0<u<1), \qquad c_\ell(u) \;<\; 0 \quad (-1<u<0)
+\label{eq:signc}
+\end{equation}
+\emph{with $y_\ell(1)\neq0$ throughout $0<|u|<1$, and as $u\to-1^+$ one obtains the exact
+Hartle--Hawking spectrum}
+\begin{equation}
+\boxed{\;c_\ell^{\rm HH}(q_f) \;=\; -\,\pi^2\,
+\frac{\ell(\ell+1)(\ell+2)\,q_f}{q_f + \ell(\ell+2)}\;}
+\label{eq:closedform}
+\end{equation}
+\emph{(c) For every normalizable Gaussian state (including squeezed states with a phase,
+i.e.\ any complex $K$ with $\Ree K\ge0$), the mode is strictly stable with $y_\ell(1)\neq0$
+throughout $-1<u<0$, and at $u=0$ whenever $\Ree K>0$ (with $c_\ell(0)=0$ when $\Ree K=0$).}
+
+\medskip\noindent\emph{Proof.}
+On the saddle \eqref{eq:qbar}, $s=\bar Nt-iu$ runs from $s_0=-iu$ to $s_1=s_f$, and the phase
+integral along $[-iu,0]\cup[0,s_f]$ evaluates to
+$\bar N\Phi(1)=\int_{-iu}^{s_f}ds/(1+s^2)=\arctan s_f+i\operatorname{arctanh}u$. With
+$\operatorname{arctanh}u=-\tfrac12\lambda_u$, the exponential ratio is purely a function of $u$:
+\begin{equation}
+\left|\frac{Y_-(s_f)}{Y_+(s_f)}\right| \;\propto\; e^{-\nu\lambda_u},
+\qquad \lambda_u \;\equiv\; \ln\frac{1-u}{1+u}
+\label{eq:growth}
+\end{equation}
+Normalizing the exponential factor of \eqref{eq:generalzsol} to unity at $s_0=-iu$ defines
+\begin{equation*}
+\tilde Y_\pm(s) \;=\; \frac{s\pm i\nu}{\sqrt{1+s^2}}\,e^{\pm i\nu\bar N\Phi(t)},
+\qquad
+\tilde Y_\pm'(s) \;=\; -\frac{L^2}{(1+s^2)^{3/2}}\,e^{\pm i\nu\bar N\Phi(t)}
+\end{equation*}
+Imposing $\tilde Y_+(s_0)+\tau_0\tilde Y_-(s_0)=\kappa$ and
+$\bar N[\tilde Y_+'(s_0)+\tau_0\tilde Y_-'(s_0)]=1$ gives \eqref{eq:rhogeneral}
+(using $1+s_0^2=1-u^2$). Defining
+$\tau(u)\equiv\tau_0 e^{-\nu\lambda_u-2i\nu\arctan s_f}$ yields, at $s_1=s_f$ ($1+s_1^2=q_f$),
+\begin{equation*}
+\frac{Y'(s_f)}{Y(s_f)} \;=\; -\,\frac{L^2}{q_f}\,
+\frac{1+\tau(u)}{(s_f+i\nu)+(s_f-i\nu)\,\tau(u)}
+\end{equation*}
+Multiplying numerator and denominator by $(s_f-i\nu)+(s_f+i\nu)\tau^*(u)$, the cross terms
+$s_f(\tau+\tau^*)-i\nu(\tau-\tau^*)$ are purely real and drop out of
+$\Ree[i\pi^2q_f^2Y'(s_f)/Y(s_f)]$, leaving $\nu(1-|\tau|^2)$ and establishing
+\eqref{eq:generalT}.
+
+Part (a) follows immediately because $|\tau(u)|=|\tau_0|e^{-\nu\lambda_u}$, with $\lambda_u>0$
+for $u<0$ and $\lambda_u<0$ for $u>0$. For part (b), when $K=0$ (or any real $\beta_\phi$),
+conjugation \eqref{eq:conjugation} gives $y(t)|_{-u}=y(t)^*|_u$ and hence
+\begin{equation}
+\boxed{\;c_\ell(-u) \;=\; -\,c_\ell(u)\;}
+\qquad\text{for every $\ell$, every $q_f$ and every real $u$}
+\label{eq:antisymu}
+\end{equation}
+(for $a=-1$, where $u=1-2r$ below the critical width, this reads
+\begin{equation}
+c_\ell(1-r) \;=\; -\,c_\ell(r)
+\label{eq:antisym}
+\end{equation}
+relating widths symmetrically placed around $r=1/2$). Moreover,
+$|\tau_{\rm D}(u)|=[(\nu-u)/(\nu+u)]e^{-\nu\lambda_u}$ obeys $|\tau_{\rm D}(0)|=1$ and
+$\frac{d}{du}\ln|\tau_{\rm D}(u)|=2\nu(\nu^2-1)/[(1-u^2)(\nu^2-u^2)]>0$ on $|u|<1$, proving
+\eqref{eq:signc}; as $u\to-1^+$, $|\tau|\to0$ and $s_f^2+\nu^2=q_f+L^2$ give
+\eqref{eq:closedform}. Finally, for part (c), write $K=K_r+iK_i$ with $K_r\ge0$, $K_i\in\mathbb R$, and let
+$-1<u\le0$, so
+\[
+|\tau_0|^2 \;=\; \frac{(\nu - x)^2 + K_i^2}{(\nu + x)^2 + K_i^2},
+\qquad x \;\equiv\; u + K_r
+\]
+If $x\ge0$, then $(\nu-x)^2\le(\nu+x)^2$ gives $|\tau_0|\le1$ (strictly $<1$ if $x>0$), so
+$|\tau(u)|=|\tau_0|e^{-\nu\lambda_u}<1$ for $u<0$ (and at $u=0$ when $K_r>0$; at $u=K_r=0$,
+$|\tau|=1$ and $c_\ell(0)=0$). If $x<0$, then $u\le x<0$, so $0<-x\le-u<\nu$; since
+adding $K_i^2\ge0$ to both numerator and denominator of a ratio $>1$ decreases it,
+\[
+|\tau_0|^2 \;\le\; \left(\frac{\nu - x}{\nu + x}\right)^2
+\;\le\; \left(\frac{\nu - u}{\nu + u}\right)^2 \;=\; \big|\tau_{\rm D}(u)\big|^2
+\]
+giving $|\tau(u)|\le|\tau_{\rm D}(u)|<1$. In every case where $|\tau(u)|<1$, we have
+$c_\ell(u)<0$; moreover, since $|s_f-i\nu|=|s_f+i\nu|$ for real $s_f,\nu$, the denominator
+obeys $|(s_f+i\nu)+(s_f-i\nu)\tau|\ge|s_f+i\nu|(1-|\tau|)>0$, ensuring $y_\ell(1)\neq0$.~\hfill$\square$
+
+\medskip
+Equation \eqref{eq:closedform} matches numerical integration to $6.2\times10^{-22}$ up to
+$q_f=400$, recovers \cite[Eq.~(5)]{FLTnosmooth} and \cite[Eq.~(31)]{DTLS2019} ($\ell=2$), and
+approaches the scale-invariant $\ell(\ell+1)(\ell+2)$ spectrum of
+\cite{FLTnosmooth,DTL2019,AMN2024oneloop} as $q_f\to\infty$. Figure~\ref{fig:phases} shows the
+numerical spectrum for $a=-1$, $q_f=10$, recovering $c_\ell=\pm131.59,\pm236.87,\pm460.58$ for
+$\ell=2,3,5$ at $u=\pm1$ and displaying the finite near-bounce peaks ($c_2=\pm374$ at
+$u=\pm0.068$, $|y_2(1)|=0.014$; appendix~\ref{app:derivations}). Notice that by
+\eqref{eq:generalcond}, an initial perturbation state can overturn
+$\operatorname{sgn} c_\ell=\operatorname{sgn} u$ in only finitely many low multipoles unless
+$|\ln|\tau_0||$ grows at least linearly with $\ell$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig5_perturbations}
+\caption{Perturbations along the no-boundary family $a=-1$ at $q_f=10$. In (a), $c_\ell$
+divided by $\pi^2\ell(\ell+1)(\ell+2)$; all modes flip sign at $r=1/2$ ($u=0$, real Lorentzian
+bounce) and reach \eqref{eq:closedform} for $r\ge1$. In (b), $|y_\ell(1)|$ for $r<1$ with
+$y'(0)=1$, scaling as $[4r(1-r)]^{-(\ell-2)/2}$ near $r=0,1$ \eqref{eq:GYscaling}.}
+\label{fig:phases}
+\end{figure}
+
+\subsection{Fixed-width, vacuum, and tuned states}
+\label{sec:scan}
+\label{sec:supanalytic}
+\label{sec:vacuum}
+\label{sec:tuned}
+
+We apply proposition~1 to three explicit initial states of the modes:
+
+\paragraph{Fixed-width Gaussian states.}
+Taking an $\ell$-independent normalizable datum $\beta_\phi=-ib$ ($b=|\beta_\phi|>0$) gives
+$K=2\pi^2 b L^2(1-u^2)>0$. The lapse $\bar N$ cancels out of \eqref{eq:rhogeneral}
+identically, so every stability threshold $u_*(\ell)$ is \emph{independent of $q_f$}. By
+proposition~1(c), $u=0$ lies strictly inside the stable region, and evaluating
+\eqref{eq:generalT} at $u=0$ gives
+\begin{equation}
+c_\ell\big|_{u=0} \;=\; \frac{2\pi^4\,\Imm\beta_\phi}{(q_f-1)\,\big|y_\ell(1)\big|^2} \;<\; 0
+\label{eq:chalf}
+\end{equation}
+For $Lb\gg1/(2\pi^2)$, $|\tau(u)|=1$ yields
+\begin{equation}
+u_*(\ell) \;=\; \frac{1}{2\pi^2\,\ell(\ell+2)\,|\beta_\phi|} \;+\;\dots
+\label{eq:displacement}
+\end{equation}
+matching numerics to $1.1\times10^{-4}$ at $b=1,10$ ($\ell=2,\dots,20$), so the all-mode
+threshold remains
+\begin{equation}
+\inf_\ell u_*(\ell) \;=\; \lim_{\ell\to\infty} u_*(\ell) \;=\; 0
+\label{eq:supbound}
+\end{equation}
+Because low multipoles can cross zero more than once at small $b$ (for instance, at $b=0.025$
+and $q_f=10$, $c_2$ has a near-pole at $r=0.177$ where $|y_2(1)|=8.4\times10^{-4}$ and zeros at
+$r=0.195$ and $0.332$), we define for $a=-1$
+\begin{equation}
+r_*(\ell) \;=\; \sup\,\{\,r : c_\ell(r) > 0\,\}
+\label{eq:rstardef}
+\end{equation}
+Figure~\ref{fig:twoparam} displays the real-$\beta_\phi$ invariance (all modes flip at $r=1/2$)
+and the normalizable thresholds $r_*(\ell)$: low modes shift furthest ($r_*=0.332$ for $\ell=2$
+at $b=0.025$), while $\sup r_*\in[0.494,0.500]$ across three decades of $b$ ($0.01\le b\le10$).
+Moreover, the exact condition $y_\ell(1)=0$ on the fixed-width ray yields an algebraic formula
+\eqref{eq:glclosed} (appendix~\ref{app:largel}) proving that $y_\ell(1)$ vanishes nowhere on
+the two-parameter family at $q_f=10$ for any $\ell\ge1$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig7_twoparam}
+\caption{Robin data for the perturbations at $a=-1$ and $q_f=10$. In (a), $c_2(r)$ for real
+$\beta_\phi$ from Dirichlet to Neumann: all curves vanish at $r=1/2$. In (b), thresholds
+$r_*(\ell)$ \eqref{eq:rstardef} for normalizable states $\beta_\phi=-i|\beta_\phi|$: low modes
+shift below $1/2$, while high modes return monotonically to $1/2$.}
+\label{fig:twoparam}
+\end{figure}
+
+\paragraph{Mode-by-mode vacuum state.}
+Assigning each mode its instantaneous vacuum on the initial slice with width factor $\gamma$
+($\gamma=1$ being the vacuum) \cite{VilenkinYamada2018,Yamada2025reg} corresponds to
+$\beta_\phi=-i\gamma/(2\pi^2 q_0 L)$, i.e.\
+\begin{equation}
+\kappa \;=\; -\,\frac{i\gamma\,\bar q(0)}{L\,\bar N},
+\qquad \bar q(0)=1-u^2, \quad \bar N=s_f+iu
+\label{eq:kappavac}
+\end{equation}
+giving $K=\gamma L>0$. Again $\bar N$ cancels identically, so the threshold condition
+$|\tau(u)|=1$ is \emph{exact} and $q_f$-independent for every $\ell\ge2$ and $\gamma>0$:
+\begin{equation}
+e^{-\nu\lambda_u} \;=\; \left|\frac{\nu+\gamma L+u}{\nu-\gamma L-u}\right|,
+\qquad \nu=\ell+1,\quad L=\sqrt{\ell(\ell+2)},\quad \lambda_u\equiv\ln\frac{1-u}{1+u}
+\label{eq:vacthreshold}
+\end{equation}
+Differentiating $\ln|\tau_{\rm vac}(u)|$ (appendix~\ref{app:largel}, \eqref{eq:dvactau}) proves
+uniqueness of the positive root on $(0,1)$ for every $\ell\ge2$ whenever $\gamma\ge1$ or
+$0<\gamma\le\ell/\sqrt{\ell(\ell+2)}$ (table~\ref{tab:vacuum}). At large $\ell$,
+\begin{equation}
+u_*(\ell) \;=\; \frac{1}{2L}\,\ln\left|\frac{\gamma+1}{\gamma-1}\right| \;+\; O\big(L^{-2}\big)
+\qquad (\gamma\neq1)
+\label{eq:vacgamma}
+\end{equation}
+(giving $0.0076$ and $0.0085$ at $\ell=40$ for $\gamma=0.3,3$), while at $\gamma=1$ the
+leading term cancels and \eqref{eq:vacthreshold} reduces to
+\begin{equation}
+\big(u_* + L - \nu\big)\,e^{-\nu\lambda_{u_*}} \;=\; \nu + L + u_* ,
+\qquad u_*(\ell) \;=\; \frac{\ln L}{L}\,\big(1+o(1)\big)
+\qquad (\gamma=1)
+\label{eq:vacone}
+\end{equation}
+Thus the all-mode threshold remains $u=0$, approached logarithmically more slowly than
+\eqref{eq:displacement}.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}r r r r r r r@{}}
+\toprule
+$\gamma$ & $\ell=2$ & $3$ & $5$ & $10$ & $20$ & $40$\\
+\midrule
+$0.3$ & $0.110$ & $0.080$ & $0.052$ & $0.028$ & $0.015$ & $0.008$\\
+$1$   & $0.469$ & $0.402$ & $0.318$ & $0.217$ & $0.140$ & $0.085$\\
+$3$   & $0.121$ & $0.089$ & $0.058$ & $0.032$ & $0.017$ & $0.009$\\
+\bottomrule
+\end{tabular}
+\caption{Thresholds $u_*(\ell)$ from \eqref{eq:vacthreshold} for the instantaneous vacuum
+($\gamma=1$) and rescaled Gaussian states ($\gamma=0.3,3$), independent of $q_f$. Each mode is
+unstable for $u>u_*(\ell)$ and stable for $u<u_*(\ell)$.}
+\label{tab:vacuum}
+\end{table}
+
+\paragraph{Tuned states and conformal scalar.}
+By \eqref{eq:generalcond}, stabilizing tensor modes on the tunneling side ($u>0$) at all
+$\ell$ requires $|\tau_0|<e^{-\nu|\lambda_u|}$, i.e.\ tuning the initial state to the
+background beyond all orders in $1/L$. The one automatic exception is a conformally coupled
+massless scalar ($m=0,\xi=1/6$): in conformal time $d\eta=N\,dt/q$, the rescaled mode
+$q^{1/2}\chi$ is a constant-frequency oscillator independent of $q$, so its conformal vacuum
+has $\tau_0\equiv0$ identically and remains stable at all $u$ \cite{Yamada2025reg,Yamada2026}.
+
+\subsection{Contour independence, anisotropies, and massive scalars}
+\label{sec:contour}
+\label{sec:other}
+\label{sec:bianchi}
+
+On the full real-line lapse contour \cite{AMN2023}, the mirror saddle $-\bar N^*$ has the same
+$u$; sending $\bar N\to-\bar N^*$ conjugates $\bar q$ and $y$ while flipping $\Ree\bar N$,
+leaving both $c_\ell$ and $\Imm V_4$ unchanged.
+
+Two other sectors inherit proposition~1 directly. First, the two homogeneous anisotropy modes
+$\beta_\pm$ of Bianchi~IX \cite{DTLS2019} obey
+\begin{equation}
+S^{(2)}_{\rm BIX} = \frac{V_3}{2}\int_0^1 dt\,N
+  \left[\frac{\bar q^2\dot\beta_\pm^2}{N^2} - 8\beta_\pm^2\right]
+\label{eq:bianchi}
+\end{equation}
+identical to \eqref{eq:modeaction} at $\ell=2$. Second, a scalar field $\chi$ in $S^3$
+harmonics ($-\Delta_{S^3}Y_n=n(n+2)Y_n$) has mode action
+\begin{equation}
+S^{(2)}_{\rm scalar} = \frac12\int_0^1 dt\,N\left[\frac{\bar q^2\dot\chi^2}{N^2}
+  - n(n+2)\,\chi^2 - m^2\,\bar q\,\chi^2\right]
+\label{eq:scalaraction}
+\end{equation}
+A real mass or non-minimal coupling ($m^2\to m^2+12\xi H^2$) preserves conjugation
+\eqref{eq:conjugation} and hence $c_n(0)=0$. Deforming to the L-shaped contour in the complex
+$s$-plane proves analytically that $u=0$ remains the unique sign change for every $n\ge1$
+whenever $m^2+12\xi H^2\ge0$ (appendix~\ref{app:derivations}). For the homogeneous mode $n=0$
+at $m=0$ and $|u|<1$, direct integration gives the closed form
+\begin{equation}
+\begin{aligned}
+c_0 \;&=\; \Ree\left[\frac{i/2}{\;\beta_\chi + \bar N\int_0^1 dt/\bar q(t)^2\;}\right],\\
+\bar N\int_0^1\frac{dt}{\bar q(t)^2}
+\;&=\; \frac{1}{2}\left[\frac{s_f}{q_f}+\arctan s_f + i\left(\frac{u}{1-u^2}+\operatorname{arctanh}u\right)\right]
+\end{aligned}
+\label{eq:c0closed}
+\end{equation}
+which is odd in $u$ for real $\beta_\chi$ and strictly sign-definite on each side of $u=0$.
+
+% ============================================================================
+\section{Result 2: high-multipole obstruction beyond the saddle}
+\label{sec:zeros}
+% ============================================================================
+
+Proposition~1 is a saddle-point statement. Evaluating the lapse integral at one loop requires
+the off-shell fluctuation determinant $y_\kappa(1;N)$ in the complex lapse plane.
+
+\subsection{Determinant scaling and off-shell zero condition}
+\label{sec:detcrit}
+\label{sec:detlapse}
+
+Along the saddle family, the Dirichlet determinant diverges where $\bar q(0)=1-u^2$ vanishes:
+for $\ell>2$, Frobenius matching (appendix~\ref{app:derivations}) gives
+\begin{equation}
+|y_\ell(1)| \;\sim\; \big(1-u^2\big)^{-(\ell-2)/2}
+\label{eq:GYscaling}
+\end{equation}
+(figure~\ref{fig:phases}b). This reflects only the degeneration of Dirichlet normalization at
+$\bar q(0)=0$; $c_\ell$ is smooth there ($c_2=-131.5948$ at $r=0.995$ against $-131.5947$ at
+$r=1$).
+
+Away from the saddle, for general $a<0$ and complex $N$, the off-shell Robin background
+$q(t;N)=N^2t^2+c_1t+c_0$ satisfies
+\begin{align}
+c_0 + 2ar \;&=\; \frac{r\big(N_0^2 - N^2\big)}{r - iN},
+\qquad
+c_1 \;=\; -\frac{iN}{r}\big(c_0 + 2ar\big),
+\label{eq:c0general}\\
+N_0 \;&\equiv\; \sqrt{q_f + 2ar}
+\label{eq:N0}
+\end{align}
+On any neighbourhood $U$ of $N_0$ where $q(t;N)\neq0$ on $[0,1]$, normalizing
+\eqref{eq:generalzsol} at $s_0=c_1/\sqrt{\Delta}$ ($\Delta=4N^2c_0-c_1^2$,
+$\nu=\sqrt{1+4N^2L^2/\Delta}$, $s_1=(2N^2+c_1)/\sqrt{\Delta}$) turns the determinant zero
+condition $y_\kappa(1;N)=0$ into the exact transcendental equation
+\begin{equation}
+\exp\!\left(i\nu\sqrt{\Delta}\int_0^1\frac{dt}{q(t;N)}\right)
+\;=\; -\,\tau_0(N)\,\frac{s_1 - i\nu}{s_1 + i\nu}
+\label{eq:robinzero}
+\end{equation}
+with off-shell reflection coefficient
+\begin{equation}
+\tau_0(N) \;=\; -\,\frac{s_0 + i\nu + \mathcal K}{s_0 - i\nu + \mathcal K},
+\qquad
+\mathcal K \;\equiv\; \frac{2N^2\kappa(N)L^2}{c_0\sqrt{\Delta}}
+\label{eq:tauoffshell}
+\end{equation}
+Because there are $g_\ell=2(\ell+3)(\ell-1)$ transverse-traceless harmonics of order $\ell$ on
+$S^3$ \cite{LindblomTaylorZhang2017,AMN2024oneloop}, each simple zero $N_b$ enters the one-loop
+integrand as $y_\kappa(1;N)^{-g_\ell/2}$, creating a pole of order $(\ell+3)(\ell-1)$ (and
+branch cuts for odd-multiplicity sectors such as even-$n$ scalars).
+
+In particular, for $a=-1$ along the real parabola $N=\sqrt{q_f-2r}$ ($0<r<q_f/2$) where
+$q(t;N)$ is purely real ($c_0=2r$, $c_1=0$, $s_0=0$), $\phi(0)=0$ ($\tau_0=1$) yields the exact
+causal-axis eigenvalue condition
+\begin{equation}
+\nu(r)\arctan\sqrt{\frac{q_f-2r}{2r}}
+\;-\; \arctan\frac{\sqrt{(q_f-2r)/(2r)}}{\nu(r)} \;=\; k\pi,
+\qquad \nu(r) = \sqrt{1 + \frac{\ell(\ell+2)}{2r}},
+\quad k = 1,2,\dots
+\label{eq:causalcross}
+\end{equation}
+giving infinitely many real-lapse zeros accumulating at $r\to0^+$ (at $q_f=10$, largest
+crossings $r=0.4600,0.7912,1.4892,2.8732$ for $\ell=2,3,5,10$, with $r_{10,1}>r_{\rm e}=2.679$
+and $r_{10,2}=1.4513$ inside the saddle regime). By contrast, for any normalizable Gaussian
+state ($\beta_\phi=-ib$ with $b>0$, or $\gamma>0$), along this parabola $\kappa=-i|\kappa|$
+makes $\mathcal K=-i|\mathcal K|$, so $|\tau_0|=|\nu-|\mathcal K||/(\nu+|\mathcal K|)<1$
+strictly while both the exponential and $(s_1-i\nu)/(s_1+i\nu)$ have unit modulus:
+\emph{normalizable Gaussian states have no zeros on the real-background parabola.}
+
+\subsection{The obstruction proposition}
+\label{sec:largelzeros}
+
+Let $a<0$, $q_f>1$, and $r>0$ lie in the single-saddle regime $D=1-A=1+2ar+r^2>0$
+\eqref{eq:Ddef} with $0<|u|\le1$ below the endpoint and singular-geometry bounds of
+appendix~\ref{sec:further} (note $r<r_{\rm e}$ ensures $q_f+2ar>0$, so $N_0>0$ in
+\eqref{eq:N0}). Denote by $\Omega$ the open region swept out when the causal half-line
+$(0,\infty)$ is deformed onto the contributing steepest-descent thimble $\mathcal J(\bar N)$,
+and recall $F(N)\equiv i\Seff(N)$.
+
+\medskip\noindent\textbf{Proposition 2.}
+\emph{(i) For every harmonic $\ell\ge2$ and every initial perturbation state, any singularity
+$N_b\in\Omega$ satisfies the strict universal bound
+$\Ree F(N_b)-\Ree F(\bar N)<2\pi^2u^2(3r+2u)$, where $3r+2u=r+2\sqrt{D}>0$.
+(ii) Suppose that on every compact subset of a punctured neighbourhood of $N_0$, $\tau_0(N)$ in
+\eqref{eq:tauoffshell} is zero- and pole-free for sufficiently large $\ell$ and satisfies
+$|\ln\tau_0(N)|=o(\ell)$ uniformly as $\ell\to\infty$ (holding in particular for $\phi(0)=0$,
+every fixed-width state $b>0$, and every vacuum-type state $\gamma>0$). Then for every
+sufficiently large $\ell$, $\Omega$ contains at least one simple zero of $y_\kappa(1;N)$ with
+$\Ree F(N_b)>\Ree F(\bar N)$, and for every $\eta>0$ such that the singular-background locus
+avoids $\{N\in\overline\Omega:\Ree F(N)\ge\Ree F(\bar N)+\eta\}$, that region contains only
+finitely many zeros; moreover,}
+\begin{equation}
+\lim_{\ell\to\infty}\,\sup_{N_b\in\Omega}\big[\Ree F(N_b)-\Ree F(\bar N)\big]
+\;=\; 2\pi^2 u^2(3r + 2u) \;>\; 0
+\label{eq:largelexcess}
+\end{equation}
+\emph{Both statements hold identically on the full-line contour $(-\infty,\infty)$.}
+
+\medskip\noindent\emph{Proof.}
+At $N=N_0$ in \eqref{eq:c0general}, $c_0=-2ar=q_0>0$ and $c_1=0$: $q(t;N_0)=N_0^2t^2-2ar>0$ is
+a purely real Lorentzian bounce starting at rest at the packet peak \eqref{eq:gaussian}, with
+$\Ree F(N_0)=6\pi^2a^2r$, whereas \eqref{eq:wnorm} gives
+$\Ree F(\bar N)=6\pi^2a^2r-2\pi^2u^2(3r+2u)<\Ree F(N_0)$.
+
+For (i), we bound the harmonic function $\Ree F$ on $\partial\Omega$. On the half-line
+$N\in[0,\infty)$, \eqref{eq:Seff} yields
+\[
+\Ree F(N) \;=\; 6\pi^2 a^2 r \;-\; \frac{3\pi^2 r\big(N^2 - N_0^2\big)^2}{2\big(N^2 + r^2\big)}
+\;\le\; \Ree F(N_0)
+\]
+with equality solely at $N=N_0$. Closing $\partial\Omega$ on the left along the imaginary
+segment $N=i(w-r)$ ($0<w\le r$) connecting the pole $-ir$ to $0$, one finds
+\[
+\frac{d}{dw}\Ree F\big(i(w-r)\big)
+\;=\; \frac{3\pi^2}{2w^2}\Big[\big(w^2 + s_f^2 - D\big)^2 + 4s_f^2 D\Big] \;>\; 0
+\]
+increasing strictly from $-\infty$ to $\Ree F(0)<\Ree F(N_0)$. On $\mathcal J(\bar N)$,
+$\Ree F\le\Ree F(\bar N)<\Ree F(N_0)$, and as $|N|\to\infty$ in $\overline\Omega$
+($0\le\arg(N+ir)\le\pi/6$), $\Ree F\to-\infty$. The Maximum Principle gives
+$\Ree F(N)<\Ree F(N_0)$ throughout $\Omega$, proving (i). Since
+$F'(N_0)=6\pi^2i(1+2ar)=6\pi^2iu(u+2r)$ with $u+2r=\sqrt{D}+r>0$, near $N_0$ the swept region
+$\Omega$ lies in the half-plane $\operatorname{sgn}(\Imm N)=\operatorname{sgn}(u)$.
+
+For (ii), define $G(N)\equiv\int_0^1 N\,dt/q(t;N)$ on a neighbourhood $U$ of $N_0$ where
+$q(t;N)\neq0$. Differentiating \eqref{eq:c0general} at $N_0$ gives
+$q_N(t;N_0)=-2N_0r(1-t)/(r-iN_0)$, so $G(N_0)>0$ and
+\begin{equation}
+\Imm G'(N_0) \;=\; \frac{2N_0^3 r}{N_0^2 + r^2}\int_0^1\frac{(1-t)\,dt}{\big(N_0^2 t^2 - 2ar\big)^2}
+\;>\; 0
+\label{eq:transversal}
+\end{equation}
+Since $\Imm(1/G'(N_0))<0$, the real-phase curve $\Gamma_0=\{N\in U:\Imm G(N)=0\}$ crosses the
+real axis transversally at $N_0$ into both half-planes, hence into $\Omega$ for either sign of
+$u$. Given $\varepsilon\in(0,2\pi^2u^2(3r+2u))$, pick $N_*\in\Gamma_0\cap\Omega$ near $N_0$ with
+$\Ree F(N_*)>\Ree F(N_0)-\varepsilon/2$, and a closed disc
+$\overline B\subset(U\setminus\{N_0\})\cap\Omega$ centred at $N_*$ on which
+$\Ree F>\Ree F(N_0)-\varepsilon$ and $G(\overline B)$ covers a disc of radius $\delta>0$ around
+$G(N_*)$. Expanding $\nu\sqrt{\Delta}=2NL[1+O(L^{-2})]$ and
+$-(s_1-i\nu)/(s_1+i\nu)=1+O(L^{-1})$ uniformly on $\overline B$, \eqref{eq:robinzero} becomes
+\begin{equation}
+h_\ell(N) \;\equiv\; G(N) \;-\; \frac{\ln\tau_0(N)}{2iL} \;+\; O(L^{-2})
+\;=\; \frac{\pi k}{L},
+\qquad k\in\mathbb Z
+\label{eq:quantization}
+\end{equation}
+Since $|h_\ell-G|=o(1)$ uniformly on $\overline B$, for every sufficiently large $\ell$ there
+exists $k_\ell$ with $|\pi k_\ell/L-G(N_*)|\le\pi/(2L)<\delta/4$, and Rouch\'e's theorem
+yields a simple zero $N_b\in B\subset\Omega$ with $\Ree F(N_b)>\Ree F(N_0)-\varepsilon$.
+Together with (i), this proves \eqref{eq:largelexcess}. Moreover, for any $\eta>0$ such that
+the singular-background locus avoids the compact set
+$K_\eta\equiv\{N\in\overline\Omega:\Ree F(N)\ge\Ree F(\bar N)+\eta\}$ (at $a=-1$ the locus
+meets $\partial\Omega$ only at $N=-ir$ and, for $r>1$, at $\bar N$ itself, neither of which
+lies in $K_\eta$; appendix~\ref{app:determinant}), $y_\kappa(1;N)$ has only finitely many zeros
+in $K_\eta$ at each fixed $\ell$.
+
+On $\overline B\subset U\setminus\{N_0\}$, the hypothesis holds for $\phi(0)=0$
+($\tau_0=1+O(L^{-1})$), every fixed-width state $b>0$ ($\tau_0=-1+O(L^{-1})$), and every
+vacuum-type state $\gamma>0$: $\tau_0=-(\gamma-1)/(\gamma+1)+O(L^{-1})$ for $\gamma\neq1$,
+while at $\gamma=1$ the leading $\pm i\nu$ terms cancel against $s_0(N)\neq0$ (leaving a single
+moving root at $N_0+O(L^{-1})\notin\overline B$ for large $\ell$), so
+$|\ln\tau_0|=\ln L+O(1)=o(\ell)$. On the full line $(-\infty,\infty)$, both contributing
+thimbles $\mathcal J(\bar N)$ and $\mathcal J(-\bar N^*)$ obey
+$\Ree F\le\Ree F(\bar N)<\Ree F(\pm N_0)$, so the identical argument applies at $\pm N_0$.~\hfill$\square$
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.68\textwidth]{fig9_zeros}
+\caption{Largest excess $\Ree F(N_b)-\Ree F(\bar N)$ among enclosed zeros of the Dirichlet
+fluctuation determinant for $a=-1$, $q_f=10$, $\hbar=1$ ($\ell=2,3,5,10$), plotted beneath
+the exact universal limit $2\pi^2u^2(3r+2u)$ (dashed curve) of proposition~2. In $111$ of $132$
+width--harmonic pairs at least one crossed zero exceeds the saddle (reaching $55.86$ at
+$r=1.9$), and the points climb toward the dashed curve as $\ell$ grows. No zero is crossed at
+$r=1/2$ (dotted line); the solid line marks $r=1$.}
+\label{fig:zeros}
+\end{figure}
+
+\medskip\noindent\textbf{Corollary (Non-cancellation at $\phi_1=0$).}
+\emph{Fix $\ell$ sufficiently large that proposition~2(ii) produces a simple zero in $\Omega$
+with $\Ree F(N_b)>\Ree F(\bar N)$, and take $\eta>0$ such that the singular-background locus
+avoids $K_\eta=\{N\in\overline\Omega:\Ree F(N)\ge\Ree F(\bar N)+\eta\}$ and no zero lies on
+$\partial K_\eta$. Let $M\equiv\max_{N_b\in K_\eta}\Ree F(N_b)$ (taking $\eta<M-\Ree F(\bar N)$)
+and consider the one-loop integral \eqref{eq:Ig} with an even number $g=2p$ of modes
+($p\ge1$) satisfying $\kappa(N_b)\neq0$ at the maximizing zeros (or $m_0(N_b)\neq0$ for
+$\phi(0)=0$). Provided no two distinct maximizing zeros share the exact same complex value of
+$F$, the leading residue sum cannot cancel as $\hbar\to0^+$, so}
+\[
+\limsup_{\hbar\to0^+}\,\hbar^{p-1}\,e^{-M/\hbar}\,|I_g(\hbar)| \;>\; 0,
+\]
+\emph{and the saddle $\bar N$ does not govern the integral.}
+
+\medskip\noindent\emph{Proof.}
+Deforming the half-line inside $\overline\Omega$ past $K_\eta$ onto a contour in
+$\{\Ree F\le\Ree F(\bar N)+\eta\}$ (passing around the zeros in $K_\eta$ and staying away from
+the singular locus), Cauchy's theorem equates $I_g$ to $2\pi i$ times the sum of residues at
+the finitely many zeros in $K_\eta$ plus a remainder bounded by
+$O(e^{(\Ree F(\bar N)+\eta)/\hbar})$ times powers of $\hbar$. At each maximizing zero $N_j$
+($\Ree F(N_j)=M$) of order $p$, $F'(N_j)\neq0$ (the only critical points of $F$ are the four
+saddles \eqref{eq:saddlesgeneral}, none of which lies in $\Omega$), so the residue has leading
+term $[(p-1)!]^{-1}a_j\,(F'(N_j)/\hbar)^{p-1}e^{F(N_j)/\hbar}[1+O(\hbar)]$ with $a_j\neq0$.
+Factoring out $\hbar^{-(p-1)}e^{M/\hbar}$ leaves a finite sum
+$\sum_{k=1}^m c_k e^{i\omega_k/\hbar}+O(\hbar)$ with $c_k\neq0$ and pairwise distinct real
+frequencies $\omega_k=\Imm F(N_{j_k})$. Its mean square over long intervals in $1/\hbar$ equals
+$\sum_{k=1}^m |c_k|^2>0$, so the $\limsup$ is strictly positive.~\hfill$\square$
+
+\medskip
+Figure~\ref{fig:zeros} shows the enclosed zeros for $\phi(0)=0$ sitting strictly below the
+exact limit curve $2\pi^2u^2(3r+2u)$ and approaching it with increasing $\ell$. Three further
+points clarify the mechanism:
+\begin{enumerate}
+\item \emph{Mode vacuum ($\gamma=1$).} At $a=-1$, $q_f=10$, and $r=0.70$ ($u=-0.4$,
+$N_0=\sqrt{8.6}$), the $\ln L/(2iL)$ shift in \eqref{eq:quantization} delays entry into $\Omega$
+only logarithmically: the largest enclosed excess climbs from $-4.99$ at $\ell=5$ through
+$+1.54$ ($\ell=20$), $+3.51$ ($\ell=80$), and $+4.07$ ($\ell=320$), approaching
+$2\pi^2u^2(3r+2u)=4.11$.
+\item \emph{Smeared Dirichlet limit $a=0$ \cite{Yamada2025reg,Yamada2026}.} Here
+$N_0=\sqrt{q_f}$ hits the singular endpoint $q(0;N_0)=0$, where $G(N_0+\zeta)\propto\zeta^{-1/2}$
+diverges into $\Imm N>0$. Infinitely many enclosed zeros accumulate at $N_0$ \emph{already at
+fixed $\ell$}, so the supremum $2\pi^2u^2(3r+2u)$ is approached (never reached) at each fixed
+$\ell\ge2$ ($20.63$ at $a=0$, $r=0.5$, $q_f=10$).
+\item \emph{Conformal-scalar escape.} Adding a scalar mass or non-minimal coupling shifts
+\eqref{eq:quantization} only at $O(L^{-1})$ and leaves \eqref{eq:largelexcess} intact for
+untuned states---except at the conformal point ($m=0,\xi=1/6$) in its conformal vacuum, where
+$q^{1/2}\chi\propto e^{-i(n+1)\eta}$ has no determinant zeros anywhere in the $N$-plane.
+\end{enumerate}
+
+\emph{Remark on UV regularization.}
+The proof of proposition~2 also shows that every disc centred on $\Gamma_0\setminus\{N_0\}$
+near $N_0$ contains a zero of $y_\kappa(1;N)$ for all sufficiently large $\ell$, so the zeros
+of the full tensor tower accumulate at every point of this arc. A local regularization of the
+product over $\ell$ that multiplies it by a non-vanishing analytic factor leaves these zeros in
+place. We therefore expect the regularized tensor determinant (as in \cite{AMN2024oneloop}) to
+have $\Gamma_0$ as a natural boundary near $N_0$, rather than to be free of the obstruction.
+
+\subsection{Low-multipole illustration and the near-bounce collision}
+\label{sec:direct}
+
+To test finite-$\ell$ dominance directly (at $\phi_1=0$, $a=-1$, $q_f=10$), we integrate out
+$g$ quadrupole amplitudes ($\ell=2$):
+\begin{align}
+I_g \;&=\; \int_0^\infty\! dN\,\big(N+ir\big)^{-1/2}\,e^{i\Seff(N)/\hbar}\,P(N)^{g},
+\label{eq:Ig}\\
+P(N) \;&=\; \left[\frac{\kappa(N)}{y_\kappa(1;N)}\right]^{1/2}
+\label{eq:PN}
+\end{align}
+with $\kappa(N)=2\pi^2q(0;N)^2\beta_\phi/N$ (or $P=[m_0/(2\pi i\hbar\,y(1;N))]^{1/2}$,
+$m_0=2\pi^2q(0;N)^2/N$, for $\phi(0)=0$; vacuum-type states use $\kappa(N)=-i\gamma q(0;N)/(LN)$).
+Evaluating \eqref{eq:Ig} along the real half-line, along the thimble, and by summing enclosed
+residues in $1\le\Ree N\le6$ agrees closely: for $g=2$, half-line minus thimble matches
+$2\pi i$ times the enclosed residue to $10^{-9}$, and at $r=0.70$ the thimble converges to
+$I_0P(\bar N)^g$ down to $\hbar=0.02$. Direct half-line integration confirms the sign test in
+table~\ref{tab:direct} wherever double precision suffices: at $r=0.70$, $g=2$, the ratio of
+half-line to saddle value grows for $\phi(0)=0$ ($9.7$ at $\hbar=1$ to $16.1$ at $\hbar=0.5$)
+and $\gamma=0.3$ ($8.6$ to $22.8$ at $\hbar=0.25$), and approaches unity for $b=1$ ($1.18$ down
+to $1.03$). At $r=1.2$ and $b=1$, the half-line integral exceeds the thimble by
+$4.5\times10^{15}$ at $\hbar=1$.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}l c c c c c c@{}}
+\toprule
+initial state of the mode & $r=0.29$ & $0.55$ & $0.70$ & $0.90$ & $1.2$ & $2.0$\\
+\midrule
+$\phi(0)=0$       & $+2.3$  & $-0.16$ & $+0.26$ & $+1.9$ & $+2.9$ & $+0.77$\\
+fixed width, $b=0.01$ & $+0.53$ & none & $-2.2$ & $-2.1$ & $-2.5$ & $-4.4$\\
+fixed width, $b=0.1$  & $+5.3$  & none & none   & $-4.0$ & $-4.7$ & $+47$\\
+fixed width, $b=1$    & $-15$   & none & none   & $-3.9$ & $+31$  & $+44$\\
+vacuum type, $\gamma=0.3$ & $+1.2$ & none & $+0.14$ & $+1.6$ & $+2.1$ & $-0.95$\\
+vacuum type, $\gamma=1$   & $-0.22$ & none & $-5.9$ & $-5.4$ & $-6.1$ & $-10$\\
+vacuum type, $\gamma=3$   & $+5.3$ & none & none & $-5.2$ & $-6.4$ & $-7.9$\\
+\bottomrule
+\end{tabular}
+\caption{Largest value of $\Ree F(N_b)-\Ree F(\bar N)$ among enclosed quadrupole ($\ell=2$)
+zeros for $a=-1$, $q_f=10$. Positive entries indicate that the saddle does not dominate the
+half-line integral as $\hbar\to0$; ``none'' means no zero is enclosed. For $r>1$ the saddle is
+Hartle--Hawking (where $q(0;\bar N)=0$, so the thimble integral scales as a power of $\hbar$
+from $P(N)^2\propto(N-\bar N)^{(\ell+2)/2}$ for Dirichlet/fixed-$b$ or $(N-\bar N)^{\ell/2}$
+for vacuum states, leaving the exponential sign test unchanged).}
+\label{tab:direct}
+\end{table}
+
+Table~\ref{tab:direct} illustrates finite-mode truncations such as Bianchi~IX ($\ell=2$ only)
+at these six widths: $\phi(0)=0$ fails almost everywhere (passing at $r=0.55$ in the table),
+$b=0.01$ passes at every tested width with $u<0$ (failing at $r=0.29$, $+0.53$), and the mode
+vacuum $\gamma=1$ passes at every width tested (with direct integration performed at
+$r=0.29,0.70,1.2$). In the full $S^3$ tower, however, the obstruction already appears at low
+multipoles: at $r=0.70$, every tested fixed-width state with $b\ge0.025$ fails at $\ell=3$, and for
+$\gamma=1$ enclosed-zero searches uncover dominant zeros at $(r,\ell)=(0.90,5)$ ($+3.09$),
+$(1.20,3)$ ($+8.73$), $(1.20,5)$ ($+3.88$), and $(2.00,3)$ ($+2.54$). Finally, where a crossed
+zero dominates, its quantitative residue is unreliable because a determinant zero marks a mode
+caustic (a zero-mode flat direction of the quadratic action) where quadratic perturbation
+theory breaks down.
+
+\emph{Near-bounce collision ($r=1/2$).}
+Proposition~2 assumes $u\neq0$ and does not govern the real bounce $r=1/2$ itself. Although no
+zero is crossed there, our scan across thirty-three widths in $0.08\le r\le1.9$ shows that the
+nearest zero to the thimble tracks it closely for $r\ge0.39$ (within $0.007$--$0.17$ saddle
+Gaussian half-widths) and approaches the saddle at $r=1/2$, where its suppression drops to
+$0.003$--$1.65$ (at $\hbar=1$, $\ell=2,\dots,15$). Near $u=0$, a zero mode sits essentially at
+the saddle and requires a collective-coordinate treatment.
+
+% ============================================================================
+\section{Discussion}
+\label{sec:discussion}
+\label{sec:consequences}
+\label{sec:stableregime}
+\label{sec:othercoeff}
+% ============================================================================
+
+Taken together, propositions~1 and~2 separate the saddle-point and one-loop questions across
+the Robin family. At the saddle-point level, table~\ref{tab:phases} summarizes how the
+no-boundary coefficient $a=-1$ is revised: all-mode stability and no-boundary
+$\Lambda$-dependence begin together at $r=1/2$, half the critical width, rather than at the
+Hartle--Hawking transition $r=1$ quoted in \cite{DTL2019,AMN2023}. Throughout $1/2<r<1$ the
+contributing saddle is still $\bar N_1$ with finite initial size $\bar q(0)=1-u^2>0$, and
+when it collides with $\bar N_4$ at $r=1$ in a third-order transition
+(appendix~\ref{sec:further}), neither perturbation stability nor the sign of
+$\partial_\Lambda\ln|\Psi|$ changes. The same mechanism works without a Hartle--Hawking saddle
+at all: for $-1<a<0$, $u$ crosses zero at $r=-1/(2a)$ and approaches $a$ with no-boundary
+weight (a fraction $|a|(3-a^2)/2$ of the Hartle--Hawking slope) and stable perturbations
+($c_2=-186.7,-144.9,-132.2$ for $a=-0.3,-0.5,-0.8$ at $q_f=10$). Conversely, for $0\le a\le1$—including
+the smeared Dirichlet limit $a=0$ of \cite{Yamada2025reg,Yamada2026}—$u$ stays in $(0,1]$, so
+the weight remains of tunneling type and untuned perturbations remain unstable at high $\ell$.
+Note also that whereas the Kontsevich--Segal--Witten angle condition
+$\sum_\mu|\arg\lambda_\mu|<\pi$ \cite{KS2021,Witten2021} (analyzed on these saddles in
+\cite{AMN2025degen}) is symmetric under conjugation ($u\to-u$), the fixed-orientation
+Lorentzian weight $e^{iS}$ picks out the $u<0$ side.
+
+\begin{table}[htb]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}l l l l l@{}}
+\toprule
+width $r$ & $u$ & contributing saddle & dependence on $\Lambda$ & perturbations\\
+\midrule
+$0\le r<\tfrac12$ & $0<u\le1$ & $\bar N_1$, complex & tunneling type & unstable\\
+$r=\tfrac12$ & $0$ & $\bar N_1$, real bounce & stationary & marginal$^*$\\
+$\tfrac12<r<1$ & $-1<u<0$ & $\bar N_1$, complex & no-boundary type & stable\\
+$r=1$ & $-1$ & collision of $\bar N_1$ and $\bar N_4$ & no-boundary type & stable\\
+$1<r<r_{\rm e}$ & $-1$ & $\bar N_4$, Hartle--Hawking & no-boundary type & stable\\
+\bottomrule
+\end{tabular}
+\caption{Saddle-point phase structure of the Robin family for $a=-1$ ($r<r_{\rm e}$).
+($^*$At $r=1/2$, perturbations are marginal for $\phi(0)=0$ and strictly stable for
+normalizable Gaussian states.)}
+\label{tab:phases}
+\end{table}
+
+At one loop, however, the same complex saddles fail to control the lapse integral at high
+multipole, connecting our results directly to three earlier analyses of determinant
+singularities. Feldbrugge, Lehners, and Turok \cite{FLTinconsistencies} noted real, off-shell
+lapse singularities on the defining real-$N$ contour while avoiding the thimble; proposition~2
+extends this into the complex $N$-plane across $a<0$ and all untuned initial states, proving
+that contour deformation encloses dominant complex-$N$ zeros. Mallik and Narain \cite{MN2026}
+expressed the off-shell tensor modes through associated Legendre functions
+$P_1^{\pm\xi_\ell},Q_1^{\pm\xi_\ell}$ ($\xi_\ell=\nu$ in \eqref{eq:generalzsol}) and
+encountered singularities requiring a complexification of $\Lambda$. Most recently, Ailiga,
+Mondal, and Narain \cite{AMN2026IR} found determinant poles on the real axis $q_f>3k/\Lambda$
+at $c=0$ ($u=0$): $m$ poles for $\ell=2m+1$ and $m-1$ poles for $\ell=2m$, matching the
+conjugate-point count $k=1,\dots,\lceil\ell/2\rceil-1$ of \eqref{eq:conjugate} exactly.
+Turning on $c>0$ ($u<0$) moves those real-$q_f$ poles into the complex plane, yet
+proposition~2 shows that deforming the lapse contour still crosses dominant complex-$N$ zeros
+on the stabilized $u<0$ side.
+
+These conclusions rest on standard minisuperspace assumptions: we treat perturbations only to
+quadratic order with no backreaction, specify the Robin width externally, and leave the
+constrained scalar sector of gravity outside the test-scalar analysis of
+section~\ref{sec:other}. Even within that setting, two sharp questions remain open for future
+work. First, it remains to establish whether the regularized full tensor determinant—once ghost
+and gauge-fixing determinants and the effect of an $i\epsilon$ prescription or complexified
+$\Lambda$ are included—indeed exhibits $\Gamma_0$ as a natural boundary near $N_0$, as the
+accumulation of zeros in proposition~2 suggests. Second, because each determinant zero marks a
+mode caustic where quadratic perturbation theory breaks down, understanding how nonlinear
+backreaction along the zero-mode flat directions modifies the one-loop amplitude is an
+important next step.\footnote{The code and data that reproduce every result in this paper are
+available at \url{https://github.com/avermeersch/qc-no-boundary-theorem}.}
+
+\begin{acknowledgments}
+Claude and Antigravity assisted with calculations, code, and drafting. The author verified
+all results and citations and takes full responsibility for the content.
+\end{acknowledgments}
+
+% ============================================================================
+\appendix
+% ============================================================================
+
+\section{Conventions and units}
+\label{app:conventions}
+
+We use the rescaled variables of \cite{ChouNishimura2025}, $\tilde q=H^2q_{\rm phys}$ and
+$\tilde N=H^2N_{\rm phys}$, so the action is multiplied by $1/H^2$ and $\hbar=H^2=\Lambda/3$
+(with $V_3=2\pi^2$). The parameter $\alpha$ is unchanged and $\bt_{\rm phys}=\bt/H^2$, so
+$r=3\pi^2\bt=\pi^2\Lambda\bt_{\rm phys}$. Table~\ref{tab:conventions} lists conversions at
+$a=-1$.
+
+\begin{table}[htb]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.8cm}p{4.0cm}p{7.4cm}@{}}
+\toprule
+quantity & tilde units & physical, and the literature\\
+\midrule
+critical width & $\btc = 1/3\pi^2$ & $1/\pi^2\Lambda$, equal to $\bar\beta_c = 2/H^2$ of \cite{DTLS2019} and to $\beta_{\min}$ of \cite{DTL2019}\\
+weights, with $S_B$ as in \eqref{eq:SB} & $e^{\pm4\pi^2/\hbar}$ & $e^{\pm12\pi^2/\Lambda}$\\
+Robin data & $\alpha = -6\pi^2i$, $\beta = -i\bt$ & $\alpha_0 = -i$, $\beta_0 = 6\pi^2\beta$ of \cite{DTLS2019}\\
+Robin parameter & $r = 3\pi^2\bt$ & $\pi^2\Lambda\bt_{\rm phys}$, and $x = 1/r$ of \cite{AMN2023}, $\beta_A = -1/2\pi^2\beta$ of \cite{AMN2025degen}\\
+saddles & \eqref{eq:saddlesgeneral} & Eqs.~(2.30) and (2.31) of \cite{ChouNishimura2025}\\
+\bottomrule
+\end{tabular}
+\caption{Conversion between rescaled variables, physical units, and literature conventions.}
+\label{tab:conventions}
+\end{table}
+
+Equating the lapse-action pole $N_p=-ir$ with $N_p=-3/(2\beta_A)$ in \cite[Eq.~(32)]{AMN2025degen}
+gives
+\begin{equation}
+\beta_A \;=\; -\frac{1}{2\pi^2\beta}, \qquad\text{so that}\qquad
+\frac{3}{\beta_A} \;=\; 6\pi^2 i\bt \;=\; 2ir
+\label{eq:amndict}
+\end{equation}
+In \cite{AMN2023}, $x=1/r$, the sign change at $x_0=2+2^{1/3}+2^{2/3}$ matches
+$r=1-2^{-1/3}$, and $3k/\Lambda-P_i/\beta_A-3\Lambda/4\beta_A^2$ in their Eq.~(106) equals
+$1-A$.
+
+\section{Reduction, massive scalars, and auxiliary mode identities}
+\label{app:derivations}
+\label{app:largel}
+\label{app:determinant}
+
+\subsection*{Reduction of the action and on-shell action}
+
+For $ds^2=-\mathcal N^2dt^2+\mathsf a^2d\Omega_3^2$, inserting the Ricci scalar into the
+Einstein--Hilbert action, integrating $\ddot{\mathsf a}$ by parts against the
+Gibbons--Hawking--York term, and setting $q=\mathsf a^2$, $N=\mathcal N\sqrt q$ with
+$3V_3=6\pi^2$ gives \eqref{eq:action}. Eliminating $c_0,c_1$ in the classical solution
+$\bar q=N^2t^2+c_1t+c_0$ via the final Dirichlet and initial Robin conditions yields
+\eqref{eq:Seff}; shifting $N=X+3\pi^2\beta$ gives \eqref{eq:mapping}--\eqref{eq:constant},
+with Gaussian fluctuation measure $(N-3\pi^2\beta)^{-1/2}=X^{-1/2}$. With $s_f=\sqrt{q_f-1}$,
+$s_i=\sqrt{A-1}$, and $\epsilon_{1,2}=\pm1$, the Dirichlet saddle action simplifies to
+\begin{equation}
+\SD(\bar X_{\epsilon_1\epsilon_2}) \;=\; -4\pi^2\left[\epsilon_1(q_f-1)^{3/2} + \epsilon_2(A-1)^{3/2}\right]
+\label{eq:onshell}
+\end{equation}
+Near $\bar q(0)=0$, $\bar q\approx 2i\bar Nt$ turns \eqref{eq:modeaction} into an Euler
+equation with Frobenius exponents $\ell/2$ and $-(\ell+2)/2$; matching $y\approx t$ at
+$t_*\sim\bar q(0)/|2\bar N|$ yields $|y_\ell(1)|\sim\bar q(0)^{-(\ell-2)/2}$, which is
+\eqref{eq:GYscaling}.
+
+\subsection*{Uniqueness for massive and non-minimally coupled scalars}
+
+In the complex $s$-plane ($s=\bar N_1 t-iu$, $\bar N_1=s_f+iu$), $\hat Y(s)\equiv\bar N_1 y(t)$
+solves $[(1+s^2)^2\hat Y']'+[n(n+2)+M^2(1+s^2)]\hat Y=0$ with $M^2=(m^2+12\xi H^2)/H^2$,
+$\hat Y(-iu)=0$, and $\hat Y'(-iu)=1$. Its only singular points are $s=\pm i$, so $\hat Y$ is
+single-valued on $\mathbb C\setminus((-i\infty,-i]\cup[i,+i\infty))$. For $-1<u<0$
+($w\equiv-u\in(0,1)$), deforming to the L-shaped path $[iw,0]\cup[0,s_f]$ preserves
+$(\hat Y(s_f),\hat Y'(s_f))$. On $s=i\sigma$ ($\sigma\in[0,w]$), $f(\sigma)\equiv i\hat Y(i\sigma)$
+is real and solves $[(1-\sigma^2)^2f']'=[n(n+2)+M^2(1-\sigma^2)]f$ with $f(w)=0$, $f'(w)=-1$;
+integrating by parts gives
+\[
+\Imm\big[\hat Y'(0)\overline{\hat Y(0)}\big]
+\;=\; \int_0^w d\sigma\left[(1-\sigma^2)^2 f'(\sigma)^2
+  + \big(n(n+2)+M^2(1-\sigma^2)\big)f(\sigma)^2\right] \;>\; 0
+\]
+for every $M^2\ge0$ and $n\ge0$. Wronskian conservation along the real segment $s\in[0,s_f]$
+keeps $q_f^2\,\Imm[\hat Y'(s_f)\overline{\hat Y(s_f)}]=\Imm[\hat Y'(0)\overline{\hat Y(0)}]>0$
+(and as $w\to1^-$ with $n\ge1$, $f(\sigma)\sim(1-\sigma)^{n/2}$ gives the same inequality).
+Thus $\hat Y(s_f)\neq0$ and $c_n(u)<0$ for $-1\le u<0$ (with $n\ge1$ at $u=\pm1$), and
+$c_n(u)>0$ for $0<u\le1$ by conjugation.
+
+\subsection*{Conjugate points, fixed-width zeros, and vacuum uniqueness}
+
+At $u=0$, $y(0)=0$ vanishes again at $s=s_f$ when the phase of $Y_+$ in \eqref{eq:generalzsol}
+advances by a multiple of $\pi$:
+\begin{equation}
+\Phi_\ell(s_f) \;\equiv\; (\ell+1)\arctan s_f \;-\; \arctan\frac{s_f}{\ell+1} \;=\; k\pi,
+\qquad k = 1,\dots,\left\lceil\tfrac{\ell}{2}\right\rceil - 1
+\label{eq:conjugate}
+\end{equation}
+(none for $\ell\le2$; $q_f=2.3246$ for $\ell=3$; $1.3596,4.8590$ for $\ell=5$; four for
+$\ell=10$, largest $6.3042$). Away from these points, \eqref{eq:generalT} gives flanking peaks
+whenever $\cos2\Phi_\ell>0$ with exact height
+$|c_\ell^{\rm peak}|/|c_\ell^{\rm HH}|=1/|\sin2\Phi_\ell|$ ($125/44\simeq2.84$ for $\ell=2$
+at $q_f=10$, growing as $q_f^{3/2}$ for even $\ell$; no peaks for $\ell=3$ at $q_f=10,40$).
+
+On the fixed-width ray $\beta_\phi=-ib$, solving $y_\ell(1)=0$ from \eqref{eq:generalT} gives
+$|\beta_\phi|=g_\ell(u)$ wherever
+\begin{equation}
+g_\ell(u) \;=\; \frac{1}{2\pi^2 L^2(1-u^2)}\,
+  \frac{(\nu-u)-(\nu+u)R_\ell(u)}{1+R_\ell(u)},
+\qquad
+R_\ell(u) \;\equiv\; \left(\frac{1-u}{1+u}\right)^{\!\nu}e^{2i\Phi_\ell(s_f)}
+\label{eq:glclosed}
+\end{equation}
+is real and positive. Since $\Imm g_\ell\propto-\sin(2\Phi_\ell)$, zeros occur if and only if
+$2\Phi_\ell(s_f)=k\pi$. At $q_f=10$, $e^{2i\Phi_\ell(3)}=[(-4+3i)/5]^\nu(\nu-3i)^2/(\nu^2+9)$
+is real only if $5^\nu\mid(\nu^2+9)$, impossible for $\nu\ge2$; thus $y_\ell(1)$ vanishes
+nowhere on the two-parameter family at $q_f=10$.
+
+For the vacuum-type state \eqref{eq:kappavac}, differentiating
+$\ln|\tau_{\rm vac}(u)|=\ln|\nu-\gamma L-u|-\ln(\nu+\gamma L+u)-\nu\lambda_u$ yields
+\begin{equation}
+\frac{d}{du}\ln\big|\tau_{\rm vac}(u)\big| \;=\;
+\frac{2\nu\big[(\gamma^2-1)L^2 + 2\gamma L\,u\big]}
+  {(1-u^2)\,(u+\gamma L-\nu)\,(u+\gamma L+\nu)}
+\label{eq:dvactau}
+\end{equation}
+For $\gamma\ge1$, $|\tau_{\rm vac}(u)|$ decreases strictly from $|\tau_{\rm vac}(0)|<1$ to $0$
+on $[0,\max(0,\nu-\gamma L))$ and increases strictly to $+\infty$ on $(\max(0,\nu-\gamma L),1)$,
+proving a unique root on $(0,1)$ for every $\ell\ge2$. The same uniqueness holds for
+$0<\gamma\le\gamma_c(\ell)\equiv\ell/\sqrt{\ell(\ell+2)}$ (where $\frac{d}{du}\ln|\tau_{\rm vac}|>0$
+on $(0,1)$); only inside $\gamma_c(\ell)<\gamma<1$ can three crossings occur.
+
+Finally, for the singular-background locus $q(t;N)=0$ at $a=-1$, setting $t=1-\delta$ and
+$M=q_f/\delta$ in \eqref{eq:c0general} gives the asymptote $\Imm N\to-r/2$ (supremum for
+$r\le2$; for $r>2$ it reaches $-0.949$ at $r=3.25$, $q_f=10$), staying outside $K_\eta$ in
+proposition~2 across all thirty-three widths tested in $0.08\le r\le1.9$.
+
+\section{Width bounds and further properties of the exact wave function}
+\label{sec:further}
+
+\paragraph{The critical point ($a=-1$).}
+Here $D=(1-r)^2$, so $z(A)=k^{2/3}(1-r)^2\ge0$ has a double zero at $r=1$ \cite{FLT2017,AMN2023,AMN2025degen}.
+The unnormalized exponent \eqref{eq:weights} is
+\begin{equation}
+\hbar\ln|\Psi| \;=\; 4\pi^2\times
+\begin{cases}
+1 - 2(1-r)^3, & r<1,\\
+1, & r>1
+\end{cases}
+\label{eq:envelope}
+\end{equation}
+continuous with its first two derivatives at $r=1$, while its third derivative jumps by
+$48\pi^2$ (a Gross--Witten--Wadia third-order transition \cite{GW1980,Wadia1980}, smoothed by
+$\Ai(z)$ over $|1-r|\sim k^{-1/3}$).
+
+\paragraph{Coefficients $a<-1$.}
+Between $r_-$ and $r_+=-a+\sqrt{a^2-1}$, $z(A)<0$ and the two saddles contribute equally with
+oscillating $|\Psi|$ (varying between $0.0051$ and $0.2228$ of the single-saddle envelope at
+$a=-2$, $q_f=10$). Above $r_+$, $u<-r_+<-1$ ($\bar q(0)<0$).
+
+\paragraph{Endpoint and singular-geometry bounds.}
+The endpoint term $E$ in \eqref{eq:exact} has leading exponent
+\begin{equation}
+\Ree F(0) \;=\; -\frac{3\pi^2 q_f\left(q_f + 4ar\right)}{2r}
+\label{eq:arc}
+\end{equation}
+matching \cite[Eq.~(3.1)]{ChouNishimura2025} at $a=-1$. It dominates beyond $r_{\rm e}$, which
+for $a=-1$ equals
+\begin{equation}
+r_{\rm e} \;=\; \frac{3q_f^2}{4\left(3q_f-2\right)}
+\label{eq:arcedge}
+\end{equation}
+($2.679$ at $q_f=10$; $3.39,5.47,9.15,27.5$ for $a=-0.8,-0.5,-0.3,-0.1$). The singular-geometry
+bound of \cite[Eq.~(69)]{DTLS2019} reads at $a=-1$
+\begin{equation}
+r \;<\; \frac{3q_f - 4}{q_f - 2}
+\label{eq:dtlsedge}
+\end{equation}
+and is tighter than \eqref{eq:arcedge} for $q_f>12.087$ (root of
+$3q_f^3-42q_f^2+72q_f-32=0$). All perturbation results lie well below both bounds.
+
+\section{Numerical methods}
+\label{app:numerics}
+
+Lapse quadratures and high-order series use $50$--$260$-digit arithmetic (\texttt{mpmath}),
+subdividing contours starting near the pole $X=0$ to control rapid phase oscillations. Mode
+equations use graded-mesh fourth-order Runge--Kutta (checked against adaptive integration to
+$10^{-10}$), and off-shell zeros are seeded from 2D minima of $|y|$ or the exact branch of
+\eqref{eq:quantization}. Picard--Lefschetz flows use unit-speed adaptive integration at
+$\arg\hbar\neq0$.
+
+Key verification checks: (i)~\eqref{eq:exact} agrees with $70$--$260$-digit quadrature to
+$10^{-38}$ or better at $22$ points (worst case $4.4\times10^{-39}$) and beyond $10^{-160}$ at
+two endpoint-dominated points ($a\in\{-1,0,-0.5,-2,-3\}$, $q_f\in\{3,10\}$,
+$\hbar\in\{1,0.3\}$, $r\in[0.1,2.9]$); for $a\in\{-2,-3\}$ below $r_-$ it matches the single
+saddle \eqref{eq:udef} to $3.7\times10^{-5}$--$1.39\times10^{-3}$ at $\hbar=0.0125$;
+(ii)~$|\Psi(\Lambda)|$ at fixed physical width peaks at $r=0.99999,0.500003,0.333336,0.250002$
+for $a=-0.5,-1,-1.5,-2$; (iii)~for direct quadrupole integration (section~\ref{sec:direct})
+at $r=0.29$, $g=2$, half-line/saddle ratios are $87,273,1192$ at $\hbar=1,0.7,0.5$ for
+$\phi(0)=0$ and $0.98,0.99$ at $\hbar=1,0.5$ for $b=1$ (and at $r=0.70$, intermediate ratios
+are $12.6$ for $\phi(0)=0$, $\hbar=0.7$; $12.0,17.7$ for $\gamma=0.3$, $\hbar=0.5,0.35$;
+$1.08,1.05$ for $b=1$, $\hbar=0.5,0.35$). The full test suite and parameter-scan cross-checks
+for \eqref{eq:generalT} are archived in the repository.
+
+\begin{thebibliography}{99}
+
+\bibitem{HartleHawking1983} J.~B. Hartle and S.~W. Hawking, \emph{Wave function of the Universe}, Phys.\ Rev.\ D \textbf{28}, 2960 (1983).
+\bibitem{Vilenkin1982} A. Vilenkin, \emph{Creation of universes from nothing}, Phys.\ Lett.\ B \textbf{117}, 25 (1982).
+\bibitem{Vilenkin1984} A. Vilenkin, \emph{Quantum creation of universes}, Phys.\ Rev.\ D \textbf{30}, 509 (1984).
+\bibitem{FLT2017} J. Feldbrugge, J.-L. Lehners and N. Turok, \emph{Lorentzian quantum cosmology}, Phys.\ Rev.\ D \textbf{95}, 103508 (2017), arXiv:1703.02076.
+\bibitem{Witten2010} E. Witten, \emph{Analytic continuation of Chern--Simons theory}, AMS/IP Stud.\ Adv.\ Math.\ \textbf{50}, 347 (2011), arXiv:1001.2933.
+\bibitem{FLTnosmooth} J. Feldbrugge, J.-L. Lehners and N. Turok, \emph{No smooth beginning for spacetime}, Phys.\ Rev.\ Lett.\ \textbf{119}, 171301 (2017), arXiv:1705.00192.
+\bibitem{FLTinconsistencies} J. Feldbrugge, J.-L. Lehners and N. Turok, \emph{No rescue for the no boundary proposal: Pointers to the future of quantum cosmology}, Phys.\ Rev.\ D \textbf{97}, 023509 (2018), arXiv:1708.05104.
+\bibitem{Matsui2024} H. Matsui, \emph{No smooth spacetime: Exploring primordial perturbations in Lorentzian quantum cosmology}, Phys.\ Rev.\ D \textbf{110}, 023503 (2024), arXiv:2404.18609.
+\bibitem{DiazDorronsoro2017} J. Diaz Dorronsoro, J.~J. Halliwell, J.~B. Hartle, T. Hertog and O. Janssen, \emph{The real no-boundary wave function in Lorentzian quantum cosmology}, Phys.\ Rev.\ D \textbf{96}, 043505 (2017), arXiv:1705.05340.
+\bibitem{DiazDorronsoro2018} J. Diaz Dorronsoro, J.~J. Halliwell, J.~B. Hartle, T. Hertog, O. Janssen and Y. Vreys, \emph{Damped perturbations in the no-boundary state}, Phys.\ Rev.\ Lett.\ \textbf{121}, 081302 (2018), arXiv:1804.01102.
+\bibitem{Janssen2019} O. Janssen, J.~J. Halliwell and T. Hertog, \emph{No-boundary proposal in biaxial Bianchi~IX minisuperspace}, Phys.\ Rev.\ D \textbf{99}, 123531 (2019), arXiv:1904.11602.
+\bibitem{DTL2019} A. Di~Tucci and J.-L. Lehners, \emph{No-boundary proposal as a path integral with Robin boundary conditions}, Phys.\ Rev.\ Lett.\ \textbf{122}, 201302 (2019), arXiv:1903.06757.
+\bibitem{DTLS2019} A. Di~Tucci, J.-L. Lehners and L. Sberna, \emph{No-boundary prescriptions in Lorentzian quantum cosmology}, Phys.\ Rev.\ D \textbf{100}, 123543 (2019), arXiv:1911.06701.
+\bibitem{AMN2023} M. Ailiga, S. Mallik and G. Narain, \emph{Lorentzian Robin Universe}, JHEP \textbf{01}, 124 (2024), arXiv:2308.01310.
+\bibitem{AMN2024GB} M. Ailiga, S. Mallik and G. Narain, \emph{Lorentzian Robin Universe of Gauss--Bonnet gravity}, Gen.\ Relativ.\ Gravit.\ \textbf{57}, 29 (2025), arXiv:2407.16692.
+\bibitem{AMN2025degen} M. Ailiga, S. Mallik and G. Narain, \emph{Resolving degeneracies in complex $\mathbb{R}\times S^3$ and $\theta$-KSW}, JHEP \textbf{02}, 249 (2026), arXiv:2507.10537.
+\bibitem{ChouNishimura2025} C.-Y. Chou and J. Nishimura, \emph{Monte Carlo studies of quantum cosmology by the generalized Lefschetz thimble method}, JHEP \textbf{05}, 142 (2025), arXiv:2407.17724.
+\bibitem{HMOT2024} M. Honda, H. Matsui, K. Okabayashi and T. Terada, \emph{Resurgence in Lorentzian quantum cosmology: No-boundary saddles and resummation of quantum gravity corrections around tunneling saddle points}, Phys.\ Rev.\ D \textbf{110}, 083508 (2024), arXiv:2402.09981.
+\bibitem{AMN2024oneloop} M. Ailiga, S. Mallik and G. Narain, \emph{Boundary choices and one-loop complex gravitational path integral}, Phys.\ Rev.\ D \textbf{111}, 123538 (2025), arXiv:2410.19724.
+\bibitem{VilenkinYamada2018} A. Vilenkin and M. Yamada, \emph{Tunneling wave function of the universe}, Phys.\ Rev.\ D \textbf{98}, 066003 (2018), arXiv:1808.02032; \emph{Tunneling wave function of the universe II: the backreaction problem}, Phys.\ Rev.\ D \textbf{99}, 066010 (2019), arXiv:1812.08084.
+\bibitem{Yamada2025reg} M. Yamada, \emph{New regularization scheme for the wave function of the Universe in the Lorentzian path integral}, Phys.\ Rev.\ D \textbf{113}, 063547 (2026), arXiv:2511.09621.
+\bibitem{Teitelboim1983} C. Teitelboim, \emph{Causality versus gauge invariance in quantum gravity and supergravity}, Phys.\ Rev.\ Lett.\ \textbf{50}, 705 (1983).
+\bibitem{Abdalla2026} A.~I. Abdalla, S. Antonini, R. Bousso, L.~V. Iliesiu, A. Levine and A. Shahbazi-Moghaddam, \emph{Consistent evaluation of the no-boundary proposal}, arXiv:2602.02682.
+\bibitem{Lehners2026} J.-L. Lehners, \emph{Connected geometries in gravitational path integrals, and normalized no-boundary probabilities}, arXiv:2610.08596.
+\bibitem{MN2026} S. Mallik and G. Narain, \emph{IR behaviour of one-loop complex $\mathbb{R}\times S^3$ saddles}, arXiv:2604.21736.
+\bibitem{AMN2026IR} M. Ailiga, A. Mondal and G. Narain, \emph{Initial conditions leave IR imprints in quantum cosmology}, arXiv:2610.39965.
+\bibitem{Yamada2026} M. Yamada, \emph{Small-throat boundary condition for the tunneling wave function of a universe}, Phys.\ Rev.\ D \textbf{114}, 103542 (2026), arXiv:2607.08815.
+\bibitem{LindblomTaylorZhang2017} L. Lindblom, N.~W. Taylor and F. Zhang, \emph{Scalar, vector and tensor harmonics on the three-sphere}, Gen.\ Relativ.\ Gravit.\ \textbf{49}, 139 (2017), arXiv:1709.08020.
+\bibitem{KS2021} M. Kontsevich and G. Segal, \emph{Wick rotation and the positivity of energy in quantum field theory}, Quart.\ J.\ Math.\ Oxford Ser.\ \textbf{72}, 673 (2021), arXiv:2105.10161.
+\bibitem{Witten2021} E. Witten, \emph{A note on complex spacetime metrics}, arXiv:2111.06514.
+\bibitem{GW1980} D.~J. Gross and E. Witten, \emph{Possible third-order phase transition in the large-$N$ lattice gauge theory}, Phys.\ Rev.\ D \textbf{21}, 446 (1980).
+\bibitem{Wadia1980} S.~R. Wadia, \emph{$N=\infty$ phase transition in a class of exactly soluble model lattice gauge theories}, Phys.\ Lett.\ B \textbf{93}, 403 (1980).
+
+\end{thebibliography}
+\end{document}

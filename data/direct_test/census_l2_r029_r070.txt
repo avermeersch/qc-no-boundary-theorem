@@ -1,0 +1,32 @@
+
+r = 0.29051 (u = +0.42), l = 2
+  state           c_l at saddle   zeros in box   crossed   excess Re F of the crossed ones        nearest zero to the real axis
+  Dirichlet         +155.73        11            1        +2.28                                  2.832+0.105i
+  fixed b=0.01      +208.77        10            1        +0.53                                  3.338-0.100i
+  fixed b=0.025      +25.87        10            1        +0.81                                  3.384-0.082i
+  fixed b=0.05       +94.20        11            2        +4.01, -14.41                          3.171+0.071i
+  fixed b=0.1       +107.12        11            2        +5.34, -15.20                          3.151+0.019i
+  fixed b=0.3       +113.10        11            1        -15.13                                 3.138-0.013i
+  fixed b=1         +114.87        12            1        -14.99                                 3.134-0.024i
+  fixed b=3         +115.34        12            1        -14.94                                 3.132-0.027i
+  fixed b=10        +115.51        12            1        -14.92                                 3.132-0.028i
+  vacuum g=0.3      +179.53        10            1        +1.17                                  3.331-0.094i
+  vacuum g=1         -36.39         9            1        -0.22                                  3.433-0.037i
+  vacuum g=3        +100.98        11            2        +5.26, -18.67                          3.157+0.021i
+
+r = 0.70000 (u = -0.40), l = 2
+  state           c_l at saddle   zeros in box   crossed   excess Re F of the crossed ones        nearest zero to the real axis
+  Dirichlet         -159.19         4            1        +0.26                                  3.162-0.150i
+  fixed b=0.01      -142.19         5            1        -2.18                                  3.329-0.101i
+  fixed b=0.025     -131.87         5            1        -4.13                                  3.419-0.211i
+  fixed b=0.05      -124.95         5            1        -3.89                                  2.675+0.209i
+  fixed b=0.1       -120.00         5            0        -                                      2.653+0.157i
+  fixed b=0.3       -115.81         5            0        -                                      2.637+0.122i
+  fixed b=1         -114.13         5            0        -                                      2.632+0.109i
+  fixed b=3         -113.63         5            0        -                                      2.630+0.106i
+  fixed b=10        -113.45         5            0        -                                      2.630+0.104i
+  vacuum g=0.3      -146.64         5            1        +0.14                                  3.212-0.090i
+  vacuum g=1        -133.65         4            1        -5.90                                  3.475-0.017i
+  vacuum g=3        -122.95         4            0        -                                      3.457-0.280i
+
+[exited with code 0]

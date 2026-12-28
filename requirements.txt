@@ -1,0 +1,18 @@
+# Dependencies for the verification suite and the figure scripts.
+#
+# These are the versions the committed results were produced with. The pins are
+# lower bounds rather than equalities: nothing here relies on a version-specific
+# behaviour, and the arbitrary-precision work goes through mpmath, whose output
+# does not drift between releases.
+#
+#     python3 -m venv .venv
+#     source .venv/bin/activate          # Windows: .venv\Scripts\activate
+#     python -m pip install -r requirements.txt
+#
+# Python 3.10 or newer. mutation_auto.py uses ast.unparse (3.9+) and the suite
+# is run on 3.10.12.
+
+mpmath>=1.3.0        # all arbitrary-precision quadrature, series and Borel work
+sympy>=1.14.0        # symbolic derivations and the closed-form assertions
+numpy>=2.2.0         # mode ODEs, scans, the two-parameter square
+matplotlib>=3.10.0   # figures only (pubfigs.py)

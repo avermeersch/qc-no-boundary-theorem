@@ -1,0 +1,444 @@
+{
+  "amn_convention_map.py": {
+    "cap": 10,
+    "hash": "957b2bcb7fa999bc",
+    "hashver": 2,
+    "killed": 10,
+    "n_total": 10,
+    "survivors": [],
+    "tested": 10
+  },
+  "amn_shift_dictionary.py": {
+    "hash": "ce01e3ac43ab67b1",
+    "hashver": 2,
+    "killed": 9,
+    "n_total": 10,
+    "survivors": [
+      [
+        153,
+        "3 -> 4",
+        "lim_neumann = sp.limit(sp.Abs(-3 / (2 * beta_A)).rewrite(sp.Abs), ",
+        false
+      ]
+    ],
+    "tested": 10
+  },
+  "bc_scheme_check.py": {
+    "hash": "fa133d47fdfdb5dd",
+    "hashver": 2,
+    "killed": 8,
+    "n_total": 10,
+    "survivors": [
+      [
+        54,
+        "0.0 -> 1.0",
+        "def c_of(r, qf, l, kind, mu=0.0, n=40000):",
+        false
+      ],
+      [
+        83,
+        "1e-14 -> 1.00000000000001",
+        "assert _d  < 1e-14, 'Dirichlet broke antisymmetry: %.2e' % _d",
+        false
+      ]
+    ],
+    "tested": 10
+  },
+  "claims_check.py": {
+    "hash": "60f6a8914747dfd5",
+    "hashver": 2,
+    "killed": 9,
+    "n_total": 10,
+    "survivors": [
+      [
+        239,
+        "drop unary minus",
+        "for c2 in (1, -1):",
+        false
+      ]
+    ],
+    "tested": 10
+  },
+  "cn_epsilon_regulator.py": {
+    "hash": "427802d7e0f9c060",
+    "hashver": 2,
+    "killed": 9,
+    "n_total": 10,
+    "survivors": [
+      [
+        363,
+        "Mult -> Div",
+        "return [mp.mpc(0)]*SLEN",
+        false
+      ]
+    ],
+    "tested": 10
+  },
+  "covariant_bc.py": {
+    "hash": "46434d924e0755ec",
+    "hashver": 2,
+    "killed": 7,
+    "n_total": 10,
+    "survivors": [
+      [
+        160,
+        "2 -> 2.2",
+        "fl = find_flip(qf, 2, 'D', 0.0)",
+        false
+      ],
+      [
+        227,
+        "0.5 -> -0.5",
+        "'answer 1/2 %+.1e' % (_kind, _it, _w, _f - 0.5))",
+        true
+      ],
+      [
+        151,
+        "0.7 -> 1.7",
+        "b = cl_bc(0.7, qf, l, 'R', g)",
+        false
+      ]
+    ],
+    "tested": 10
+  },
+  "dtl_normalization.py": {
+    "hash": "d7b8b918fd723093",
+    "hashver": 2,
+    "killed": 7,
+    "n_total": 10,
+    "survivors": [
+      [
+        80,
+        "2 -> -2",
+        "for l in (2, 3, 4, 5, 10):",
+        false
+      ],
+      [
+        123,
+        "74 -> 75",
+        "print(\"=\" * 74)",
+        true
+      ],
+      [
+        94,
+        "74 -> 75",
+        "print(\"=\" * 74)",
+        true
+      ]
+    ],
+    "tested": 10
+  },
+  "dtls_window_check.py": {
+    "hash": "e746bf13fd4b79fc",
+    "hashver": 2,
+    "killed": 5,
+    "n_total": 10,
+    "survivors": [
+      [
+        37,
+        "72 -> -72",
+        "print('=' * 72)",
+        true
+      ],
+      [
+        98,
+        "4 -> -4",
+        "for q in (4, 6, 10, 12, 13, 20, 40, 100):",
+        false
+      ],
+      [
+        112,
+        "13 -> 14.3",
+        "for q in (13, 20, 40, 100):",
+        false
+      ],
+      [
+        96,
+        "72 -> 73",
+        "print('=' * 72)",
+        true
+      ],
+      [
+        98,
+        "4 -> -4",
+        "for q in (4, 6, 10, 12, 13, 20, 40, 100):",
+        false
+      ]
+    ],
+    "tested": 10
+  },
+  "external_sources.py": {
+    "hash": "334f84ed2b07a1b5",
+    "hashver": 2,
+    "killed": 7,
+    "n_total": 10,
+    "survivors": [
+      [
+        118,
+        "Div -> Mult",
+        "want = float(-24 * PI**2 * q / (q + 8))",
+        false
+      ],
+      [
+        178,
+        "Mult -> Div",
+        "sols = sp.solve(sp.Eq(4 * sp.pi**2 * (1 - 2 * (1 - r)**3), 4 * sp.",
+        false
+      ],
+      [
+        54,
+        "0.05 -> 0.05500000000000001",
+        "near0 = [x for x in rows if float(x['r']) <= 0.05]",
+        false
+      ]
+    ],
+    "tested": 10
+  },
+  "final_battery.py": {
+    "hash": "d08cb29da0d00dda",
+    "hashver": 2,
+    "killed": 9,
+    "n_total": 10,
+    "survivors": [
+      [
+        29,
+        "Mult -> Div",
+        "while m*e<=Smax: fac[(m*e,m*k)]=g[k]**m/mp.factorial(m); m+=1",
+        false
+      ]
+    ],
+    "tested": 10
+  },
+  "general_alpha.py": {
+    "hash": "4c0fc51a63d3bd9f",
+    "hashver": 2,
+    "killed": 7,
+    "n_total": 10,
+    "survivors": [
+      [
+        190,
+        "2 -> -2",
+        "Y = Y + h * (k1 + 2 * k2 + 2 * k3 + k4) / 6",
+        false
+      ],
+      [
+        149,
+        "Sub -> Add",
+        "N = s1 * sf + s2 * 1j * np.sqrt(D + 0j) - 1j * r",
+        false
+      ],
+      [
+        248,
+        "0.05 -> -0.05",
+        "s2 = seen[0.05][0][1]",
+        false
+      ]
+    ],
+    "tested": 10
+  },
+  "indep_check.py": {
+    "hash": "fd666a2418f3ed91",
+    "hashver": 2,
+    "killed": 8,
+    "n_total": 10,
+    "survivors": [
+      [
+        43,
+        "0 -> 1",
+        "print(\"my independent S_eff == repo/CN Eq(3):\", sp.simplify(Seff_m",
+        true
+      ],
+      [
+        125,
+        "0.3 -> -0.3",
+        "for _r in [0.3, 0.6, 1.2]:",
+        false
+      ]
+    ],
+    "tested": 10
+  },
+  "lambda_ensemble.py": {
+    "hash": "14934e4c65ca4a10",
+    "hashver": 2,
+    "killed": 7,
+    "n_total": 10,
+    "survivors": [
+      [
+        102,
+        "0.0 -> 1.0",
+        "for rv in [0.0, 0.1, 0.206299, 0.3, 0.5, 0.7, 0.9, 1.0]:",
+        false
+      ],
+      [
+        83,
+        "Mult -> Div",
+        "print(\"  f'''    = %+.5f  (constant = 48pi^2)\" % float(48 * PI**2)",
+        true
+      ],
+      [
+        103,
+        "2 -> -2",
+        "v = hbar_ReF(rv) / PI**2",
+        false
+      ]
+    ],
+    "tested": 10
+  },
+  "limits_check.py": {
+    "hash": "d6852a6d2bbb7169",
+    "hashver": 2,
+    "killed": 10,
+    "n_total": 10,
+    "survivors": [],
+    "tested": 10
+  },
+  "mc_predictions.py": {
+    "hash": "92da83e357de57c3",
+    "hashver": 2,
+    "killed": 8,
+    "n_total": 10,
+    "survivors": [
+      [
+        255,
+        "8 -> 8.8",
+        "'|t0| at r=1.2 is not 8 pi^2 (0.2)^3: %s' % mp.nstr(t0, 8)",
+        false
+      ],
+      [
+        196,
+        "0.002 -> 0.0022",
+        "assert d_small/abs(N_small) < 2e-3, (",
+        false
+      ]
+    ],
+    "tested": 10
+  },
+  "pert_derive.py": {
+    "hash": "af51520dd706f39d",
+    "hashver": 2,
+    "killed": 10,
+    "n_total": 10,
+    "survivors": [],
+    "tested": 10
+  },
+  "pert_eq26_final.py": {
+    "hash": "350bf662efc9f469",
+    "hashver": 2,
+    "killed": 9,
+    "n_total": 10,
+    "survivors": [
+      [
+        29,
+        "2 -> 3",
+        "for lval in [2, 3, 4, 5, 10]:",
+        false
+      ]
+    ],
+    "tested": 10
+  },
+  "pl_flow_general.py": {
+    "hash": "ab2efcf310da79a5",
+    "hashver": 2,
+    "killed": 7,
+    "n_total": 10,
+    "survivors": [
+      [
+        128,
+        "1 -> 1.1",
+        "if len(live) == 1:",
+        false
+      ],
+      [
+        98,
+        "2 -> -2",
+        "phi = -np.angle(F2) / 2",
+        false
+      ],
+      [
+        102,
+        "Add -> Sub",
+        "N0 = Ns + sgn * delta * np.exp(1j * phi)",
+        false
+      ]
+    ],
+    "tested": 10
+  },
+  "series_audit.py": {
+    "hash": "68391730cf7a02c2",
+    "hashver": 2,
+    "killed": 8,
+    "n_total": 10,
+    "survivors": [
+      [
+        141,
+        "0 -> 1",
+        "f'finite-order residual outside the expected range: {_ratios[0]}'",
+        false
+      ],
+      [
+        138,
+        "1e-07 -> 1.1e-07",
+        "assert max(_ratios) - min(_ratios) < 1e-7, \\",
+        false
+      ]
+    ],
+    "tested": 10
+  },
+  "two_param_scan.py": {
+    "hash": "1fe1bc89d0c5abe4",
+    "hashver": 2,
+    "killed": 9,
+    "n_total": 10,
+    "survivors": [
+      [
+        303,
+        "0.3 -> -0.3",
+        "vals = [effect(0.30, 50, n) for n in (4000, 8000, 16000)]",
+        false
+      ]
+    ],
+    "tested": 10
+  },
+  "two_sided_robin.py": {
+    "hash": "ecac48f4931010bb",
+    "hashver": 2,
+    "killed": 8,
+    "n_total": 10,
+    "survivors": [
+      [
+        267,
+        "drop unary minus",
+        "ref = tuple(sorted(k for k, v in PG.intersections_general(r0, -1.0",
+        false
+      ],
+      [
+        244,
+        "2 -> -2",
+        "return pi ** 2 * (3 * Y ** 2 / 2 - 3 * (A + B - 2) + 3 * (A - B) *",
+        false
+      ]
+    ],
+    "tested": 10
+  },
+  "unique_crossing.py": {
+    "hash": "3fd35b2520c9edaa",
+    "hashver": 2,
+    "killed": 8,
+    "n_total": 10,
+    "survivors": [
+      [
+        131,
+        "10 -> 11",
+        "for qf, r, l in [(10, 0.3, 2), (10, 0.45, 2), (10, 0.1, 5), (4, 0.",
+        false
+      ],
+      [
+        117,
+        "1.01 -> 2.01",
+        "for qf in (1.01, 1.5, 2, 4, 10, 40, 400, 1e4):",
+        false
+      ]
+    ],
+    "tested": 10
+  }
+}

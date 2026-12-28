@@ -1,0 +1,29 @@
+r = 0.29051, saddle (3+0.41898j), Re F_s = 11.280, c_2 at the saddle = +155.730
+thimble: 397 points, from (0.001-0.272j) to (10.894+5.27j)
+
+hbar = 1   |Psi0| = 1.571258e-01 (two meshes agree to 1.6e-12; shifted line 1.3e-11; thimble 2.1e-12)
+   g  g|c|phi^2/hbar   |I_half|/|Psi0 P(saddle)|   arg diff    mesh agreement  shifted-line   |I_thimble|/|Psi0 P(saddle)|
+   2     0.0               8.70346e+01          -1.077       1.9e-12        2.6e-13         9.80828e-01
+   2     0.5               4.26866e+01          +1.147       1.7e-12        3.1e-13         9.59639e-01
+   2     1.5               2.71493e+01          +2.917       1.9e-12        2.3e-13         9.13596e-01
+  10     0.0               1.35327e+04          -2.599       2.7e-12        1.7e-14         1.21520e+00
+  10     0.5               5.12293e+03          -2.406       2.7e-12        9.9e-15         1.14531e+00
+  10     1.5               8.05565e+02          -1.895       2.6e-12        1.5e-14         1.01661e+00
+
+hbar = 0.7   |Psi0| = 1.316445e-01 (two meshes agree to 1.2e-10; shifted line 5.1e-10; thimble 4.5e-11)
+   g  g|c|phi^2/hbar   |I_half|/|Psi0 P(saddle)|   arg diff    mesh agreement  shifted-line   |I_thimble|/|Psi0 P(saddle)|
+   2     0.0               2.73153e+02          -2.840       2.2e-12        1.7e-12         9.87886e-01
+   2     0.5               1.68451e+02          +0.016       2.8e-12        1.8e-12         9.73788e-01
+   2     1.5               1.27634e+02          +2.283       2.4e-12        1.3e-12         9.41688e-01
+  10     0.0               2.24197e+05          +1.767       3.4e-12        3.6e-14         1.20711e+00
+  10     0.5               7.15147e+04          +2.176       3.3e-12        3.8e-14         1.15738e+00
+  10     1.5               9.05969e+03          -2.992       3.2e-12        1.3e-13         1.06173e+00
+
+hbar = 0.5   |Psi0| = 1.113652e-01 (two meshes agree to 3.7e-09; shifted line 2.2e-08; thimble 7.5e-10)
+   g  g|c|phi^2/hbar   |I_half|/|Psi0 P(saddle)|   arg diff    mesh agreement  shifted-line   |I_thimble|/|Psi0 P(saddle)|
+   2     0.0               1.19157e+03          +1.101       6.9e-12        3.4e-11         9.92271e-01
+   2     0.5               8.93804e+02          -1.658       1.8e-12        2.5e-11         9.82963e-01
+   2     1.5               8.63896e+02          +1.164       5.1e-12        9.4e-12         9.61000e-01
+  10     0.0               4.28798e+06          -0.704       4.3e-12        3.5e-14         1.18921e+00
+  10     0.5               1.11152e+06          +0.003       4.1e-12        2.6e-14         1.15547e+00
+  10     1.5               1.35266e+05          +1.881       4.1e-12        3.9e-13         1.08792e+00

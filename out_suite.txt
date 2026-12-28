@@ -1,0 +1,2063 @@
+
+===== indep_check.py  (PASS, 1.5s)  S_eff re-derived from the action; independent quadrature =====
+EOM fixes  a = N**2    (repo uses a = N^2)
+independent S_eff == CN Eq. (2.26): True
+S_eff - S_D is X-independent (mapping holds): True
+C(nb) = 36*I*pi**4*betatilde*(-3*pi**4*betatilde**2 + 3*pi**2*betatilde - 1)   (eq:constant at a=-1: 4 pi^2 i (w^3-1))
+A(nb) = -3*pi**2*betatilde*(3*pi**2*betatilde - 2)   (eq:XA at a=-1: r(2-r))
+residue of S_eff at pole = 3*pi**2*(-81*pi**8*betatilde**4 + 108*pi**6*betatilde**3 - 18*pi**4*betatilde**2*q_f - 36*pi**4*betatilde**2 + 12*pi**2*betatilde*q_f - q_f**2)/2  (should be nonzero => four-saddle structure)
+
+Saddle exponents Re F  vs  boxed formula 4pi^2(1-2w^3) [V] and 4pi^2 [HH], hbar=1:
+  r=0.3: ReF(V)=12.39622 vs 12.39622 | ReF(HH)=39.47842 vs 39.47842
+  r=0.6: ReF(V)=34.42518 vs 34.42518 | ReF(HH)=39.47842 vs 39.47842
+  r=1.2: ReF(V)=40.11007 vs 40.11007 | ReF(HH)=39.47842 vs 39.47842
+
+Independent quadrature r=0.6, hbar=1: ln|Psi| = 32.8423   (repo/sweep: 32.8423)
+
+ASSERTIONS PASSED: S_eff symbolic match, weights = 4pi^2(1-2w^3)/4pi^2, ln|Psi|=32.8423
+
+===== limits_check.py  (PASS, 2.5s)  Dirichlet and Neumann limits =====
+====================================================================
+DIRICHLET LIMIT  (beta~ -> 0,  r -> 0):
+  Seff(beta~=0) == CN(2.15) with q_i=0 : True
+  ReF(V) at r->0  : -4*pi**2  (= -4pi^2/hbar = -12pi^2/(hbar*Lambda): Vilenkin tunneling)
+  ReF(HH)         : 4*pi**2  (= +4pi^2/hbar: Hartle-Hawking, r-independent)
+  V saddles N=+-sqrt(qf-1)+i(1-2r) -> at r=0: +-sqrt(qf-1)+i ; HH: -+sqrt(qf-1)-i  (Dirichlet saddles, q_i=0)
+====================================================================
+NEUMANN LIMIT  (beta~ -> infinity):
+  Seff(beta~->oo) = 2*pi**2*(N**3 + 3*I*N**2 - 3*N*q_f - 3*I*q_f)
+  is a polynomial in N (no pole) : True | degree: 3
+  --> cubic action => Airy integral (Honda et al. Sec. IV)
+  saddles of the cubic (dS/dN=0): [-sqrt(q_f - 1) - I, sqrt(q_f - 1) - I]
+     expected HH saddles  -i +- sqrt(qf-1): sqrt(q_f - 1) - I , -sqrt(q_f - 1) - I
+  measure (N-3pi^2 beta)^-1/2 * sqrt(-3pi^2 beta) ->  1  (N-independent => flat measure => Airy)
+  Robin: (3pi^2/N)qdot(0)+alpha+q(0)/beta ; as beta->oo the q(0)/beta term -> 0 => Neumann qdot(0)=-N*alpha/3pi^2
+====================================================================
+DIRICHLET numeric convergence  ln|Psi(r)| -> leading exponent -> -4pi^2 :
+  r=0.20: ln|Psi|= -2.8568   leading exp 4pi^2(1-2w^3)= -0.9475
+  r=0.10: ln|Psi|=-20.0484   leading exp 4pi^2(1-2w^3)=-18.0811
+  r=0.05: ln|Psi|=-30.2111   leading exp 4pi^2(1-2w^3)=-28.2172
+  r=0.02: ln|Psi|=-36.8444   leading exp 4pi^2(1-2w^3)=-34.8351
+  r->0 leading exponent -> -39.4784 = -4pi^2  (Vilenkin tunneling weight e^-4pi^2/hbar)
+
+ASSERTIONS PASSED: Dirichlet limit == CN (2.15) at q_i=0 (symbolic);
+  ReF_V -> -4pi^2 and deviation == 8pi^2(1-w^3) (symbolic, vs the definition);
+  Neumann limit is a pole-free cubic whose saddles are exactly -i +- sqrt(qf-1);
+  measure -> 1, N-independent; quadrature tracks the closed form and settles.
+
+===== claims_check.py  (PASS, 0.6s)  headline numerics against committed data =====
+Headline numerical claims, asserted against the committed data
+========================================================================
+  intersection numbers              : 12 cases, both theta signs, pole screening present
+  Borel singularity                 : 4 values match -8pi^2|1-r|^3, negative, symmetric about r=1
+  weights and r* threshold          : r* = 0.206299 < 1/2; window weight > 0
+  eq:antisym stability flip         : 76 c_l values sign-correct about r=1/2; 28 antisymmetric pairs
+  uniform Airy law                  : 16 sweep + 3 fix3 + 3 diag points agree with Airy
+  closed-form on-shell action       : all four saddles, symbolic, and each is stationary
+========================================================================
+ASSERTIONS PASSED
+
+===== external_sources.py  (PASS, 0.4s)  sign and structural checks against published results =====
+Agreement with independently published results
+========================================================================
+  FLT 2017 (arXiv:1705.00192)       : inverse-Gaussian at r->0 reproduced, 8 mode values
+  DTLS 2019 (arXiv:1911.06701 Eq.31): Eq.(31) as printed reduced to -24pi^2 q_f/(q_f+8), then matched by eq:closedform at l=2; 2 q_f values (worst dev 6.2e-22)
+  HMOT 2024 (arXiv:2402.09981)      : positive-axis Euclidean gap vs negative-axis Lorentzian t0 reproduced
+  CN 2025 (arXiv:2407.17724)        : Eqs. (2.30)-(2.31) saddles and CN Eq. (3.1) endpoint matched; S_eff in indep_check.py
+========================================================================
+OPEN -- not asserted against a published number:
+  * HMOT: the unit Stokes constant is verified in euclid2.py (=1 to 1e-3 at hbar=0.4, ray-stable) against direct computation rather than a numerical table quoted in their paper.
+  * CN: the Monte Carlo critical parameter and measured <N> are not re-extracted from arXiv:2407.17724; the analytic saddles, endpoint, and S_eff identity (in indep_check.py) are asserted.
+
+ASSERTIONS PASSED
+
+===== pert_derive.py  (PASS, 0.5s)  mode-sector Frobenius exponents and the real reduction =====
+Frobenius roots (general B): [(-B - sqrt(B**2 - 4*N**2*ell**2 - 8*N**2*ell))/(2*B), (-B + sqrt(B**2 - 4*N**2*ell**2 - 8*N**2*ell))/(2*B)]
+Frobenius roots on HH background (B = 2iN), per mode:
+   l=2   [-2, 1]   -> expect {1, -2}
+   l=3   [-5/2, 3/2]   -> expect {3/2, -5/2}
+   l=5   [-7/2, 5/2]   -> expect {5/2, -7/2}
+   l=10  [-6, 5]   -> expect {5, -6}
+
+On HH saddle: z(t=0)=i, z(t=1)=N4+i = -sqrt(q_f - 1)
+
+ASSERTIONS PASSED: Frobenius exponents l/2 and -(l+2)/2 from the
+  script's own indicial equation AND its roots_HH; z = Nt+i maps the HH
+  background to z^2+1, with t=1 -> z = -s_f real and qbar(1) = q_f
+
+===== pert_eq26_final.py  (PASS, 1.3s)  closed form for the Hartle-Hawking spectrum =====
+Exact analytic c_l  vs  eq:closedform  [-pi^2 l(l+1)(l+2) qf/(qf+l(l+2))]:
+
+  l= 2:  c_l = 24*pi**2*(-s_f**2 - 1)/(s_f**2 + 9)
+         pred= 24*pi**2*(-s_f**2 - 1)/(s_f**2 + 9)     MATCH: True
+  l= 3:  c_l = 60*pi**2*(-s_f**2 - 1)/(s_f**2 + 16)
+         pred= 60*pi**2*(-s_f**2 - 1)/(s_f**2 + 16)     MATCH: True
+  l= 4:  c_l = 120*pi**2*(-s_f**2 - 1)/(s_f**2 + 25)
+         pred= 120*pi**2*(-s_f**2 - 1)/(s_f**2 + 25)     MATCH: True
+  l= 5:  c_l = 210*pi**2*(-s_f**2 - 1)/(s_f**2 + 36)
+         pred= 210*pi**2*(-s_f**2 - 1)/(s_f**2 + 36)     MATCH: True
+  l=10:  c_l = 1320*pi**2*(-s_f**2 - 1)/(s_f**2 + 121)
+         pred= 1320*pi**2*(-s_f**2 - 1)/(s_f**2 + 121)     MATCH: True
+
+ALL MATCH: True
+
+l=2, qf=10: -40*pi**2/3 = -131.59472534785812
+  FLT letter Eq. (5), unexpanded, gives -c_l^HH(q_f) at five (l, q_f) to 1e-25.
+
+ASSERTIONS PASSED: exact c_l == eq:closedform for l=2,3,4,5,10, pinned at
+  three values of s_f; l=2,q_f=10 == -40pi^2/3 exactly; c_l<0 and
+  decreasing in l; large-q_f limit == -pi^2 l(l+1)(l+2).
+
+===== dtl_normalization.py  (PASS, 0.8s)  the V_3 convention behind the tensor-action factor =====
+
+Traces the factor 2*pi^2 between our c_l^HH and the leading on-shell tensor
+action printed by Di Tucci-Lehners (DTL), arXiv:1903.06757.
+
+THE DISCREPANCY:
+
+  ours, q_f -> oo :            c_l = -pi^2 * l(l+1)(l+2)
+  DTL printed leading term:    Re[i S2]/phi_1^2 = -l(l+1)(l+2)/(2 H^2)
+  ratio at H = 1:              2 pi^2
+
+Both papers display the same quadratic action:
+
+  DTL:  S2 = pi^2 \int dt N [ qbar^2 phidot^2 / N^2 - l(l+2) phi^2 ]
+  ours: eq:modeaction in paper/companion.tex, identical.
+
+STRATEGY.  The quadratic action is homogeneous of degree one in its overall
+prefactor, so c_l is strictly proportional to it.  We therefore redo the
+closed-form Gelfand-Yaglom computation with the prefactor kept SYMBOLIC (P),
+obtaining c_l(P), and then ask which P reproduces each paper's printed number.
+If the two papers differ only in P, the discrepancy is a normalisation
+convention and not an error in either calculation.
+
+For unit S^3, V_3 = 2 pi^2, and the prefactor in the displayed action is
+V_3 / 2 = pi^2.  The candidate explanation to test is V_3 -> 1 in DTL's
+on-shell expression, which would give P = 1/2.
+
+
+==========================================================================
+1.  CLOSED FORM WITH SYMBOLIC PREFACTOR P
+==========================================================================
+  l= 2:  c_l = -24*P*(s_f**2 + 1)/(s_f**2 + 9)   [verified]
+  l= 3:  c_l = -60*P*(s_f**2 + 1)/(s_f**2 + 16)   [verified]
+  l= 4:  c_l = -120*P*(s_f**2 + 1)/(s_f**2 + 25)   [verified]
+  l= 5:  c_l = -210*P*(s_f**2 + 1)/(s_f**2 + 36)   [verified]
+  l=10:  c_l = -1320*P*(s_f**2 + 1)/(s_f**2 + 121)   [verified]
+
+  => c_l(P) = -P * l(l+1)(l+2) * q_f/(q_f + l(l+2))  for every l tested.
+     The prefactor enters linearly and nothing else depends on it.
+
+==========================================================================
+2.  SOLVING FOR P FROM EACH PRINTED RESULT (large-q_f limit)
+==========================================================================
+  ours        ->  P = pi**2
+  DTL printed ->  P = 1/2
+
+  ratio P_ours / P_DTL = 2*pi**2
+  V_3 (unit S^3)       = 2*pi**2
+  => the ratio is EXACTLY V_3.  Not an accident of l or q_f:
+     it is independent of both, as it must be if it is a prefactor.
+
+==========================================================================
+3.  INTERPRETATION
+==========================================================================
+  The displayed quadratic action carries prefactor V_3/2.  Then:
+    V_3 = 2 pi^2  (unit S^3)  ->  V_3/2 = pi**2  = P_ours
+    V_3 = 1       (unit vol.) ->  V_3/2 = 1/2      = P_DTL
+
+  So OUR normalisation is the one consistent with the action as both
+  papers display it, with V_3 = 2 pi^2 for the unit three-sphere.
+  DTL's printed on-shell expression corresponds to the same action
+  with V_3 set to 1.  The factor is a volume convention carried
+  implicitly into their on-shell result, NOT an error in either
+  calculation, and NOT a discrepancy in the physics.
+
+==========================================================================
+4.  CROSS-CHECK AGAINST DTLS (same group, V_3 explicit)
+==========================================================================
+  DTLS, reduced:        -12*V_3*(s_f**2 + 1)/(s_f**2 + 9)
+  ours at l=2, P=V_3/2: -12*V_3*(s_f**2 + 1)/(s_f**2 + 9)
+  => IDENTICAL, with V_3 left symbolic.
+
+  This settles it.  DTLS, from the same group and in the same model,
+  carry V_3 explicitly and agree with our normalisation term by term,
+  for arbitrary V_3.  Our prefactor V_3/2 = pi^2 is therefore the
+  correct reading of the displayed action; the 2 pi^2 sits between
+  DTL's printed on-shell term and DTLS's, not between DTLS and us.
+
+==========================================================================
+ASSERTIONS PASSED: c_l(P) closed form for l=2,3,4,5,10;
+  P_ours/P_DTL = V_3 exactly; P_ours = V_3/2; P_DTL = 1/2;
+  DTLS Bianchi IX reduction; ours(l=2, P=V_3/2) == DTLS for free V_3.
+==========================================================================
+
+===== dtls_window_check.py  (PASS, 0.4s)  singular-geometry edge against DTLS Eq. (69) =====
+Conversion of DTLS Eq. (69) into our r
+========================================================================
+  beta_0      = -6*I*pi**2*betatilde
+  |beta_0|    = 6*pi**2*betatilde   (beta~ > 0)
+  |beta_0|    = 2r                                   [asserted]
+
+  DTLS lower edge  |beta_0| > 2/H^2   ->  r > H**(-2)
+  at H^2 = 1 (tilde units):  r > 1  =  beta~_c             [asserted]
+
+  DTLS upper edge  |beta_0| < 2(3H^2 q_f - 4)/(H^2(H^2 q_f - 2))
+                   ->  r < (3*H**2*q_f - 4)/(H**2*(H**2*q_f - 2))
+  at H^2 = 1:      r < (3*q_f - 4)/(q_f - 2)
+  at q_f = 10:     r < 13/4 = 3.25           [asserted]
+
+Our upper edge: endpoint dominance, exact rather than estimated
+========================================================================
+  r_e = 3 q_f^2 / 4(3 q_f - 2)  ->  at q_f = 10:  r_e = 75/28 = 2.6785714285714284
+
+Which bound binds first?
+========================================================================
+   q_f      DTLS singularity       endpoint r_e       binding
+   4        4.0000                 1.2000             endpoint
+   6        3.5000                 1.6875             endpoint
+   10       3.2500                 2.6786             endpoint
+   12       3.2000                 3.1765             endpoint
+   13       3.1818                 3.4257             DTLS
+   20       3.1111                 5.1724             DTLS
+   40       3.0526                 10.1695            DTLS
+   100      3.0204                 25.1678            DTLS
+
+  -> at q_f = 10 the ENDPOINT bound (75/28 = 2.679) is more
+     restrictive than the DTLS bound (13/4 = 3.25).
+  -> they exchange roles at q_f = 12.0875, the root of
+     3 q_f^3 - 42 q_f^2 + 72 q_f - 32 above q_f = 2.
+  -> the two are not in conflict: they constrain different things
+     (thimble hitting a singular geometry vs endpoint sector
+     overtaking the saddle), and both apply.
+
+  CAVEAT: DTLS derive Eq. (69) for beta_1 = 0 (their final-boundary
+  Robin parameter). Our setup has a Dirichlet final condition, which
+  is the beta_1 -> 0 limit, so the comparison is apt; but DTLS also
+  use an initial NEUMANN-type condition alpha_0 = -i in their Sec. V,
+  matching our alpha = -6 pi^2 i after their 3V_3 rescaling.
+
+ASSERTIONS PASSED
+
+===== amn_shift_dictionary.py  (PASS, 0.4s)  dictionary to the AMN Robin parameter =====
+
+Derives the exact convention dictionary between our Robin parameter and that of
+AMN arXiv:2507.10537 (eq:amndict), matching our anti-linear shift
+2 i r with their 3/beta_A numerically via the pole position of the lapse integrand.
+
+THE TWO PAIRINGS
+----------------
+Our pairing (sec:saddles):              Nbar_4 = conj(Nbar_1 + 2 i r)
+Their Eq. (128):                         Ntil_+ = conj(N_+   + 3/beta_A)
+
+Both are "conjugation plus a purely imaginary, beta-dependent shift", but
+without a dictionary between beta_A and our beta_C the two shifts could not be
+compared.
+
+THE OBSERVATION THAT SETTLES IT
+-------------------------------
+Each paper's lapse integrand has a simple pole, and in BOTH papers the shift is
+exactly minus twice the pole position:
+
+  ours   pole at  N_p = 3 pi^2 beta_C          (companion, measure X = N - 3 pi^2 beta_C)
+  theirs pole at  N_p = -3/(2 beta_A)          (their Eq. (32), denominator 18(3 + 2 N_c beta_A))
+
+  shift = -2 N_p  in both cases.
+
+So the anti-linear map is, in both papers,
+
+      N  ->  conj(N - 2 N_p),
+
+which for purely imaginary N_p = i p reads N_x + i N_y -> N_x + i(2p - N_y):
+REFLECTION OF THE IMAGINARY PART ABOUT THE HEIGHT OF THE POLE, real part fixed.
+That statement is convention-independent, which is why the two shifts had to
+agree once the poles were identified.
+
+It also explains the two limits AMN report for their Eq. (125):
+  * Neumann  (beta_A -> 0):   N_p -> infinity, no map          -- they say it does not exist
+  * Dirichlet(beta_A -> oo):  N_p -> 0, map is plain conj(N)   -- they say it is present
+
+MATCHING THE POLES gives the dictionary, and the shifts then agree identically.
+
+
+==========================================================================
+1.  POLE OF THE LAPSE INTEGRAND IN EACH CONVENTION
+==========================================================================
+  ours   : N_p = 3*pi**2*beta_C
+  theirs : N_p = -3/(2*beta_A)
+  ours, tilde units, via r = 3 pi^2 beta_tilde:  N_p = -i r   [verified]
+
+==========================================================================
+2.  SHIFT = -2 * (POLE POSITION), IN BOTH PAPERS
+==========================================================================
+  ours   : 2 i r   == -2 * (-i r)        [verified]
+  theirs : 3/beta_A == -2 * (-3/(2 beta_A)) [verified]
+
+  => both maps are  N -> conj(N - 2 N_p).  For N_p = i p this is
+     N_x + i N_y -> N_x + i(2p - N_y): reflection of Im N about the
+     height of the pole, with Re N fixed.  Convention-independent.
+
+==========================================================================
+3.  THE DICTIONARY
+==========================================================================
+  equating poles  3 pi^2 beta_C = -3/(2 beta_A)  gives
+      beta_A = -1/(2*pi**2*beta_C)
+      i.e. beta_A = -1/(2 pi^2 beta_C)   -- RECIPROCAL, with a 2 pi^2 = V_3 factor
+
+  in tilde units (beta_C = -i beta_tilde):  beta_A = -I/(2*pi**2*beta_tilde)
+      so |beta_A| = 1/(2 pi^2 beta_tilde)      [verified]
+
+  This is the reciprocal structure already established for AMN's earlier
+  papers in verification/amn_convention_map.py (beta_A <-> -1/beta_C);
+  what is new here is the explicit 2 pi^2, fixed by the pole positions.
+
+==========================================================================
+4.  THE SHIFTS, COMPARED UNDER THE DICTIONARY
+==========================================================================
+  ours              2 i r          = 6*I*pi**2*beta_tilde
+  theirs  3/beta_A  under the map  = 6*I*pi**2*beta_tilde
+  difference                       = 0
+
+  => IDENTICAL, not merely equal in form and sign.  Both equal
+     6 pi^2 i beta_tilde = 2 i r.  The caveat is closed.
+
+==========================================================================
+5.  CONSISTENCY WITH THE LIMITS THEY REPORT
+==========================================================================
+  beta_A -> 0   (their Neumann)  : |N_p| -> oo  -> no map
+                                   they state Eq. (125) does not exist there
+  beta_A -> oo  (their Dirichlet): N_p -> 0  -> map is plain conj(N)
+                                   they state Eq. (125) is present there
+
+  Under the dictionary these are our beta_tilde -> oo (Neumann) and
+  beta_tilde -> 0 (Dirichlet), which is the correct correspondence:
+  our r -> 0 IS Dirichlet, and there the pole sits at the origin and the
+  map degenerates to conjugation about the real axis.
+
+==========================================================================
+ASSERTIONS PASSED: shift = -2 N_p in both conventions;
+  beta_A = -1/(2 pi^2 beta_C), i.e. |beta_A| = 1/(2 pi^2 beta_tilde);
+  the two shifts agree identically under that map; Neumann/Dirichlet
+  limits reproduce the two statements AMN make about their Eq. (125).
+==========================================================================
+
+===== amn_convention_map.py  (PASS, 0.4s)  the AMN parameter runs inversely to ours =====
+Reciprocal structure of the two Robin conditions
+======================================================================
+  AMN2 (55):  p + beta_A q = P_i
+  CN  (2.22): p - q/beta_C = alpha
+
+  coefficient of q:   AMN -> beta_A ,  CN -> -1/beta_C
+  so beta_A occupies the slot of -1/beta_C : RECIPROCAL   [asserted]
+
+Limits (the unambiguous part)
+======================================================================
+  beta_A -> 0   : q term vanishes -> p = P_i          -> NEUMANN
+  beta_A -> inf : q = (P_i - p)/beta_A -> 0           -> DIRICHLET
+  beta_C -> 0   : q = beta_C (p - alpha) -> 0         -> DIRICHLET
+  beta_C -> inf : condition -> p = alpha              -> NEUMANN
+  -> the two parametrisations run in OPPOSITE senses  [asserted]
+
+Consequence for x vs r
+======================================================================
+  beta_A = -i Lambda x/2, beta_C = -i betat, beta_A = c/beta_C
+  =>  x = -2*c/(Lambda*betat)
+  x * betat is independent of betat: x ~ 1/betat ~ 1/r   [asserted]
+  (the constant is negative for c > 0; AMN take x > 0, fixing the
+   sign of c, which is part of the undetermined normalisation)
+
+  So AMN traverse the same family in the opposite direction:
+    their x -> 0  (Neumann end)    = our r -> large
+    their x -> inf (Dirichlet end) = our r -> 0
+  Their regions 0 <= x <= 1 and x > 1 map to our r above and below
+  the critical value, inverted relative to a naive reading.
+
+The constant IS determined, by matching AMN1
+======================================================================
+  AMN1 Eq. (122) gives the alpha-INDEPENDENT (i.e. Einstein-Hilbert)
+  part of the hbar->0 exponent as
+      f(x) = -1 + 6/x - 6/x^2 + 2/x^3 .
+  Our weight (1 - 2w^3), at r = 1/x, is IDENTICALLY f(x).   [asserted]
+
+  AMN1 x_0 = 2 + 2^(1/3) + 2^(2/3) = 4.847322101863  (their Eq. 123,
+            where f changes sign)
+  our  r*  = 1 - 2^(-1/3)          = 0.206299474016
+  1/x_0 = r* EXACTLY                                       [asserted]
+  and AMN1 beta_dom (x = 1) <-> our r = 1                  [asserted]
+
+  TWO independently derived critical points agree under x = 1/r, and
+  the weight functions coincide as functions. The constant c in
+  x = -2c/(Lambda betat) is therefore fixed: x = 1/r.
+
+  CONSEQUENCE FOR NOVELTY: the sign change of the Einstein-Hilbert
+  weight along the Robin family -- our r* -- is PRIOR, in AMN1
+  (arXiv:2308.01310, 2023), Eqs. (122)-(123).
+
+ASSERTIONS PASSED
+
+===== lambda_ensemble.py  (PASS, 0.7s)  boundary action, weights, the fixed-width ensemble =====
+==========================================================================
+(1) The measure-sign threshold is an ANALYTIC crossing, not a transition
+==========================================================================
+  f(r)   = 8*pi**2*r**3 - 24*pi**2*r**2 + 24*pi**2*r - 4*pi**2
+  f'    = 24*pi**2*(r - 1)**2
+  f''   = 48*pi**2*(r - 1)
+  f'''  = 48*pi**2
+  r* = 1 - 2^(-1/3) = 0.20629947401590026
+  f(r*)   = 0.000e+00   (zero)
+  f'(r*)  = +149.21907
+  f''(r*) = -376.00849
+  f'''    = +473.74101  (constant = 48pi^2)
+  -> polynomial; every derivative finite; analytic zero crossing.
+
+  By contrast the third derivative of ln|Psi| JUMPS by 48pi^2 at r=1,
+  where this cubic meets the constant 4pi^2 branch (final_battery.py).
+  The same 48pi^2 therefore appears in two distinct roles.
+
+==========================================================================
+(2) Sign of the exponent across the family
+==========================================================================
+   r        hbar ReF/pi^2    sign         phenomenology
+   0.0000   -4.00000         negative     tunneling wt.
+   0.1000   -1.83200         negative     tunneling wt.
+   0.2063   -0.00001         negative     tunneling wt.
+   0.3000   +1.25600         positive     no-boundary wt.
+   0.5000   +3.00000         positive     no-boundary wt.
+   0.7000   +3.78400         positive     no-boundary wt.
+   0.9000   +3.99200         positive     no-boundary wt.
+   1.0000   +4.00000         positive     no-boundary wt.
+   -> Vilenkin's e^{-12pi^2/Lambda} survives only for r < 0.2063,
+      which lies inside the UNSTABLE region r < 1/2.
+
+==========================================================================
+(3) The fixed-betat ensemble: exact extremum at r = 1/2
+==========================================================================
+  g(r)      = (2*(r - 1)**3 + 1)/r
+  numer(g') = 4*r**3 - 6*r**2 + 1
+  factored  = (2*r - 1)*(2*r**2 - 2*r - 1)
+  roots     = [1/2, 1/2 + sqrt(3)/2]
+  root in (0,1): [1/2]
+  g(1/2)    = 3/2 = 1.500000
+  g''(1/2)  = -12.0000  (< 0, so a maximum)
+  numerical global max over r in (0,6]: r = 0.500012, g = 1.500000
+  -> matches the exact result to the grid resolution.
+
+  Behaviour at the ends:
+    r=0.01    (Lambda = 0.01 / pi^2 betat)   g = -94.05980
+    r=0.05    (Lambda = 0.05 / pi^2 betat)   g = -14.29500
+    r=0.20    (Lambda = 0.20 / pi^2 betat)   g = -0.12000
+    r=0.50    (Lambda = 0.50 / pi^2 betat)   g = +1.50000
+    r=1.00    (Lambda = 1.00 / pi^2 betat)   g = +1.00000
+    r=2.00    (Lambda = 2.00 / pi^2 betat)   g = +0.50000
+    r=5.00    (Lambda = 5.00 / pi^2 betat)   g = +0.20000
+  g -> -infinity as r -> 0+:  at fixed betat, SMALL Lambda is
+  SUPPRESSED.  The familiar 'no-boundary favours small Lambda' holds
+  the proposal fixed; in this family at fixed boundary data one
+  cannot, and the conclusion reverses.
+
+==========================================================================
+(4) WHY they coincide: the bulk/boundary split (the lemma)
+==========================================================================
+  qbar(0) for general alpha: beta*(3*pi**2*N**2 - N*alpha - 3*pi**2*q_f)/(N - 3*pi**2*beta)
+  alpha = -6 pi^2 i  =>  qbar(0) = 0 on BOTH HH saddles, for every beta.
+  So alpha is fixed by no-boundary compatibility, not an ensemble choice.
+  (q_f drops out too: the weights are q_f-independent.)
+
+  S_B at the V-saddle = 24*I*pi**2*r**3 - 24*I*pi**2*r**2  (purely imaginary)
+  boundary part / 4pi^2 = 6*r**2*(1 - r)
+  bulk part     / 4pi^2 = (2*r - 1)**3 = -(Im Nbar_1)^3   [exact cube]
+
+  g_bulk  = (2r-1)^3 / r     g_bulk' = (1-2r)^2 (4r+1)/r^2   [asserted]
+  g_bdy   = 6r(1-r)          g_bdy'  = +6(1-2r)              [asserted]
+  sum = (1-2r)(1+2r-2r^2)/r^2 = g'                           [asserted]
+  (sympy renders g_bdy' as -6*(2r-1); that is +6(1-2r). Transcribing
+   it as -6(1-2r) is a sign error -- hence the explicit assertion.)
+
+  bulk at r=1/2: value, 1st and 2nd derivatives all vanish; 3rd = 96
+  -> zero of order THREE, odd, so r=1/2 is an INFLECTION of the bulk
+     term, not an extremum of it.
+  g_bdy''(1/2) = -12 = g''(1/2): the boundary supplies the WHOLE
+  curvature, hence the whole maximum.
+
+  LEMMA (verified): at betat_c/2 the saddle is real, so the bulk
+  action is real and the bulk contributes nothing to ln|Psi|.
+  Quantitatively that contribution is -(Im Nbar_1)^3/r, a zero of
+  order three, supplying neither value nor slope nor curvature;
+  the boundary term alone supplies the weight 3pi^2 and the maximum.
+
+  one-loop stability threshold (c_l = 0, real bounce) : r = 1/2
+  stationary point of the fixed-betat weight           : r = 1/2
+  Common cause: the dominant saddle becoming real.
+
+  CAVEAT: |Psi| is not a normalised probability and no measure on
+  Lambda is supplied here. The defensible statement is about where
+  the semiclassical weight is stationary, not about which Lambda is
+  'likely'. Any probabilistic reading requires an ensemble.
+
+ALL CHECKS PASSED
+
+===== series_audit.py  (PASS, 16.5s)  the hbar-series generator, reimplemented =====
+r=0.8 (V): Taylor g2..g4 sympy-vs-mp rel=1.5e-16 | c_n mine-vs-theirs max rel (c0..c15)=2.89e-50
+          ratio test: D_theirs=-0.63124  D_mine=-0.63124  pred -8pi^2|w|^3=-0.63165
+r=1.2 (HH): Taylor g2..g4 sympy-vs-mp rel=4.6e-16 | c_n mine-vs-theirs max rel (c0..c15)=1.89e-50
+          ratio test: D_theirs=-0.63124  D_mine=-0.63124  pred -8pi^2|w|^3=-0.63165
+r=0.5 (V): Taylor g2..g4 sympy-vs-mp rel=9.4e-17 | c_n mine-vs-theirs max rel (c0..c15)=5.37e-49
+          ratio test: D_theirs=-9.86308  D_mine=-9.86308  pred -8pi^2|w|^3=-9.86960
+r=1.5 (HH): Taylor g2..g4 sympy-vs-mp rel=1.3e-16 | c_n mine-vs-theirs max rel (c0..c15)=7.18e-49
+          ratio test: D_theirs=-9.86308  D_mine=-9.86308  pred -8pi^2|w|^3=-9.86960
+
+ASSERTIONS PASSED: Taylor primitive matches exact sympy derivatives of Seff;
+  independent re-derivation reproduces borel.py to < 1e-40 at all four r;
+  both implementations agree on the ratio test; measured t0 negative, within
+  0.5% of -8pi^2|1-r|^3, symmetric about r=1, with an r-INDEPENDENT
+  finite-order residual of 0.99934 at NMAX=15.
+
+===== final_battery.py  (PASS, 9.9s)  precision escalation and the third-order transition =====
+=== (1) PRECISION ESCALATION (Borel singularity t0, ratio test n=30) ===
+  r=0.8: t0(dps50)=-0.6315538589  t0(dps120)=-0.6315538589  |diff|=0.00e+00
+  r=1.2: t0(dps50)=-0.6315538589  t0(dps120)=-0.6315538589  |diff|=0.00e+00
+  eq:closedform l=2,qf=10 @ dps30: -131.59472534785811492  (-40pi^2/3=-131.59472534785811492)
+  eq:closedform l=2,qf=10 @ dps80: -131.59472534785811492  (-40pi^2/3=-131.59472534785811492)
+
+=== (2) THIRD-ORDER TRANSITION at r=1 ===
+  d^0/dr^0:  left=   39.478418  right= 39.478418  jump=0.0
+  d^1/dr^1:  left=         0.0  right=       0.0  jump=0.0
+  d^2/dr^2:  left=         0.0  right=       0.0  jump=0.0
+  d^3/dr^3:  left=   473.74101  right=9.4955677e-66  jump=-473.74101
+  predicted 3rd-derivative jump = 48 pi^2 = 473.74101
+  => continuous value, 1st, 2nd derivatives; 3rd jumps by 48pi^2 (Gross-Witten-Wadia third-order)
+
+ASSERTIONS PASSED: t0 stable dps 50 vs 120 and within 0.1% of -8pi^2|1-r|^3,
+  V and HH branches agree on |t0|; symbolic eq:closedform = -40pi^2/3 at both dps;
+  value/1st/2nd continuous at r=1, third-derivative jump = 48pi^2 = f_lo third deriv.
+
+===== bc_scheme_check.py  (PASS, 6.2s)  which perturbation data preserve the antisymmetry =====
+V background, q_f=10.0, l=2; testing antisymmetry c(1-r) = -c(r) at r=0.3, 1-r=0.7
+
+(A) Dirichlet phi(0)=0      : c(r)=+159.18924  c(1-r)=-159.18924  |c(1-r)+c(r)|/|c(r)|=1.79e-16  antisym OK
+(B) real Robin mu=0.7       : c(r)=+114.60417  c(1-r)=-114.60417  |c(1-r)+c(r)|/|c(r)|=1.12e-15  antisym OK
+(C) complex Robin mu=0.7i   : c(r)=+110.87559  c(1-r)=-115.62191  |c(1-r)+c(r)|/|c(r)|=4.28e-02  ANTISYM BROKEN
+(D) complex Robin mu=1+0.5i : c(r)=+113.61953  c(1-r)=-116.67833  |c(1-r)+c(r)|/|c(r)|=2.69e-02  ANTISYM BROKEN
+  absolute anchor: RK4 converges at 4th order (1.7e-09 -> 1.1e-11), the
+  refined value matches the script integrator to 1e-6, and c_l -> the
+  closed form as r -> 1 (which pins the ODE, not just the step size)
+
+ASSERTIONS PASSED: Dirichlet and real Robin preserve antisymmetry (<1e-14);
+hand-imposed complex Robin breaks it (>1e-3), as the argument requires
+
+===== covariant_bc.py  (PASS, 44.3s)  covariantly tied data keep the threshold at half =====
+Covariant boundary-condition tying on the V branch, q_f=10.
+Claim under test: a covariantly-tied BC preserves the flip at r=1/2.
+
+(1) Does the tied coefficient inherit the background conjugation?
+    r        mu(r)                      mu(1-r)                    |mu(1-r)-mu(r)*|
+    0.20     +1.125000-5.625000j        +1.125000+5.625000j           3.6e-15
+    0.30     +0.380952-2.857143j        +0.380952+2.857143j           1.4e-15
+    0.45     +0.020202-0.606061j        +0.020202+0.606061j           7.8e-16
+    0.48     +0.003205-0.240385j        +0.003205+0.240385j           0.0e+00
+    => mu(1-r) = mu(r)* holds identically: the antisymmetry hypothesis is met.
+
+(2) Antisymmetry residual |c(1-r)+c(r)|/|c(r)| at r=0.3, for the
+    configuration in paper/companion.tex (l=2,3; g=0.5,1):
+    l      g                c(0.3)         c(0.7)     residual
+    2      0.5         +117.989544    -117.989544     1.20e-16
+    2      1.0         +121.765185    -121.765185     7.00e-16
+    3      0.5         +246.592635    -246.592635     5.76e-16
+    3      1.0         +244.615553    -244.615553     2.32e-16
+    worst residual = 7.00e-16  (paper quotes 1e-16)
+
+(3) Flip location by bisection, as the tying strength g is dialled up:
+    scheme                                                  flip r*     |r*-1/2|
+    Dirichlet phi(0)=0 (baseline)                    0.500000000000      1.7e-16
+    covariant tying g=0.0 (Neumann)                  0.500000000000      1.7e-16
+    covariant tying g=0.3 (complex mu(r))            0.500000000000      1.7e-16
+    covariant tying g=0.5 (complex mu(r))            0.500000000000      1.7e-16
+    covariant tying g=0.6 (complex mu(r))            0.500000000000      1.7e-16
+    covariant tying g=1.0 (complex mu(r))            0.500000000000      1.7e-16
+
+(4) q_f robustness at full tying g=1 (mu_cov depends on q_f via N1):
+    q_f                   flip r*     |r*-1/2|
+    4.0            0.500000000000      1.7e-16
+    10.0           0.500000000000      1.7e-16
+    40.0           0.500000000000      1.7e-16
+
+CONCLUSION: the flip stays at r = 1/2 to ~1e-16 for every tying strength
+and every q_f tested, because the covariantly-tied mu inherits mu(1-r)=mu(r)*.
+Covariance (with real couplings) PROTECTS the beta~_c/2 flip.  Contrast bc_scheme_check.py, where a
+hand-imposed NON-covariant complex mu breaks the antisymmetry at the 1e-2 level.
+  bisection exit: converged after 50 iterations, bracket width 5.6e-16, answer 1/2 -1.7e-16
+  (the symmetric-bracket control fires the zero test at iteration 0, so the asymmetry assertion is not vacuous)
+
+ASSERTIONS PASSED: mu(1-r)=mu(r)*; antisymmetry <1e-14 on the quoted grid;
+flip = 1/2 for all g and all q_f; bisection bracket is asymmetric about 1/2;
+c_l -> closed form as r->1 (anchors ODE, integrator and N1);
+mu_cov is built on the V-branch root of the saddle quartic
+
+===== two_param_scan.py  (PASS, 91.5s)  both Robin axes; the all-mode threshold =====
+(0) no tensor harmonic falls below the weight-sign threshold
+  [ok] bstar = 0.20630; the lowest TENSOR threshold in the table is
+       0.332, a margin of 1.61, so no single gravitational-wave
+       harmonic enters the tunneling-sign region on this ray
+  [ok] the only entry below bstar is the scalar dipole at 0.137, which
+       belongs to the n=1 test field and not to the tensors
+(0b) the table of how fast the data are forgotten with multipole
+  l    r      l|1-2r|    computed      in the paper  refinement
+  2    0.30   0.80       8.0975e-01    8.1000e-01    stable to 4e-13
+  5    0.30   2.00       3.4879e-03    3.4900e-03    stable to 4e-11
+  20   0.30   8.00       2.8558e-08    2.8600e-08    stable to 4e-08
+  2    0.48   0.08       1.2725e+00    1.2700e+00    stable to 4e-13
+  5    0.48   0.20       1.4196e+00    1.4200e+00    stable to 4e-12
+  20   0.48   0.80       2.6674e-01    2.6700e-01    stable to 3e-08
+  50   0.48   2.00       3.4682e-03    3.4700e-03    stable to 2e-05
+  [ok] five points at l|1-2r| = 2 range from 3.5e-03 to 2.2e-02: an envelope
+       e^{-L|Lambda_r|} with an O(1) oscillating factor, not a collapse
+  50   0.30   20.00      < 1e-13       not resolvable varies by 42%
+  [ok] seven entries stable under refinement and matching the paper to
+       3e-3; the eighth is roundoff, c_l being order 1e2 so a relative
+       change of 1e-16 is double precision itself
+  [ok] the rows (l=5, r=0.30) and (l=50, r=0.48) agree to 0.57 percent,
+       by accident: see the five-point spread above
+
+The two-parameter Robin scan: both the background width betatilde and the
+perturbation width beta_phi.
+
+WHY.  The paper's conclusion -- that the tunneling-sign weight and Gaussian
+perturbations do not coexist -- has so far been established along a single
+ray: the background Robin family at alpha = -6 pi^2 i, with the perturbation
+condition phi(0) = 0 (regularity-forced where qbar(0) = 0, a Dirichlet choice
+on the V-branch interior).  The obvious question is whether the result is an
+artifact of that choice.  Di Tucci and Lehners already note that the
+perturbations admit their own Robin data,
+
+    S^(2)_tot = S^(2) + alpha_phi phi_0 + phi_0^2 / (2 beta_phi),
+
+so the boundary-data space is two-dimensional.  This scans it.
+
+THE SECOND AXIS.  With the mode action S^(2) = pi^2 Int dt N[qbar^2 phidot^2/N^2
+- l(l+2) phi^2], the momentum conjugate to phi is pi_phi = 2 pi^2 qbar^2 phidot/N.
+Stationarity of S^(2)_tot at alpha_phi = 0 gives pi_phi(0) = phi_0/beta_phi, i.e.
+
+    mu = phidot(0)/phi(0) = N1 / (2 pi^2 qbar(0)^2 beta_phi).
+
+It is cleaner to dial the RECIPROCAL, since mu diverges at the Dirichlet end:
+
+    kappa = 1/mu = 2 pi^2 qbar(0)^2 beta_phi / N1,   BC:  kappa y'(0) = y(0),
+
+so the Gelfand-Yaglom data are (y(0), y'(0)) = (kappa, 1) and
+
+    beta_phi = 0    -> kappa = 0   -> y(0) = 0    : Dirichlet
+    beta_phi -> oo  -> kappa -> oo -> y'(0) = 0   : Neumann
+
+The perturbation axis therefore interpolates Dirichlet to Neumann exactly as
+the background axis does.  The scan is over a square, not a ray.
+
+WHAT TO EXPECT, AND WHY IT IS NOT CIRCULAR.  Two structural facts predict the
+answer, and the scan tests them rather than assuming them:
+
+  (a) qbar(0) = 4r(1-r) vanishes at BOTH r = 0 and r = 1, so kappa -> 0 there
+      for ANY beta_phi: the condition degenerates to Dirichlet at the
+      endpoints no matter what the perturbation width is.  The endpoints are
+      therefore regularity-fixed across the whole second axis -- unstable at
+      r = 0, stable at r = 1 -- so continuity forces at least one crossing for
+      every beta_phi.
+  (b) Under r -> 1-r we have N1 -> conj(N1) and qbar(0) real and invariant, so
+      kappa -> conj(kappa) when beta_phi is REAL.  The data (kappa, 1) then
+      conjugate, the solution conjugates, and the antisymmetry
+      c_l(1-r) = -c_l(r) survives -- pinning the crossing at exactly r = 1/2.
+
+So the prediction is that the flip sits at beta_tilde_c/2 across the entire
+real-beta_phi axis, and moves only when beta_phi is given an imaginary part.
+
+
+==========================================================================
+1.  THE PERTURBATION AXIS: beta_phi = 0 IS DIRICHLET, oo IS NEUMANN
+==========================================================================
+  at r = 0.30, l = 2, q_f = 10:
+    beta_phi = 0      : c = +159.18923810   explicit Dirichlet: +159.18923810
+    beta_phi = 1e12   : c = +113.37067784   explicit Neumann  : +113.37067784
+    => the axis is real: the two ends differ by 28.8%
+
+==========================================================================
+2.  kappa -> 0 AT r = 0 AND r = 1 FOR EVERY beta_phi
+==========================================================================
+  qbar(0) = 4r(1-r) vanishes at both ends, so the Robin condition
+  degenerates to Dirichlet there whatever the perturbation width is.
+    beta_phi   |k| r=1e-4     |k| r=1e-5     ratio     
+    0.1        9.986e-08      9.987e-10      100.0     
+    1          9.986e-07      9.987e-09      100.0     
+    10         9.986e-06      9.987e-08      100.0     
+    1000       9.986e-04      9.987e-06      100.0     
+  => the continuity argument (unstable at r=0, stable at r=1, hence
+     at least one crossing) holds across the whole second axis.
+
+==========================================================================
+3.  FLIP LOCATION ACROSS THE PERTURBATION AXIS (real beta_phi)
+==========================================================================
+    beta_phi       flip r*              |r* - 1/2|  
+    0              0.50000000000000     0.0e+00     
+    0.01           0.50000000000000     0.0e+00     
+    0.1            0.50000000000000     0.0e+00     
+    0.5            0.50000000000000     0.0e+00     
+    1              0.50000000000000     0.0e+00     
+    5              0.50000000000000     0.0e+00     
+    50             0.50000000000000     0.0e+00     
+    1000           0.50000000000000     0.0e+00     
+    1e+06          0.50000000000000     0.0e+00     
+     (bisection converged to 1/2: exit exact-mid at iteration 51, bracket
+      width 3.3e-16 -- not the first midpoint; the symmetric-bracket
+      control reproduces the artifact, so the check is not vacuous)
+  => the flip stays at beta_tilde_c/2 across SIX orders of magnitude
+     in the perturbation width, to 0.0e+00.
+
+==========================================================================
+4.  COMPLEX beta_phi BREAKS IT -- THE CHECK IS NOT VACUOUS
+==========================================================================
+    beta_phi           flip r*              |r* - 1/2|  
+    (0.5+0.5j)         0.50316560952890     3.2e-03     
+    (1+1j)             0.50158305883737     1.6e-03     
+    0.2j               0.51587401583028     1.6e-02     
+  => real beta_phi is doing work: the pinning is a consequence of
+     conjugation-invariance, not of the bisection bracket.
+
+==========================================================================
+5.  STABILITY MAP OVER THE (r, beta_phi) SQUARE
+==========================================================================
+    r \ beta_phi          0       0.1         1        10      1000
+    r=0.05          131.661   131.611   131.562   131.559   131.559
+    r=0.15          133.788   130.853   130.287   130.251   130.247
+    r=0.25          144.918   125.028   122.896   122.751   122.736
+    r=0.35          186.694   102.620    97.869    97.546    97.512
+    r=0.45          350.474    43.505    39.881    39.641    39.616
+    r=0.55         -350.474   -43.505   -39.881   -39.641   -39.616
+    r=0.65         -186.694  -102.620   -97.869   -97.546   -97.512
+    r=0.75         -144.918  -125.028  -122.896  -122.751  -122.736
+    r=0.85         -133.788  -130.853  -130.287  -130.251  -130.247
+    r=0.95         -131.661  -131.611  -131.562  -131.559  -131.559
+  => the sign of c_l depends on which side of 1/2 the background
+     sits, and NOT on the perturbation width: the stabilized window
+     beta_tilde_c/2 < beta_tilde < beta_tilde_c survives the whole axis.
+
+==========================================================================
+6.  IMAGINARY beta_phi: THE PHYSICAL CASE
+==========================================================================
+  (a) the single-mode (l=2) flip is not pinned, and the
+      displacement is non-monotonic in |beta_phi|:
+      |beta_phi|   flip r*              |r*-1/2|    
+      0.001        0.490122696991       9.88e-03    
+      0.005        0.449667031429       5.03e-02    
+      0.01         0.392865562656       1.07e-01    
+      0.016        0.305011896748       1.95e-01    
+      0.02         0.239003726402       2.61e-01    
+      0.1          0.467990123536       3.20e-02    
+      1            0.496833374335       3.17e-03    
+      100          0.499968337130       3.17e-05    
+      largest displacement 2.610e-01, at |beta_phi| ~ 0.02.
+
+  (a2) on the physical ray c_2 has genuine zeros AND a near-pole,
+       and three sign changes rather than two.  At |beta_phi| = 0.025
+       the lowest zero is r = 0.1948 and the near-pole at 0.026 is
+       0.1668, where |y_2(1)| bottoms at 7.2e-04 without vanishing.
+       A sign-change search alone cannot separate them, and min()
+       is the wrong end: the width above which l=2 is Gaussian is
+       sup{r : c_2 > 0} = 0.3318, ABOVE rstar = 0.2063.
+
+  (b) no caustic in the perturbation sector.  y(1) = 0 is two real
+      conditions and (r, beta_phi) is a two-real-parameter family,
+      so zeros are generically isolated points -- they have to be
+      looked for.  A 2-D Newton solve converges from several starts
+      to a single point, r = 0.006454, |beta_phi| = 0.496947, but
+      there y'(1) vanishes TOO (|y| = 5.9e-8, |y'| = 8.7e-8, ratio
+      1.479), so c_l stays finite at +131.59 = +40pi^2/3.  That is an
+      overall suppression of the solution, not a conjugate point.
+      In the region where c_2 changes sign fastest, |y(1)| bottoms
+      out near 7.3e-4 and |y'(1)/y(1)| peaks around 2.7 -- both
+      finite.  The one-loop Gaussian approximation does not degenerate.
+
+  (c) individual modes move, but the ALL-MODE threshold does not.
+      It is the supremum over l of the individual crossings, so a
+      finite set can only UNDERESTIMATE it -- adding modes raises
+      the bound, never lowers it.  l<=10 gives 0.45; l<=50 gives 0.500.
+
+      l       c_l(beta_phi=0)  c_l(-0.026i)     rel. diff  
+      2       159.1892         30.2854          8.10e-01   
+      3       222.3005         282.7748         2.72e-01   
+      5       461.0305         459.4225         3.49e-03   
+      10      1002.0980        1002.2107        1.13e-04   
+      20      2026.5587        2026.5588        2.86e-08   
+      40      4022.5938        4022.5938        1.70e-15   
+      => kappa is l-independent while the operator carries l(l+2), so
+         for large l the log-derivative at t=1 is set by WKB growth,
+         forgets the initial mix, and the mode flips at 1/2.
+
+      lowest r above which l = 2,3,5,10,20,50 are ALL stable:
+      |beta_phi|     r(all)      
+      0              0.505       
+      0.01           0.500       
+      0.026          0.500       
+      0.1            0.500       
+      1              0.500       
+      100            0.500       
+      10000          0.500       
+      1e+06          0.500       
+      => pinned at 1/2 across SIX orders of magnitude in |beta_phi|,
+         on the normalizable ray, against r* = 0.2063.
+
+  (d) every crossing lies BELOW 1/2, and the displacement falls
+      like 1/|beta_phi| as the condition approaches Neumann:
+      |beta_phi|   l=2              l=50
+      1e+01        -3.166e-04       -9.742e-07
+      1e+02        -3.166e-05       -9.742e-08
+      1e+03        -3.166e-06       -9.742e-09
+      1e+04        -3.166e-07       -9.742e-10
+      1e+05        -3.166e-08       -9.742e-11
+      1e+06        -3.166e-09       -9.742e-12
+      every decade divides the displacement by 10.00 (to 2.3e-05),
+      so the crossings converge to 1/2 from below and sup_l r_l = 1/2.
+
+  CONCLUSION.  Exact pinning of an INDIVIDUAL mode at betatilde_c/2
+  requires conjugation invariance.  The ALL-MODE threshold -- which
+  is what 'smooth beginning' means -- is pinned at betatilde_c/2
+  whatever the perturbation width -- not because high multipoles
+  cannot feel the data (at r = 1/2 nothing is suppressed at any l)
+  but because the window in which they do, |1-2r| <~ 1/l, closes on
+  r = 1/2 and drags the crossings there.  The no-coexistence
+  conclusion follows, with the threshold a factor 2.4 above r*.
+
+  (not writing data/two_param_scan.json; pass --write to refresh it)
+
+==========================================================================
+ASSERTIONS PASSED: beta_phi = 0 reproduces Dirichlet exactly and
+  beta_phi -> oo reproduces Neumann; kappa -> 0 at both ends of the
+  r axis for every beta_phi, so the endpoints stay regularity-fixed;
+  the flip sits at exactly 1/2 across six orders of magnitude in the
+  perturbation width; complex beta_phi moves it, so the check is not
+  vacuous; and the sign of c_l over the square tracks r only.
+==========================================================================
+
+===== scalar_sector.py  (PASS, 128.5s)  scalar equals tensor harmonic problem; the threshold =====
+==========================================================================
+Scalar perturbations on the Robin family
+==========================================================================
+(1) the action and the mode equation, symbolically
+  [ok] scalar action = (1/2)N[q^2 chidot^2/N^2 - n(n+2)chi^2 - m^2 q chi^2]
+  [ok] massless scalar harmonic n == tensor mode l = n
+  [ok] mode equation (q^2 y')' = -Nbar^2[n(n+2) + m^2 q] y
+  [ok] Frobenius exponents n/2, -(n+2)/2, independent of m
+(2) the scalar harmonic problem is the tensor problem
+  [ok] scalar(n) = tensor(l=n)/(2 pi^2) at matched kappa, worst 2.6e-12
+(3) antisymmetry, massless and massive
+  [ok] c_n(1-r) = -c_n(r) for n = 1,2,3,5,10 and m^2 = 0,1,2,4,10
+       worst residual 1.9e-15; c_n(1/2) = 0 in every case
+       both are IDENTITIES, not measurements: under r -> 1-r the saddle
+       and background map to their own conjugates, and conjugation
+       commutes exactly with the arithmetic of any integrator, while at
+       r = 1/2 the background is real so Re[i S] vanishes.  The residual
+       above measures this implementation, not the claim.  What needs
+       computing is check_unique_crossing() below.
+(3b) the crossing at r = 1/2 is the only one on the V-branch
+  [ok] exactly one sign change on the V-branch, bracketing r = 1/2,
+       for n = 1,2,3,5,10 at m^2 = 0,1,2,4,10 with phi(0) = 0
+       (bracket width 0.020), and the frozen value above r = 1 is
+       negative at every harmonic, so the family has no other crossing
+(4) the homogeneous mode n = 0
+  [ok] n=0 antisymmetric, c_0(1/2) = 0, closed form verified
+  [ok] n=0 refuses y(0)=0 where qbar(0)=0 (branches s = 0, -1)
+(5) the Hartle-Hawking closed form
+  [ok] c_n^HH = -(1/2) n(n+1)(n+2) q_f/(q_f+n(n+2)), worst 6.7e-13
+       verified at n = 1,2,3,5,10 and q_f = 4,10,40 (n=1 is new)
+(6) the quadrupole on the physical ray, and the correction
+  [ok] c_2 on the ray at |bphi|=0.025 has 3 sign changes:
+       near-pole 0.1770, zero 0.1950, zero 0.3310
+  [ok] for l=2 at THIS width the threshold is the last one, 0.3318,
+       which is above rstar 0.2063.  two_param_scan.py reports
+       min(zeros) = 0.195, a return to instability, not a
+       stabilisation threshold.  Other harmonics and other widths do
+       cross below rstar; see scan_ray().
+
+ASSERTIONS PASSED.
+Conclusion: the flip at betatilde_c/2 is a property of the background,
+not of the tensor sector.  It holds for scalar harmonics of any mass,
+including n = 0 and n = 1, which lie outside the tensor range.
+
+===== unique_crossing.py  (PASS, 21.0s)  the r=1/2 sign change is the only one; conjugate points =====
+The r = 1/2 sign change is the only one
+(1) the algebra of the sign argument
+  [ok] |N|^2 Im(q^2/N) = -u G, dG/d(u^2) <= 0, and G(u=1) >= t^2 rho^2,
+       all three symbolically
+(2) a search for a counterexample to the sign
+  [ok] Im(q^2/N) < 0 at 6403200 points, eight final sizes from 1.01 to 1e4;
+       largest value -4.0e-10
+(3) the identity
+  [ok] the identity reproduces c_l at six (q_f, r, l), worst 1.8e-13,
+       with a nonnegative integrand and c_l > 0 in every case
+(4) the exception at r = 1/2: conjugate points of the real bounce
+  conjugate points of the real bounce, from the closed form:
+    l = 1   0  -
+    l = 2   0  -
+    l = 3   1  2.3246
+    l = 5   2  1.3596, 4.8590
+    l = 10  4  1.0878, 1.4229, 2.3851, 6.3042
+  [ok] y_l(1) vanishes at r = 1/2 at every predicted final size, and the
+       count is ceil(l/2) - 1
+  [ok] q_f = 10 is not a conjugate size for any harmonic the paper uses;
+       the nearest is l = 32 at q_f = 9.494
+(5) what c_l does at a conjugate size
+  [ok] l = 5 at q_f = 4.8590: c_5 = +21658, -21658 at r = 1/2 -+ 0.001,
+       growing tenfold per decade towards 1/2: a simple pole, antisymmetric
+(6) the enhancement flanking the crossing, even against odd
+  [ok] peak of c_2 is 2.8409 = 125/44 x HH at q_f = 10 and 17.55 x at 40 (exact 1/|sin 2 Phi_2|);
+       cos(2 Phi_3) < 0 so c_3 has no flanking peak at either
+(7) the closed-form spectrum for every l
+  [ok] Y_+ solves the mode equation, is the branch regular at z = i, and its
+       log-derivative gives c_l = -pi^2 l(l+1)(l+2) q_f/(q_f + l(l+2)) for
+       symbolic l
+(8) massive / non-minimal scalar uniqueness via L-shaped s-contour
+  [ok] massive / non-minimal scalar L-contour Wronskian proof verified symbolically
+       and against straight t-line integration across (q_f, u, n, M^2)
+ASSERTIONS PASSED
+
+===== closed_form_modes.py  (PASS, 10.3s)  closed-form mode functions on and off the saddle; the boundary-term identity =====
+==========================================================================
+Closed-form mode functions and the boundary-term identity
+==========================================================================
+(1) the elementary solutions, symbolically
+    [ok] Y_pm solve ((1+s^2)^2 Y')' + (nu^2-1) Y = 0 for symbolic nu;
+         weighted Wronskian = -2 i nu (nu^2 - 1)
+(2) the change of variable, symbolically
+    [ok] s = (2 N^2 t + c_1)/sqrt(Delta) maps the mode equation to nu^2 = 1 + 4 N^2 L^2/Delta
+(3) closed form against direct integration
+    [ok] 36 cases (15 on the saddle, 21 off-shell with complex nu): worst relative difference 1.0e-10;
+         in 6 of them the principal sqrt(1+s^2) at t = 1 is not the continued one
+(4) numbers quoted in the paper
+    c_2(r = 0.3) = 159.1892
+    [ok] Hartle-Hawking spectrum recovered as u -> -1, and its negative as u -> +1
+    r = 0.08081: zero of y_2(1;N) at N = 2.9035+0.0702i, |y/y'| = 5.1e-16, Re F excess +22.663
+    r = 0.70000: zero of y_2(1;N) at N = 3.1616-0.1501i, |y/y'| = 2.2e-16, Re F excess +0.264
+    [ok] the two quadrupole zeros quoted in section sec:zeros, from the closed form
+(5) the boundary-term identity for Robin data
+    [ok] 216 cases: identity to 6.0e-13; closed form against RK4 to 5.7e-12
+         boundary term has the sign of Im(beta_phi), the integral the sign of u,
+         c_l < 0 on u <= 0 for every normalizable state, and u = 0 reproduces eq:chalf
+(6) exact single-line c_l(u), c_0, eq:vacone, and eq:offshellzero
+    [ok] eq:c0closed, 2-line Dirichlet monotonicity, exact c_l(u) (worst 3.9e-11),
+         eq:vacone (all 7 multipoles), and eq:offshellzero (9.4e-15)
+(7) exact |u| > 1 root of c_2 and near-HH prefactor scaling
+    [ok] exact |u| > 1 root sqrt(3 + 2*sqrt(3)) = 2.542460 of c_2 and near-HH P(N)^2 exponents
+    [ok] higher-width gamma = 1 enclosed zeros verified: +3.09, +8.73, +3.88, +2.54 (-6.83, -1.18)
+
+ASSERTIONS PASSED.
+
+===== large_l_asymptotics.py  (PASS, 96.4s)  the midpoint value and the displacement law =====
+==========================================================================
+Large-l asymptotics of the perturbation threshold
+==========================================================================
+(1) the phase integral in closed form
+  [ok] Phi(1) closed form against quadrature, worst 1.5e-12
+(2) the growth exponent is q_f-free and vanishes only at r = 1/2
+  [ok] Re[i L Nbar Phi(1)] = L ln(r/(1-r))/2, no Nbar and no q_f,
+       worst 3.5e-16; vanishes only at r = 1/2 and equals 4(r-1/2) there
+(3) the exact value of c_l at r = 1/2, and its sign
+  [ok] c_l(1/2) = 2 pi^4 Im(bphi)/((q_f-1)|y_l(1)|^2), worst 2.1e-11
+       negative for every normalisable state, positive for Im>0,
+       exactly zero for real beta_phi; 48 cases, complex bphi included
+(4) the displacement of the crossing
+  [ok] r_*(l) - 1/2 = -1/(4 pi^2 l(l+2)|bphi|), worst 1.1e-4 relative
+       negative, falls as 1/l(l+2) and as 1/|bphi|, and is
+       q_f-independent to 1.4e-13 across q_f = 4, 10, 40
+(5) the limit, and the direction of approach
+  [ok] crossings increase strictly towards 1/2 from below:
+       l=5: 0.499276  l=10: 0.499789  l=20: 0.499942  l=40: 0.499985
+  [ok] so lim_l r_l = 1/2 and sup_l r_l = 1/2, a limit not attained,
+       with Result 3 supplying the sign and Result 4 the rate
+
+ASSERTIONS PASSED.
+lim_l r_l = 1/2 is now derived, and the approach is from below for
+every normalisable perturbation state.  The remaining numerical
+ingredient is only that no harmonic re-enters instability in (1/2,1).
+
+===== determinant_in_lapse.py  (PASS, 129.8s)  the determinant branch locus in the lapse plane =====
+==========================================================================
+The one-loop determinant inside the lapse integral
+==========================================================================
+(1) the background at general lapse
+  [ok] general-lapse background matches the saddle backgrounds, 1.0e-15
+  [ok] c0 vanishes identically in r at N = +-s_f - i
+(2) the branch locus is a cubic, and its asymptote
+  [ok] X qbar(t;N) is the stated cubic, endpoints at the HH saddles and the pole
+  [ok] the escaping root has B = -i r/2, so the locus asymptotes to Im N = -r/2
+(3) the locus stays in the lower half-plane
+  q_f    r      sup Im N       -r/2           set by
+  4      0.3    -0.15000000    -0.15000000    t->1 asymptote
+  4      1      -0.50000000    -0.50000000    t->1 asymptote
+  4      1.8    -0.89999999    -0.90000000    t->1 asymptote
+  4      2      -0.99999999    -1.00000000    t->1 asymptote
+  4      3      -0.91709977    -1.50000000    interior t=0.39
+  10     0.3    -0.15000000    -0.15000000    t->1 asymptote
+  10     1      -0.50000000    -0.50000000    t->1 asymptote
+  10     1.8    -0.89999999    -0.90000000    t->1 asymptote
+  10     2      -0.99999999    -1.00000000    t->1 asymptote
+  10     3      -0.95846278    -1.50000000    interior t=0.22
+  40     0.3    -0.15000000    -0.15000000    t->1 asymptote
+  40     1      -0.50000000    -0.50000000    t->1 asymptote
+  40     1.8    -0.89999999    -0.90000000    t->1 asymptote
+  40     2      -0.99999999    -1.00000000    t->1 asymptote
+  40     3      -0.98809970    -1.50000000    interior t=0.07
+  [ok] the locus is strictly in the lower half-plane at every r tested,
+       so the causal contour is clear with margin min(r/2, ~0.95)
+(4) the determinants have zeros near the contour
+  r     l   zero N_b                   |y_l(1)|    Im N_b
+  0.5   2   +3.49936855-0.31369384j    8.1e-17     -0.313694
+  0.5   3   +3.27307142-0.16622762j    1.6e-17     -0.166228
+  0.5   5   +3.22922232-0.13734152j    1.7e-17     -0.137342
+  0.7   2   +3.58522481-0.49216688j    5.0e-16     -0.492167
+  0.7   3   +3.37192088-0.31498633j    1.2e-16     -0.314986
+  0.7   5   +3.33209588-0.28025616j    5.6e-17     -0.280256
+  1.2   2   +3.26391690-0.41412990j    3.9e-17     -0.414130
+  1.2   3   +3.02531219-0.17545464j    7.4e-17     -0.175455
+  1.2   5   +3.16835735-0.30141331j    2.6e-17     -0.301413
+  [ok] the determinants have genuine zeros near N ~ s_f, close to the contour
+(5) each harmonic crosses the contour at its own r
+  family   l    crossing r     expected       window
+  l=2 A    2    0.1594         0.1594         inverse-Gaussian (<0.5)
+  l=2 B    2    0.4600         0.4600         inverse-Gaussian (<0.5)
+  l=3 A    3    0.2854         0.2854         inverse-Gaussian (<0.5)
+  l=3 B    3    0.1467         0.1467         inverse-Gaussian (<0.5)
+  l=5 A    5    0.3153         0.3153         inverse-Gaussian (<0.5)
+  l=5 B    5    0.5920         0.5920         STABILISED (0.5,1)
+  [ok] six families tracked, crossings from 0.1467 to 0.5920
+  [ok] at least one lands inside the stabilised window (l=5 B at 0.5920),
+       so the complication is NOT confined to the unstable region
+  [--] no bound on the crossings is established: more than one family
+       exists per harmonic and the census is not exhaustive
+(6) where the new Borel singularities sit
+  r     l   t_b                      |t_b|      |t_0|      on R_+?
+  0.3   2   -8.1090-8.2411j          11.562     27.082     no
+  0.3   3   -5.6313-1.3402j          5.789      27.082     no
+  0.7   2   -0.2636+1.9107j          1.929      2.132      no
+  0.7   3   +3.2922-5.9554j          6.805      2.132      no
+  1.2   2   -2.8979+8.5975j          9.073      0.632      no
+  1.2   5   -8.5092+8.9752j          12.368     0.632      no
+  [ok] none of the singularities LOCATED lies on the positive Borel
+       axis, which is evidence for summability at one loop and not a
+       proof, the census being incomplete
+  [ok] but at r = 0.7 the l=2 branch point is NEARER than the partner,
+       |t_b| = 1.93 against |t_0| = 2.13, so it would set n_*
+
+ASSERTIONS PASSED.
+
+===== determinant_zero_census.py  (PASS, 174.1s)  where determinant zeros cross the contour =====
+==========================================================================
+Exact causal-contour crossings (eq:causalcross) and RK4 K-stability
+==========================================================================
+  [ok] Im q(t;N) = N r (t-1)(N^2 + 2r - q_f)/(N^2 + r^2); real parabola proved
+  [ok] l =  2: k = 1 at r = 0.46002 (N = 3.01330, |y_cf| = 7.0e-17);  3 crossings in r >= 0.05
+  [ok] l =  3: k = 1 at r = 0.79118 (N = 2.90132, |y_cf| = 4.0e-17);  5 crossings in r >= 0.05
+  [ok] l =  5: k = 1 at r = 1.48923 (N = 2.64982, |y_cf| = 3.5e-17);  8 crossings in r >= 0.05
+  [ok] l = 10: k = 1 at r = 2.87324 (N = 2.06241, |y_cf| = 1.5e-16); 16 crossings in r >= 0.05
+  [ok] small-r accumulation, r_{l,1} -> q_f/2, mpmath ODE check, and min |F| off-parabola = 4.11e-03
+  l    r          N_b        |y|          |dy/dN|      order
+  2    0.08081    3.13662    6.93e-07     6.3103e-02   simple
+  2    0.15942    3.11146    9.35e-07     9.2243e-02   simple
+  2    0.46002    3.01330    1.23e-06     1.7739e-01   simple
+  3    0.08932    3.13391    2.91e-07     5.7652e-02   simple
+  3    0.14671    3.11554    5.96e-07     7.6321e-02   simple
+  3    0.28537    3.07071    9.50e-07     1.1423e-01   simple
+  3    0.79118    2.90132    3.92e-07     2.3008e-01   simple
+  5    0.31534    3.06093    2.77e-07     1.0820e-01   simple
+  5    0.59201    2.96917    8.51e-07     1.6741e-01   simple
+  5    1.48923    2.64982    1.40e-06     3.3933e-01   simple
+  10   0.55696    2.98095    6.44e-07     1.4864e-01   simple
+  10   0.85184    2.88033    3.41e-07     2.0524e-01   simple
+  10   1.45130    2.66409    1.13e-06     3.1396e-01   simple
+  [ok] every crossing is a SIMPLE zero, |dy/dN| in [0.058, 0.34]
+       with g_l = 2(l+3)(l-1) TT harmonics on S^3, y_l^{-g_l/2} has a pole of order (l+3)(l-1)
+  l = 2 : 89 grid candidates with |y| < 1e-2
+     89 survive the Newton stage at K=4000
+     29 survive a second Newton pass at K=16000
+     r = 0.08081   N = 3.13662   |y|16k = 1.7e-17   |y|48k = 2.4e-16   below 0.5
+     r = 0.15942   N = 3.11146   |y|16k = 2.6e-17   |y|48k = 4.3e-17   below 0.5
+     r = 0.46002   N = 3.01330   |y|16k = 8.1e-17   |y|48k = 3.7e-16   below 0.5
+     3 of 29 distinct candidates pass the K-stability gate
+
+ASSERTIONS PASSED.
+
+===== thimble_zero_defence.py --mechanism-only  (PASS, 210.3s)  the zeros against the Lefschetz contour; the r=1/2 collision =====
+
+1. THE BRANCH LOCUS NEVER REACHES THE DEFORMATION (no checkpoint needed)
+   widths                                         : 33, from 0.081 to 1.90
+   thimble crossings of the locus at interior t   : 0
+   locus points with nonzero winding              : 0 of 8148 sampled
+
+4. THE SUPPRESSION VANISHES AT r = 1/2, FOR EVERY HARMONIC
+   l    r at min   |z - N_saddle| zero there           suppression
+   2    0.50       0.05165          3.0450 -0.0254i      +0.027
+   3    0.51       0.31337          2.7254 +0.1311i      +1.646
+   4    0.50       0.08988          3.0781 -0.0445i      +0.073
+   5    0.50       0.10956          2.9031 +0.0512i      +0.170
+   6    0.50       0.11601          3.1006 -0.0578i      +0.114
+   7    0.50       0.02139          2.9812 +0.0103i      +0.005
+   8    0.50       0.13392          3.1160 -0.0669i      +0.144
+   9    0.50       0.02892          3.0253 -0.0141i      +0.009
+   10   0.50       0.06921          2.9390 +0.0328i      +0.063
+   11   0.50       0.06165          3.0537 -0.0303i      +0.037
+   12   0.50       0.01887          2.9835 +0.0091i      +0.004
+   13   0.50       0.08470          3.0736 -0.0418i      +0.066
+   14   0.50       0.01639          3.0143 -0.0080i      +0.003
+   15   0.50       0.04896          2.9570 +0.0233i      +0.030
+   every harmonic puts the minimum at r = 1/2 to within one grid step,
+   and the suppression there is positive but negligible, so the
+   one-loop lapse integral on the causal contour needs a prescription
+   at that width and nowhere else on the family.
+
+===== pl_flow_general.py  (PASS, 2.6s)  intersection numbers at general alpha =====
+==============================================================================
+Intersection numbers at general alpha, half-line contour, q_f = 10
+==============================================================================
+
+CONTROL.  alpha = -1 must reproduce sec:saddles: one live multiplier,
+on the V-type saddle below r = 1 and the Hartle-Hawking one above,
+identically for both signs of theta.
+  a = -1    (the paper)
+     r       theta   n on (s1,s2)                       contributor / recessive?
+     0.30    0.05    -1-1:0 -1+1:0 +1-1:0 +1+1:1        n=1 on +1+1, recessive
+     0.30    -0.05   -1-1:0 -1+1:0 +1-1:0 +1+1:1        n=1 on +1+1, recessive
+     0.70    0.05    -1-1:0 -1+1:0 +1-1:0 +1+1:1        n=1 on +1+1, recessive
+     0.70    -0.05   -1-1:0 -1+1:0 +1-1:0 +1+1:1        n=1 on +1+1, recessive
+     1.20    0.05    -1-1:0 -1+1:0 +1-1:0 +1+1:1        n=1 on +1+1, recessive
+     1.20    -0.05   -1-1:0 -1+1:0 +1-1:0 +1+1:1        n=1 on +1+1, recessive
+
+TEST.  alpha = 0.  No collision exists here, so there is no reason to
+expect the pattern to be the same.
+  a = 0     (Yamada-type ray, phi(0)=0 aside)
+     r       theta   n on (s1,s2)                       contributor / recessive?
+     0.10    0.05    -1-1:0 -1+1:0 +1-1:0 +1+1:1        n=1 on +1+1, recessive
+     0.10    -0.05   -1-1:0 -1+1:0 +1-1:0 +1+1:1        n=1 on +1+1, recessive
+     0.50    0.05    -1-1:0 -1+1:0 +1-1:0 +1+1:1        n=1 on +1+1, recessive
+     0.50    -0.05   -1-1:0 -1+1:0 +1-1:0 +1+1:1        n=1 on +1+1, recessive
+     1.00    0.05    -1-1:0 -1+1:0 +1-1:0 +1+1:1        n=1 on +1+1, recessive
+     1.00    -0.05   -1-1:0 -1+1:0 +1-1:0 +1+1:1        n=1 on +1+1, recessive
+     2.00    0.05    -1-1:0 -1+1:0 +1-1:0 +1+1:1        n=1 on +1+1, recessive
+     2.00    -0.05   -1-1:0 -1+1:0 +1-1:0 +1+1:1        n=1 on +1+1, recessive
+     4.00    0.05    -1-1:0 -1+1:0 +1-1:0 +1+1:1        n=1 on +1+1, recessive
+     4.00    -0.05   -1-1:0 -1+1:0 +1-1:0 +1+1:1        n=1 on +1+1, recessive
+
+DEGENERACY. At r = -1/(2a) the saddle is real and lies on the contour,
+so the crossing count is undefined there. Scans must step around it.
+  a        r_flip     Im N there       live    left    right
+  -0.90    0.5556     0.0e+00          0       1       1
+  -0.75    0.6667     0.0e+00          0       1       1
+  -0.50    1.0000     0.0e+00          0       1       1
+  -0.25    2.0000     0.0e+00          0       1       1
+  -2.00    0.2500     0.0e+00          0       1       1
+  [ok] Im N vanishes at r_flip in every case, the count is 0 exactly
+       there and 1 on both sides, so it is a degeneracy of the flow
+       method at an isolated width and not a physical gap
+DENSE CONTROL at alpha = -1, and the endpoint.
+  [ok] 23 widths from 0.03 to 2.6, both signs of theta: one live multiplier,
+       on N_1 below r = 1 and on N_4 above, and the endpoint lies below every
+       saddle throughout, so no ascent cycle can reach it (r_e = 2.679)
+RE-ENTRANT BRANCH for a < -1 above r_+.
+  [ok] re-entrant branch a = -2, r = 4 > r_+ = 3.7321 (q_f = 100):
+       sole live saddle is (+1,+1) with u = -3.0 < -1 for both signs of theta
+
+===== general_alpha.py  (PASS, 3.3s)  the general-alpha family; no fixed saddle off a^2=1 =====
+(0) no Hartle-Hawking saddle exists off a = -1
+  [ok] a width-independent saddle requires (r+a)^2 = r^2+2ar+1, i.e. a^2 = 1
+  [ok] at a = -1 one saddle sits at Im N = -1 at every width; at a = +1
+       the fixed saddle sits at +1, so the Hartle-Hawking depth is
+       reached only at a = -1 and nowhere else on the ray
+  [ok] twenty points across -1 < a < 0, both signs of theta: one live
+       multiplier throughout, always (+1,+1), never within 1e-3 of
+       depth -1, consistent with no Hartle-Hawking saddle existing there
+(0b) alpha_phi cannot move the Gaussian width
+  [ok] phi_f^2 coefficient is R - Q^2/P, with d/d(alpha_phi) = 0 exactly
+  [ok] alpha_phi appears only in the linear term -Q alpha_phi/P and the
+       constant -alpha_phi^2/2P, so it displaces the mean of the mode and
+       leaves the variance, hence c_l and the threshold, untouched
+==========================================================================
+The Robin family at general alpha
+==========================================================================
+(1) the mapping reduces to the paper at a = -1
+  [ok] A = -r(r+2a) and C reduce to the paper at a = -1, C imaginary at a = 0
+(2) the throat trichotomy in |a|
+  [ok] 1 - A = r^2 + 2ar + 1 with discriminant 4(a^2-1)
+       |a|<1 no throat, |a|=1 TANGENCY, |a|>1 two crossings
+       the no-boundary value a = -1 sits exactly on the boundary
+(3) the flip formula, and the origin of the factor of two
+  [ok] r_flip = -1/(2a), r_crit = -a +- sqrt(a^2-1)
+       a = -1 gives 1/2 and 1, so the paper's factor of two is forced
+       by the no-boundary condition and holds for no other alpha
+(4) a = 0 has none of the three thresholds
+  [ok] a = 0 has no collision, no weight sign change on 0<r<6,
+       and a saddle that is never real, so none of the three
+       thresholds of the paper has an analogue
+(5) perturbations at a = 0
+  r       s2=+1 l=2  l=3        l=5          s2=-1 l=2  l=3        l=5       
+  0.05    131.60     236.87     460.58       -131.59    -236.87    -460.58   
+  0.3     132.89     236.63     460.58       -129.57    -236.54    -460.58   
+  1       156.56     224.05     460.96       -28.12     -195.69    -461.28   
+  2       217.43     180.92     461.45       370.92     306.48     -390.72   
+  4       321.85     114.16     426.43       67.02      83.51      167.29    
+  8       372.04     61.62      304.29       8.13       9.61       15.84     
+  [ok] on the branch carrying the tunneling sign the perturbations are
+       inverse-Gaussian at every width tested, with Dirichlet
+       perturbation data
+  [--] this is NOT a test of Yamada: he does not impose the condition,
+       and his suppression comes from giving the perturbations their own
+       initial wave function, which is the ingredient omitted here.
+  [--] which saddle the contour selects at a = 0 is also not computed.
+(6) the weight turns below r_flip at every a < 0
+    a = -0.5  weight changes sign at r = 0.4675, r_flip = 1.0000
+    a = -1    weight changes sign at r = 0.2063, r_flip = 0.5000
+    a = -1.5  weight changes sign at r = 0.1210, r_flip = 0.3333
+    a = -2    weight changes sign at r = 0.0806, r_flip = 0.2500
+    a = -3    weight changes sign at r = 0.0436, r_flip = 0.1667
+  [ok] the weight turns strictly below r_flip at every a tested, and the
+       a = -1 control returns 1 - 2^(-1/3)
+
+ASSERTIONS PASSED.
+
+===== two_sided_robin.py  (PASS, 2.0s)  Robin data at both boundaries; the saturation statement =====
+==========================================================================
+Tangency under a second boundary datum: Robin at both ends
+==========================================================================
+(1) the reduction factorizes between the two boundaries
+  [ok] S_eff(N) = S_D(N+i(r_0+r_1); A, B) + C(r_0,a_0) + C(r_1,a_1)
+       exactly, with A = -r_0(r_0+2a_0), B = -r_1(r_1+2a_1), no cross terms
+(2) the measure, with the one-boundary case as control
+  [ok] one boundary: det H = 3 i pi^2 X/(N r_0) with X = N+i r_0, so the
+       prefactor is sqrt(N)/sqrt(X) and the measure is X^{-1/2}, eq:lapseintegral
+  [ok] two boundaries: det H = Y/(N beta_0 beta_1) with Y = N+i(r_0+r_1),
+       so the measure is Y^{-1/2}, the same form with r -> r_0+r_1
+(3) A_max = a^2: the trichotomy is a saturation statement
+  [ok] A(r) = -r(r+2a) peaks at r = -a with A_max = a^2 exactly
+  [ok] for a >= 0 the vertex lies outside r>0, so sup A = 0 there and
+       the throat is never approached, whatever |a| is
+  [ok] 1-A = (1+r)^2 at a=+1 and (1-r)^2 at a=-1, so |a|=1 alone does
+       not saturate: the sign of a is fixed along with its magnitude
+  a        A_max      relation to the throat A = 1
+  -0.5     0.25       never reaches it
+  -1       1          SATURATES it, at r = 1
+  -2       4          overshoots it
+  -4       16         overshoots it
+  [ok] so a = -1 is the unique coefficient whose boundary reaches the
+       throat without passing it, which is the tangency without any
+       caustic language, and the form to argue the selection principle in
+  [ok] since B_max = a_1^2, no-boundary data at the FINAL boundary cap
+       q_f at 1; a large final universe needs Dirichlet data there, as
+       the paper uses, or |a_1| >= sqrt(q_f) = 3.162 at q_f = 10
+(4) the caustic is A=1 and B=1 only, and the ray is tangent to both
+  [ok] the four saddles are Y = +-(sqrt(A-1) +- sqrt(B-1)), so they
+       collide iff A = 1 or B = 1 and the caustic is those two lines
+  [ok] on A = B the numerator of dS_D/dY has a double root at Y = 0, but
+       it cancels the Y^2 denominator: dS_D/dY = 3pi^2(Y^2-4A+4)/2 there,
+       with critical points only at +-2 sqrt(A-1).  A = B is NOT a caustic
+  [ok] at a_0 = a_1 = -1 both 1-A and 1-B are perfect squares, so the ray
+       is tangent to A = 1 and to B = 1, hence to the whole caustic
+(5) control: the thimble machinery against the validated one-sided flow
+  r_0     theta    this file          pl_flow_general
+  0.30    0.05     +1+1               +1+1
+  0.30    -0.05    +1+1               +1+1
+  0.70    0.05     +1+1               +1+1
+  0.70    -0.05    +1+1               +1+1
+  1.20    0.05     +1+1               +1+1
+  1.20    -0.05    +1+1               +1+1
+  1.60    0.05     +1+1               +1+1
+  1.60    -0.05    +1+1               +1+1
+  [ok] with Dirichlet final data the two-sided machinery reproduces the
+       validated one-sided intersection numbers exactly, both signs of theta
+
+ASSERTIONS PASSED.
+Tangency is per-boundary, carries the same discriminant 4(a^2-1), and is
+equivalent to the boundary size saturating the de Sitter throat. That is
+a property of the Robin condition, not of the initial boundary or of the
+one-dimensional model.
+
+===== interference_window.py  (PASS, 305.4s)  the two-saddle interval and the universal Airy argument =====
+==========================================================================
+The a < -1 region: an interval of two-saddle interference
+==========================================================================
+(0) the Airy variable is the same for every member of the family
+  [ok] S_D'(X_*) = 3 pi^2 u (4q_f+u-4) / 2(q_f-1), S_D''|_0 = 0,
+       S_D'''|_0 = 12 pi^2, all free of a, so
+       zeta = (6 pi^2/hbar)^(2/3) (1-A) holds for the whole family
+  [ok] at a = -1, 1-A = (1-r)^2 = w^2, which is the form in the paper
+  [ok] (2/3)|zeta|^(3/2) equals half the two-saddle gap to 3.4e-13,
+       which is the consistency condition between the two descriptions
+(0b) |Psi| dips but does not vanish, and q_0 singles out a = -1
+  [ok] over one period at a = -2: ratio from 0.0051 to 0.2228, minimum
+       2.3 percent of the neighbouring maximum, a swing of 43 and
+       NOT a zero.  The prefactors are unequal, so exact cancellation
+       would need two conditions on two parameters.
+  [ok] q_0 at a saddle is r(q_f - N^2 + 2iaN)/(r - iN); at N = s_f - i it
+       carries a factor (a+1), so it vanishes iff a = -1, which is
+       the characterisation in sec:action.  eq:Amax gives the same
+       value from the reduction alone, so the two agree and neither is
+       the other in disguise.
+(1) A exceeds the throat value inside the window
+  [ok] A > 1 strictly inside the window, < 1 outside, zero length at a = -1
+(2) the pair is weight-degenerate there, and at equal depth
+  [ok] weights degenerate to 0.0e+00 inside, split outside, all saddles at depth -r
+(3) the common weight, and the sub-threshold at a = -sqrt(2)
+  [ok] common weight = 2 pi^2 r (3a^2+6ar+2r^2+3) inside the window
+       zeros at (-3a +- sqrt(3a^2-6))/2, real only for |a| >= sqrt(2),
+       giving a further sub-threshold at a = -sqrt(2) = -1.4142
+(4) the contour picks up BOTH members inside the window
+  a      r        theta   live   regime
+  -1.5   0.3320   +-0.05  1      outside
+  -1.5   0.4320   +-0.05  2      IN window
+  -1.5   1.5000   +-0.05  2      IN window
+  -1.5   2.5680   +-0.05  2      IN window
+  -1.5   2.6680   +-0.05  1      outside
+  -2     0.2179   +-0.05  1      outside
+  -2     0.3179   +-0.05  2      IN window
+  -2     2.0000   +-0.05  2      IN window
+  -2     3.6821   +-0.05  2      IN window
+  -2     3.7821   +-0.05  1      outside
+  -3     0.1216   +-0.05  1      outside
+  -3     0.2216   +-0.05  2      IN window
+  -3     3.0000   +-0.05  2      IN window
+  -3     5.7784   +-0.05  2      IN window
+  -3     5.8784   +-0.05  1      outside
+  [ok] two live multipliers inside the window and one outside, both
+       signs of theta, at a = -1.5, -2 and -3
+(5) the interference phase, computed two independent ways
+  [ok] interference phase from the closed form and from the exact
+       rational S_eff agree to 2.9e-14, and the difference is real,
+       which is the equal-modulus claim
+
+  oscillations of |Psi| across the window at hbar = 1:
+     a = -1.5  max phase    110.3/hbar   about   18 oscillations
+     a = -2    max phase    410.3/hbar   about   65 oscillations
+     a = -3    max phase   1786.6/hbar   about  284 oscillations
+
+ASSERTIONS PASSED.
+At a = -1 this window has zero length, so the paper never meets it.
+
+===== interference_quadrature.py  (PASS, 100.8s)  the interval is the oscillatory side of the uniform law =====
+==========================================================================
+Quadrature inside the interference window
+==========================================================================
+(1) convergence in the working precision
+  dps    |Psi|                    rel. to dps=120
+  50     9.885859852e+41          3.25e-19
+  80     9.885859852e+41          1.50e-81
+  120    9.885859852e+41          0.00e+00
+  [ok] 50 digits agrees with 120 to 3.3e-19, and 80 with 120 to 1.5e-81
+(2) suppression below the single-saddle envelope
+  |Psi| = 9.8858599e+41, envelope = 7.29705e+42, ratio = 0.13548
+  [ok] the quadrature sits well below the envelope a single saddle
+       would give, as two interfering contributions should
+(3) the window is the oscillatory side of the paper's uniform law
+  r       |Psi| quadrature   exact/quad-1  law/quad-1    zeta
+  0.28    9.646775e+27       7.89e-88      3.056e-08     -0.6
+  0.30    2.256625e+29       -1.79e-93     3.056e-08     -1.7
+  0.32    3.338695e+30       -3.30e-99     3.056e-08     -2.7
+  0.40    1.011858e+35       -1.51e-119    3.056e-08     -6.7
+  0.60    1.701745e+43       -1.26e-120    3.056e-08     -15.8
+  0.80    1.143595e+45       -1.62e-119    3.056e-08     -23.7
+  1.00    9.88586e+41        -3.64e-119    3.056e-08     -30.4
+  1.20    7.624808e+34       -7.18e-61     3.056e-08     -35.9
+  1.30    1.296217e+30       7.34e-15      3.056e-08     -38.1
+  [ok] the quadrature reproduces the exact Airy-product formula to 7e-15
+       for zeta from -0.6 to -38.1, the caustic included, so the interval
+       is the oscillatory side of the same Airy function as the transition
+       of the paper.  The uniform law is off by the same 3.056e-08 at every
+       width: that is the large-argument error of its q_f factor, and it
+       does not grow towards the caustic.
+(4) skipped; pass --scan to run it (about two minutes)
+
+ASSERTIONS PASSED.
+
+===== endpoint_regime.py  (PASS, 241.4s)  the zero-lapse endpoint and the exact upper edge =====
+==========================================================================
+The N = 0 endpoint of the half-line, and when it overtakes the saddles
+==========================================================================
+(1) the failing values are converged, so it is not precision
+  r       dps     |Psi|
+  1.50    120     6.810467187e+82
+  1.50    200     6.810467187e+82
+  1.50    300     6.810467187e+82
+  2.00    120     9.888849778e+189
+  2.00    200     9.888849778e+189
+  2.00    300     9.888849778e+189
+  [ok] identical through dps = 300 (and 400, when run), so the
+       quadrature is converged
+       and the discrepancy is not a precision artifact
+(2) the contour is a valid deformation where the gate condemned it
+  r       |Psi| (base contour) spread over 3 deformations
+  1.30    1.296217e+30         0.0e+00
+  1.50    6.810467e+82         1.6e-161
+  2.00    9.88885e+189         0.0e+00
+  [ok] descent point and final ray moved, modulus unchanged to the
+       last digit, including r = 1.5 and 2.0 (moving the turn point
+       as well leaves it unchanged too, at dps = 200)
+(3) the endpoint exponent, in closed form
+  [ok] symbolically  i S_eff(0) = -3 pi^2 q_f (q_f + 4 a r) / (2 r), exactly
+  [ok] numerically to 2.3e-15 over 16 (a, r) points, and real
+(4) above the threshold the endpoint term IS the wave function
+  r       |Psi| quadrature     |endpoint term|      ratio
+  1.50    6.810467e+82         6.811908e+82         0.99979
+  1.80    1.915694e+154        1.915542e+154        1.00008
+  2.00    9.88885e+189         9.886786e+189        1.00021
+  2.50    1.792186e+254        1.791514e+254        1.00037
+  3.00    1.179328e+297        1.178822e+297        1.00043
+  [ok] the leading endpoint term reproduces the full quadrature to
+       4e-04, so what the gate caught was a real third contribution
+(5) the threshold, as an exact quartic
+  [ok] E = S reduces exactly to
+       8 r^4 + 24 a r^3 + 12(a^2+1) r^2 + 12 a q_f r + 3 q_f^2 = 0
+
+  a       window (A>1)           q_f/4|a|       r_e (quartic)
+  -1.0    (1.0000, 1.0000)       2.5000         none      
+  -1.5    (0.3820, 2.6180)       1.6667         1.6835    
+  -2.0    (0.2679, 3.7321)       1.2500         1.3263    
+  -3.0    (0.1716, 5.8284)       0.8333         0.9868    
+  -5.0    (0.1010, 9.8990)       0.5000         0.6807    
+  [ok] quartic roots agree with a direct scan, and each sits just above
+       q_f/4|a|, where E changes sign
+(6) a = -1: the live weight is flat at 4 pi^2 and r_e is exact
+  [ok] at a = -1, r(r^2-3r+3) = (r-1)^3 + 1 and A-1 = -(r-1)^2, so
+       W_-+ = 4 pi^2 [ (r-1)^3 + 1 -+ |r-1|^3 ] and for r > 1 the
+       recessive branch is exactly 4 pi^2, flat in r
+  [ok] E(r) = 4 pi^2 solves exactly to r_e = 3 q_f^2 / (4(3 q_f - 2))
+
+  q_f       r_e (exact)    W live (r>1)     flat to      live multiplier
+  2.0       0.750000       39.478418        3.0e-12      +1+1
+  4.0       1.200000       39.478418        3.0e-12      +1+1
+  10.0      2.678571       39.478418        3.0e-12      +1+1
+  25.0      6.421233       39.478418        3.0e-12      +1+1
+  100.0     25.167785      39.478418        3.0e-12      +1+1
+
+  q_f       r         |Psi| quadrature   |endpoint term|    ratio
+  4.0       1.50      8.654911e+31       8.651784e+31       1.00036
+  4.0       2.10      2.983598e+51       2.97913e+51        1.00150
+  4.0       3.00      1.196596e+66       1.194287e+66       1.00193
+  [ok] above r_e the endpoint term alone reproduces the wave function,
+       at a = -1 as well.  The paper runs at q_f = 10, so its
+       semiclassical description is valid for r < 2.67857.
+(7) the two numbers in the table of upper edges
+  [ok] r_e = 3 q_f^2 / 4(3 q_f - 2) gives 1.2000 at q_f = 4,
+       2.67857 at q_f = 10 and 10.1695 at q_f = 40, the last being the
+       10.169 in the paper's table of upper edges
+  [ok] the two edges cross at the root of 3q^3-42q^2+72q-32 above
+       q_f = 2, namely 12.0875, which is the 12.087 in the text, and the
+       binding bound does swap across it, endpoint below and singular above
+
+ASSERTIONS PASSED.
+For a < -1 the window splits: two-saddle interference below r_e, a
+single real zero-lapse exponential above it.  At a = -1 the live weight
+is flat at 4 pi^2, so r_e = 3 q_f^2 / (4(3 q_f - 2)) = 2.67857 at q_f = 10,
+which bounds the validity of the paper and has to be stated there.
+
+===== exact_wavefunction.py  (PASS, 151.1s)  the closed-form wave function against quadrature, with phase =====
+==========================================================================
+The exact wave function of the Robin family
+==========================================================================
+(1) quadrature against e^{iC}(G_D - E), 70 digits
+        a  q_f hbar     r | rel. diff    |E/G_D|    law/|Psi| - 1
+     -1.0 10.0  1.0   0.2 | 2.49e-64     3.11e-2961 3.056e-8
+     -1.0 10.0  1.0   0.6 | 2.71e-68     7.54e-833  3.056e-8
+     -1.0 10.0  1.0   1.0 | 3.97e-67     2.49e-406  3.056e-8
+     -1.0 10.0  1.0   1.4 | 1.96e-56     2.72e-222  3.056e-8
+     -1.0 10.0  1.0   1.8 | 3.18e-46     4.84e-120  3.056e-8
+     -1.0 10.0  0.3   0.2 | 1.92e-43     1.66e-9861 2.75e-9
+     -1.0 10.0  0.3   0.6 | 2.35e-68     2.87e-2768 2.75e-9
+     -1.0 10.0  0.3   1.0 | 1.33e-46     8.24e-1347 2.75e-9
+     -1.0  3.0  1.0   0.3 | 1.28e-66     5.69e-124  2.784e-6
+     -1.0  3.0  1.0   1.0 | 2.88e-67     2.17       -0.3324
+     -1.0  3.0  1.0   1.5 | 1.12e-71     6.91e+19   -1.0
+      0.0 10.0  1.0   0.5 | 2.37e-49     2.02e-1280 3.056e-8
+     -0.5 10.0  1.0   0.5 | 1.54e-62     1.87e-1161 3.056e-8
+     -0.5 10.0  1.0   1.0 | 1.86e-61     7.09e-524  3.056e-8
+     -2.0 10.0  1.0   0.2 | 2.71e-68     2.95e-2724 3.056e-8
+     -2.0 10.0  1.0   0.3 | 2.71e-68     9.67e-1663 3.056e-8
+     -2.0 10.0  1.0   0.4 | 2.71e-68     2.16e-1132 3.056e-8
+     -2.0 10.0  1.0   0.8 | 4.43e-39     2.88e-338  3.056e-8
+     -2.0 10.0  1.0   2.0 | 6.53e-60     6.91e+207  -1.0
+     -3.0 10.0  1.0   0.1 | 8.57e-67     3.45e-5682 3.056e-8
+     -3.0 10.0  1.0   0.2 | 2.71e-68     3.18e-2492 3.056e-8
+     -3.0 10.0  1.0   0.5 | 7.9e-53      6.21e-610  3.056e-8
+    [ok] agreement to 4.4e-39 at 22 points
+(2) where the endpoint piece dominates, 260 digits
+    a = -1.0, r = 2.9: |E/G_D| = 2.3e+16, rel. diff = 1.52e-165
+    a = -2.0, r = 1.4: |E/G_D| = 5.97e+27, rel. diff = 2.03e-174
+    [ok] the identity holds with E larger than G_D by more than ten orders of magnitude
+(3) the endpoint piece is negligible at moderate width and dominant beyond the edge
+    [ok] |E/G_D| = 8.2e-1347 at a = -1, q_f = 10, r = 1; 6.9e+19 at q_f = 3, r = 1.5
+(4) the uniform law is the large-q_f form of the exact result
+    [ok] relative error 3.056e-8 at all 15 points with q_f = 10, hbar = 1 (spread 3.0e-39)
+(5) below the first crossing for a < -1 the contributing saddle is N = s_f + i u, eq:udef
+    a = -2.0, r = 0.1: |Psi/Psi_saddle - 1| = 0.000734, 0.000184, 4.61e-5 at hbar = 0.2, 0.05, 0.0125
+    a = -2.0, r = 0.2: |Psi/Psi_saddle - 1| = 0.00293, 0.000744, 0.000187 at hbar = 0.2, 0.05, 0.0125
+    a = -2.0, r = 0.25: |Psi/Psi_saddle - 1| = 0.0195, 0.0054, 0.00139 at hbar = 0.2, 0.05, 0.0125
+    a = -3.0, r = 0.05: |Psi/Psi_saddle - 1| = 0.000595, 0.000149, 3.73e-5 at hbar = 0.2, 0.05, 0.0125
+    a = -3.0, r = 0.1: |Psi/Psi_saddle - 1| = 0.00133, 0.000334, 8.37e-5 at hbar = 0.2, 0.05, 0.0125
+    a = -3.0, r = 0.15: |Psi/Psi_saddle - 1| = 0.00774, 0.00202, 0.000511 at hbar = 0.2, 0.05, 0.0125
+    [ok] one saddle, with phase and prefactor; at hbar = 0.0125 relative error spans 3.7e-5 to 1.39e-3
+
+ASSERTIONS PASSED.
+
+===== weight_normalization.py  (PASS, 0.3s)  the normalized exponent; what the sign of the weight depends on =====
+(1) the boundary weight is a Gaussian centred at q0 = -2ar with peak exp(6 pi^2 a^2 r/hbar)
+    [ok] identity holds at four coefficients and three widths
+(2) normalized leading exponent, exact formula against -2 pi^2 u^2 (3r + 2u)
+        a      r      hbar=0.02     hbar=0.005    closed form
+     -1.0    0.1       -24.0813       -24.0259       -24.0029
+     -1.0 0.2063       -12.2937       -12.2393       -12.2165
+     -1.0   0.35       -3.00644       -2.95353       -2.93127
+     -1.0    0.5     -0.0725454      -0.021601            0.0
+     -1.0    0.7       -4.17321       -4.12608       -4.10576
+     -1.0    0.9       -13.9534        -13.914       -13.8964
+     -1.0    1.3        -37.572       -37.5248       -37.5045
+     -1.0    1.8       -67.1906       -67.1361       -67.1133
+     -0.5    0.4       -9.49578       -9.44067       -9.41768
+     -0.5    1.0     -0.0794719     -0.0233336            0.0
+     -0.5    1.6       -3.55694       -3.49828        -3.4741
+     -2.0    0.1        -15.293       -15.2387        -15.216
+     -2.0   0.25     -0.0656526     -0.0198706            0.0
+     -2.0   0.26      -0.164677      -0.121865      -0.103009
+    [ok] never positive; zero only at u = 0; no zero at r = 0.2063
+(3) at fixed physical width b, where is |Psi| largest as a function of Lambda?
+    (hbar = Lambda/3, r = pi^2 Lambda b; q_f fixed in physical units)
+    b =  2.0: maximum at r = 0.50005272   (hbar there = 0.00844)
+    b =  5.0: maximum at r = 0.5000206   (hbar there = 0.00338)
+    b = 20.0: maximum at r = 0.50000418   (hbar there = 0.000844)
+
+ASSERTIONS PASSED.
+
+===== lambda_dependence.py  (PASS, 4.1s)  d ln|Psi|/d Lambda = Im V_4 and sign c_l = sign u for a <= 1 (plus a > 1 boundary) =====
+(A) G' vanishes at r_flip = -1/(2a) and changes sign there
+    a =  -0.3  r_flip = 1.6667   G'(r_flip) = -9.18e-41 G'(0.98 r_flip) = 0.006872 G'(1.02 r_flip) = -0.006117
+    a =  -0.5  r_flip = 1.0      G'(r_flip) = 0.0       G'(0.98 r_flip) = 0.03171  G'(1.02 r_flip) = -0.02841
+    a =  -1.0  r_flip = 0.5      G'(r_flip) = 0.0       G'(0.98 r_flip) = 0.2499   G'(1.02 r_flip) = -0.2306
+    a =  -2.0  r_flip = 0.25     G'(r_flip) = 0.0       G'(0.98 r_flip) = 1.893    G'(1.02 r_flip) = -1.974
+    a =  -3.0  r_flip = 0.16667  G'(r_flip) = 0.0       G'(0.98 r_flip) = 5.923    G'(1.02 r_flip) = -7.839
+    at r_flip the saddle is real and the classical solution starts at the throat, q(0) = 1
+(B) Im V_4 = (2 pi^2/3) r^2 G'(r), for any q_f
+    largest discrepancy over 3 coefficients, 4 widths, 3 final sizes: 4.04e-39
+(C) the exact |Psi| at fixed physical width, maximized over Lambda
+    a =  -0.5: maximum at r = 0.99998699   against r_flip = 1.0
+    a =  -1.0: maximum at r = 0.500003     against r_flip = 0.5
+    a =  -1.5: maximum at r = 0.33333644   against r_flip = 0.33333333
+    a =  -2.0: maximum at r = 0.25000236   against r_flip = 0.25
+(D) the quadrupole fluctuation exponent c_2 on either side of r_flip, q_f = 10
+    reference, a = -1, r = 0.3: c_2 = 159.19 (the paper quotes +159.19)
+    a =  -0.5  r_flip = 1.0000   c_2(r = 0.8000) =   +330.132   c_2(r = 1.2000) =   -364.779   (step-doubling changes: 1.7e-10, 1.9e-10)
+    a =  -1.0  r_flip = 0.5000   c_2(r = 0.4000) =   +242.335   c_2(r = 0.6000) =   -242.335   (step-doubling changes: 3.5e-10, 3.5e-10)
+    a =  -2.0  r_flip = 0.2500   c_2(r = 0.2200) =   +250.202   c_2(r = 0.2620) =   -327.859   (step-doubling changes: 3.4e-10, 1.5e-10)
+    a =  -3.0  r_flip = 0.1667   c_2(r = 0.1500) =   +242.335   c_2(r = 0.1705) =   -358.761   (step-doubling changes: 3.5e-10, 8.9e-11)
+(E) everything depends on (a, r) only through u = Im N = sqrt(D) - r
+    q(0) = 1 - u^2, q'(0) = -2iuN, Im V_4 = (2 pi^2/3) u (3 - u^2): largest discrepancy 1.1e-39
+    a =  -1.0  r = 0.400000  u = 0.2   c_2 = 242.334676
+    a =  -2.0  r = 0.218182  u = 0.2   c_2 = 242.334676
+    a =  -3.0  r = 0.150000  u = 0.2   c_2 = 242.334676
+    a =  -0.5  r = 0.685714  u = 0.2   c_2 = 242.334676
+(F) boundary of validity: |u| > 1 (a > 1, or a < -1 above r_+) has q(0) < 0 and breaks sign definiteness
+    a = 3, r = 1.5: u = 2.0000 > sqrt(3), q(0) = -3.0000, Im V_4 = -13.1595 < 0
+    a = 3: c_2(u = 2.5425 = sqrt(3+2*sqrt(3))) = -3.63e-11; c_2(2.5) = +9.769, c_2(2.6) = -13.966
+    a = -2, r = 4 > r_+ = 3.7321 (q_f = 100): u = -3.0000 < -sqrt(3), q(0) = -8.0000, Im V_4 = +118.4353 > 0
+    saddle exponent -118.4 >> endpoint exponent -25167.5; c_2 = +219.325 > 0, c_3 = -201.555 < 0
+    conjugation outside |u| <= 1: c_2(u = -2.6, a = -2, r = 4.8000) = +13.966 = -c_2(+2.6)
+
+ASSERTIONS PASSED.
+
+===== perturbation_data_general_a.py  (PASS, 13.8s)  Robin data for the modes at general a; the family at large width =====
+PART 1.  Robin data for the perturbations
+(1a) the implementation reproduces the paper at a = -1, r = 0.3 (u = 0.4), q_f = 10
+     Dirichlet c_2 = 159.19 (paper +159.19), Neumann c_2 = 113.37 (paper +113.37)
+     |beta_phi| = 0.025: c_2 at r = 0.185, 0.25, 0.34 is -97.6, +42.9, -5.6 (paper: -, +, -)
+     highest zero of c_2 at r = 0.3318 (paper: 0.332)
+(1b) at fixed beta_phi, c_ell depends on (a, r) only through u
+     u = +0.6 is reached at: a=-1.0 r=0.2000;  a=-0.5 r=0.2909;  a=-2.0 r=0.1231;  a=-3.0 r=0.0889
+     u = +0.2 is reached at: a=-1.0 r=0.4000;  a=-0.5 r=0.6857;  a=-2.0 r=0.2182;  a=-3.0 r=0.1500
+     u = -0.3 is reached at: a=-1.0 r=0.6500;  a=-0.5 r=2.2750;     (u not reached);     (u not reached)
+     (the mode problem is built from u alone, so equal u gives equal c_ell identically;
+      sec:twoparam of the paper therefore applies to every a with r -> r(u; a))
+(1c) the all-mode threshold in u, |beta_phi| = 0.025: zeros of c_ell approach u = 0 from above
+     u_*(l) for l = 2, 5, 10, 20: 0.3363, 0.0603, 0.0171, 0.0046
+     at a = -1 these are r_* = 0.332, 0.470, 0.491, 0.498 (paper: 0.332, 0.470, 0.491, 0.498)
+     at a = -0.5 the same thresholds sit at r = 0.5302, 0.8891, 0.9667, 0.9908, below r_flip = 1.0000
+     at a = -2.0 the same thresholds sit at r = 0.1898, 0.2418, 0.2478, 0.2494, below r_flip = 0.2500
+(1d) at u = 0 every harmonic is stable for a normalizable state, and unstable for the opposite sign
+     l =  2: c_l(u=0) = -8.6077 for beta_phi = -0.3i,  +8.6077 for +0.3i
+     l =  5: c_l(u=0) = -24.7690 for beta_phi = -0.3i,  +24.7690 for +0.3i
+     l = 10: c_l(u=0) = -40.8385 for beta_phi = -0.3i,  +40.8385 for +0.3i
+
+PART 2.  Large width for -1 < a < 0
+(2a) u tends to a, and the weight to -2 pi^2 a (3 - a^2)
+     a =  -0.5 r =  10.0: u - a = 0.0394     weight - limit = -0.875
+     a =  -0.5 r = 100.0: u - a = 0.00377    weight - limit = -0.0837
+     a =  -0.5 r = 1000.0: u - a = 0.000375   weight - limit = -0.00833
+         limit of the weight: 27.1414  (a = -1 gives 4 pi^2 = 39.4784)
+     a =  -0.3 r =  10.0: u - a = 0.0468     weight - limit = -1.26
+     a =  -0.3 r = 100.0: u - a = 0.00456    weight - limit = -0.123
+     a =  -0.3 r = 1000.0: u - a = 0.000455   weight - limit = -0.0123
+         limit of the weight: 17.2323  (a = -1 gives 4 pi^2 = 39.4784)
+     a =  -0.8 r =  10.0: u - a = 0.0195     weight - limit = -0.208
+     a =  -0.8 r = 100.0: u - a = 0.00181    weight - limit = -0.0193
+     a =  -0.8 r = 1000.0: u - a = 0.00018    weight - limit = -0.00192
+         limit of the weight: 37.2676  (a = -1 gives 4 pi^2 = 39.4784)
+(2b) the perturbations at the limiting saddle u = a are stable
+     a = -0.3: c_2 =  -186.694 (HH -131.595),  c_5 =  -461.799 (HH -460.582)
+     a = -0.5: c_2 =  -144.918 (HH -131.595),  c_5 =  -460.692 (HH -460.582)
+     a = -0.8: c_2 =  -132.180 (HH -131.595),  c_5 =  -460.582 (HH -460.582)
+(2c) the width r_e(a) at which the endpoint of the contour overtakes the saddle
+          a     r_flip r_e (q_f=10) r_e (q_f=40)     q_f/4|a|
+       -1.0        0.5      2.67857      10.1695          2.5
+       -0.8      0.625      3.38612      12.7497        3.125
+       -0.5        1.0      5.47068      20.4617          5.0
+       -0.3     1.6667      9.14964      34.1439        8.333
+       -0.1        5.0      27.4944      102.492         25.0
+     (a = -1, q_f = 10 reproduces the r_e = 75/28 = 2.679 of the paper)
+(2d) the two terms of the exact formula at a = -0.5, q_f = 10, on either side of r_e
+     r = 0.8 r_e = 4.3765: |E/G_D| = 8.49e-32
+     r = 0.95 r_e = 5.1971: |E/G_D| = 9.49e-9
+     r = 1.05 r_e = 5.7442: |E/G_D| = 4.85e+3
+     r = 1.2 r_e = 6.5648: |E/G_D| = 3.89e+17
+
+ASSERTIONS PASSED.
+
+===== full_line_amplitude.py  (PASS, 56.5s)  the full-line integral is Ai x Ai; dictionary to AMN Eq. (106) =====
+    a  q_f hbar     r | rel. diff    |half-line/full-line|
+ -1.0 10.0  1.0   0.2 | 4.9e-65      0.504381319093
+ -1.0 10.0  1.0   0.6 | 3.64e-69     0.504381319093
+ -1.0 10.0  1.0   1.0 | 3.71e-67     0.504381319093
+ -1.0 10.0  1.0   1.4 | 1.21e-56     0.504381319093
+ -1.0  3.0  1.0   0.3 | 2.0e-66      0.825397102373
+ -1.0  3.0  1.0   1.0 | 4.67e-67     0.825397102373
+ -1.0 10.0  0.3   0.6 | 2.78e-68     0.77459879855
+  0.0 10.0  1.0   0.5 | 1.39e-49     0.504381319093
+ -0.5 10.0  1.0   0.5 | 1.53e-62     0.504381319093
+ -0.5 10.0  1.0   1.0 | 1.75e-61     0.504381319093
+ -2.0 10.0  1.0   0.3 | 3.61e-69     0.504381319093
+ -2.0 10.0  1.0   0.8 | 3.44e-39     0.504381319093
+[ok] full line = 4 pi^(3/2) k^(-1/6) e^(-i pi/4) e^{iC} Ai(z_A) Ai(z_f), worst 3.4e-39
+
+[ok] AMN argument 3k/Lam - P_i/beta - 3 Lam/(4 beta^2) = (3/Lam)(1 - A) with P_i = 3 i a, beta = -i Lam/(2r);
+     scale (9 V_3/(8 pi G hbar Lam))^(2/3) = k^(2/3) for Lam = 3, V_3/(8 pi G) = 2 pi^2
+
+ASSERTIONS PASSED.
+
+===== mode_determinant_scan.py  (PASS, 52.1s)  zeros of the mode determinant on the two-parameter family; eq:GYscaling =====
+==========================================================================
+Determinant zeros and near-poles on the normalizable ray
+==========================================================================
+(1) exact algebraic formula eq:glclosed
+  [ok] eq:glclosed derived symbolically; Im g_l proportional to -((1-u)/(1+u))^nu sin(2 Phi_l)
+(2) high-precision ODE cross-check and non-vanishing at q_f = 10
+  [ok] eq:glclosed matches 45-digit ODE integration to 3.02e-30; min |sin(2 Phi_l(3))| = 0.0064 > 0
+       control at l = 3 conjugate q_f = 2.3246: Im g_3 = 0 and |y_3(1)| = 2.49e-32
+(3) quadrupole near-pole at |beta_phi| = 0.025
+  [ok] quadrupole near-pole at |beta_phi| = 0.025: min |y_2(1)| = 8.42e-04 at r = 0.177;
+       zeros of c_2 at r = 0.176, 0.195, 0.332
+(4) eq:GYscaling: exponent of |y_l(1)| in (1 - u^2) near u = -1
+    l =  2: -0.0020 (predicted 0.0)
+    l =  3: -0.5034 (predicted -0.5)
+    l =  5: -1.5059 (predicted -1.5)
+    l = 10: -4.0115 (predicted -4.0)
+
+ASSERTIONS PASSED.
+
+===== stable_side_scan.py  (PASS, 148.4s)  no return to instability at u < 0; the image saddle of the full line =====
+==========================================================================
+The stable side, and the full-line contour
+==========================================================================
+(1) largest c_l on the grid u < 0
+    l =  2: fixed width -2.042;  vacuum type -6.595
+    l =  3: fixed width -25.01;  vacuum type -13.33
+    l =  4: fixed width -12.42;  vacuum type -28.39
+    l =  5: fixed width -25.67;  vacuum type -52.91
+    l =  7: fixed width -28.47;  vacuum type -51.08
+    l = 10: fixed width -144.3;  vacuum type -138.1
+    l = 15: fixed width -354;  vacuum type -252.9
+    l = 20: fixed width -622.4;  vacuum type -408.2
+    l = 30: fixed width -1234;  vacuum type -858.8
+    l = 40: fixed width -1859;  vacuum type -1534
+    [ok] c_l < 0 everywhere on the grid
+(2) the image saddle -conj(N)
+    u = +0.4, l = 2: iS/phi^2 = 159.189238 -143.254442i at N,  159.189238 +143.254442i at -conj(N)
+    u = +0.4, l = 5: iS/phi^2 = 461.030531 -223.779583i at N,  461.030531 +223.779583i at -conj(N)
+    u = -0.4, l = 2: iS/phi^2 = -159.189238 -143.254442i at N,  -159.189238 +143.254442i at -conj(N)
+    u = -0.4, l = 5: iS/phi^2 = -461.030531 -223.779583i at N,  -461.030531 +223.779583i at -conj(N)
+    u = +0.8, l = 2: iS/phi^2 = 132.179522 -131.815207i at N,  132.179522 +131.815207i at -conj(N)
+    u = +0.8, l = 5: iS/phi^2 = 460.581711 -230.288509i at N,  460.581711 +230.288509i at -conj(N)
+    u = -0.2, l = 2: iS/phi^2 = -242.334676 -196.847573i at N,  -242.334676 +196.847573i at -conj(N)
+    u = -0.2, l = 5: iS/phi^2 = -459.016463 -143.621799i at N,  -459.016463 +143.621799i at -conj(N)
+    [ok] same exponent, opposite phase
+
+ASSERTIONS PASSED.
+
+===== swept_zeros.py  (PASS, 0.9s)  determinant zeros crossed by the contour deformation, from the sweep output =====
+==========================================================================
+Determinant zeros crossed by the deformation of the lapse contour
+==========================================================================
+(1) pairs with a crossed zero above the saddle: 111 of 132
+    0.00 <= r <= 0.16: largest excess between 16.9 and 26.3
+    0.79 <= r <= 0.95: largest excess between 8.1 and 14.5
+    1.05 <= r <= 1.46: largest excess between 17.1 and 21.4
+    [ok] none crossed at r = 1/2; excess below one at r = 0.39, 0.46; above 47 for r >= 1.49
+(2) three crossed zeros, re-derived here
+    r = 0.08081, l = 2: N = 2.9035+0.0702i, |y|/|y(N+0.02)| = 2.7e-12, Re F = +0.821 (saddle -21.842), winding 1
+    r = 0.20000, l = 3: N = 2.9404+0.0652i, |y|/|y(N+0.02)| = 5.3e-12, Re F = +9.200 (saddle -0.947), winding 1
+    r = 1.20000, l = 3: N = 3.0253-0.1755i, |y|/|y(N+0.02)| = 1.7e-11, Re F = +56.588 (saddle +39.478), winding -1
+    [ok] each is a zero of the determinant, inside the deformation cycle, with Re F above the saddle
+
+ASSERTIONS PASSED.
+
+===== direct_one_loop.py  (PASS, 38.2s)  the one-loop lapse integral evaluated directly for the quadrupole; tab:direct =====
+(1) half-line integral / saddle-point value, r = 0.70, two quadrupole amplitudes
+    phi(0) = 0,     hbar = 1.0: 9.73
+    phi(0) = 0,     hbar = 0.5: 16.09
+    fixed b = 1  , hbar = 1.0: 1.178
+    fixed b = 1  , hbar = 0.5: 1.075
+    vacuum g = 0.3, hbar = 1.0: 8.557
+    vacuum g = 0.3, hbar = 0.5: 12.013
+    [ok] governed by the saddle for b = 1; not for phi(0) = 0 nor for gamma = 0.3
+(2) tab:direct, from the census output
+    [ok] 42 entries; fixed width: 8 values of b at 6 widths in (1/2, 1), no crossed zero above the saddle
+(2b) l = 3 and l = 5 at r = 0.70, from the census output
+    l = 3  Dirichlet       no zero enclosed
+    l = 3  fixed b=0.01    no zero enclosed
+    l = 3  fixed b=0.025   largest excess +0.48
+    l = 3  fixed b=0.05    largest excess +0.25
+    l = 3  fixed b=0.1     largest excess +0.17
+    l = 3  fixed b=0.3     largest excess +0.12
+    l = 3  fixed b=1       largest excess +0.11
+    l = 3  fixed b=3       largest excess +0.10
+    l = 3  fixed b=10      largest excess +0.10
+    l = 3  vacuum g=0.3    largest excess -3.34
+    l = 3  vacuum g=1      largest excess -6.31
+    l = 3  vacuum g=3      largest excess -0.00
+    l = 5  Dirichlet       largest excess +2.59
+    l = 5  fixed b=0.01    largest excess -0.01
+    l = 5  fixed b=0.025   largest excess -0.36
+    l = 5  fixed b=0.05    largest excess -0.39
+    l = 5  fixed b=0.1     largest excess -0.40
+    l = 5  fixed b=0.3     largest excess -0.41
+    l = 5  fixed b=1       largest excess -0.41
+    l = 5  fixed b=3       largest excess -0.41
+    l = 5  fixed b=10      largest excess -0.41
+    l = 5  vacuum g=0.3    largest excess +3.12
+    l = 5  vacuum g=1      largest excess -4.99
+    l = 5  vacuum g=3      largest excess -0.55
+    [ok] gamma = 1 below the saddle at l = 2, 3, 5 (5.90, 6.31, 4.99); every fixed width b >= 0.025 above it at l = 3
+(2c) r = 1.2: the factor P vanishes at the Hartle-Hawking saddle, as a power
+    phi(0) = 0    |P|^2 at distance 1e-2, 1e-3, 1e-4: 4.10e-03 4.04e-05 4.44e-07   exponents 2.01 1.96
+    fixed b = 1   |P|^2 at distance 1e-2, 1e-3, 1e-4: 9.90e-03 2.26e-04 2.77e-06   exponents 1.64 1.91
+    vacuum g = 1  |P|^2 at distance 1e-2, 1e-3, 1e-4: 8.01e-03 7.86e-04 7.93e-05   exponents 1.01 1.00
+    [ok] the saddle-point value I_0 P^g is zero for r > 1; the thimble integral is suppressed by a power of hbar
+    r = 1.2, b = 1, hbar = 1: |I_line/I_thimble| = 4.5e15 (4.502e+15)
+(3) the crossed zero for phi(0) = 0 at r = 0.70
+    N = 3.1616-0.1501i, |y/y'| = 1.8e-16, winding -1, Re F excess +0.264
+    [ok]
+
+ASSERTIONS PASSED.
+
+===== large_l_zeros.py  (PASS, 2.1s)  asymptotic high-multipole obstruction and exact excess limit 2 pi^2 u^2(3r+2u) =====
+==========================================================================
+Asymptotic one-loop obstruction at large multipole (sec:largelzeros)
+==========================================================================
+(1) Symbolic proof identities (eq:N0 -- eq:quantization)
+    [ok] eq:c0general, Maximum Principle bounds, eq:transversal, eq:robinzero, eq:quantization
+(2) Conformal scalar escape (m = 0, xi = 1/6 in conformal vacuum)
+    [ok] q^(1/2) chi = exp(-i (n+1) eta) solves the off-shell conformal scalar ODE identically
+(3) Universal upper bound & large-l convergence (eq:largelexcess)
+    r = 0.70, gamma = 1, l =   5: max enclosed excess = -4.99 (exact -4.9856 < 4.11)
+    r = 0.70, gamma = 1, l =  20: max enclosed excess = +1.54 (exact +1.5362 < 4.11)
+    r = 0.70, gamma = 1, l =  80: max enclosed excess = +3.51 (exact +3.5148 < 4.11)
+    r = 0.70, gamma = 1, l = 320: max enclosed excess = +4.07 (exact +4.0660 < 4.11)
+    limit 2 pi^2 u^2 (3 r + 2 u) at r = 0.70: 4.11 (4.105755)
+    r = 0.70, dir(0), l = 80: max enclosed excess = +4.04 (bound 4.11)
+    r = 0.70, b  (0.01), l = 80: max enclosed excess = +3.81 (bound 4.11)
+    r = 0.70, b  (1), l = 80: max enclosed excess = +3.79 (bound 4.11)
+    r = 1.20, vac(1), l = 80: max enclosed excess = +28.29 (bound 31.58)
+    r = 0.29, vac(1), l = 80: max enclosed excess = +5.86 (bound 5.95)
+    a = -0.5, r = 1.50, vac(1): excess = +1.79 (l=80) -> +2.53 (l=320), bound 2.57
+    a = 0, r = 0.50, l = 2: found 18 accumulating zeros, reaching +20.44 -> 20.63
+
+ALL LARGE-L OBSTRUCTION ASSERTIONS PASSED.
+
+===== initial_state_criterion.py  (PASS, 22.0s)  arbitrary data for the modes: the sign of u decides the high multipoles =====
+==========================================================================
+Arbitrary initial data for the modes: sign c_l against sign u
+==========================================================================
+   l    u      sign c != sign u   predicted by the formula   formula wrong (|ln|T|| > 1)
+    2  +0.30          1 / 400                1                       0
+    2  +0.10         19 / 400               18                       0
+    2  +0.03         56 / 400               53                       0
+    2  -0.03         62 / 400               59                       0
+    2  -0.10         28 / 400               28                       0
+    2  -0.30          2 / 400                2                       0
+    3  +0.30          0 / 400                0                       0
+    3  +0.10         13 / 400               12                       0
+    3  +0.03         47 / 400               47                       0
+    3  -0.03         52 / 400               51                       0
+    3  -0.10         21 / 400               20                       0
+    3  -0.30          0 / 400                0                       0
+    5  +0.30          0 / 400                0                       0
+    5  +0.10          3 / 400                3                       0
+    5  +0.03         38 / 400               38                       0
+    5  -0.03         41 / 400               40                       0
+    5  -0.10          6 / 400                6                       0
+    5  -0.30          0 / 400                0                       0
+   10  +0.30          0 / 400                0                       0
+   10  +0.10          0 / 400                0                       0
+   10  +0.03         21 / 400               21                       0
+   10  -0.03         16 / 400               16                       0
+   10  -0.10          3 / 400                3                       0
+   10  -0.30          0 / 400                0                       0
+   20  +0.30          0 / 400                0                       0
+   20  +0.10          0 / 400                0                       0
+   20  +0.03          5 / 400                5                       0
+   20  -0.03          3 / 400                3                       0
+   20  -0.10          0 / 400                0                       0
+   20  -0.30          0 / 400                0                       0
+   40  +0.30          0 / 400                0                       0
+   40  +0.10          0 / 400                0                       0
+   40  +0.03          0 / 400                0                       0
+   40  -0.03          0 / 400                0                       0
+   40  -0.10          0 / 400                0                       0
+   40  -0.30          0 / 400                0                       0
+  [ok] 437 exceptions in 14400 cases, 426 of them predicted; none where |ln|T|| > 1;
+       they die out with l at every u
+
+ASSERTIONS PASSED.
+
+===== vacuum_state_modes.py  (PASS, 93.2s)  the conformal vacuum for the modes: one threshold per harmonic, u_* > 0 =====
+==========================================================================
+The conformal vacuum as the initial state of the modes
+==========================================================================
+(1) Dirichlet: c_2(0.4) = 159.19, c_2(-0.4) = -159.19
+(2,3) one sign change per harmonic; u_*(l)
+     gamma   l=2       l=3       l=5       l=10      l=20      l=40      
+       0.3   0.1099    0.0801    0.0524    0.0283    0.0148    0.0076    
+       1.0   0.4690    0.4017    0.3182    0.2174    0.1395    0.0854    
+       3.0   0.1207    0.0888    0.0584    0.0316    0.0165    0.0085    
+     [ok] exactly one sign change each, positive, decreasing, as in tab:vacuum
+(4) independence of q_f, gamma = 1
+     l =  2: u_* = 0.4690 at q_f = 10, 0.4690 at q_f = 40
+     l =  3: u_* = 0.4017 at q_f = 10, 0.4017 at q_f = 40
+     l =  5: u_* = 0.3182 at q_f = 10, 0.3182 at q_f = 40
+     l = 10: u_* = 0.2174 at q_f = 10, 0.2174 at q_f = 40
+(5) the Liouville-Green matching
+     gamma   l    numerical  leading    next order  eq:vacgamma
+       1.0    5   0.31819    0.29920    0.31662     nan
+       1.0   10   0.21739    0.20883    0.21709     nan
+       1.0   20   0.13950    0.13575    0.13945     nan
+       1.0   40   0.08542    0.08379    0.08542     nan
+       1.0   80   0.05059    0.04987    0.05059     nan
+       0.3    5   0.05237    0.05242    0.05237     0.05232
+       0.3   10   0.02826    0.02827    0.02826     0.02826
+       0.3   20   0.01476    0.01476    0.01476     0.01476
+       0.3   40   0.00755    0.00755    0.00755     0.00755
+       0.3   80   0.00382    0.00382    0.00382     0.00382
+       3.0    5   0.05838    0.05670    0.05836     0.05858
+       3.0   10   0.03161    0.03133    0.03160     0.03164
+       3.0   20   0.01652    0.01648    0.01652     0.01652
+       3.0   40   0.00845    0.00845    0.00845     0.00846
+       3.0   80   0.00428    0.00428    0.00428     0.00428
+     [ok] next order within 1.5e-4 for l >= 40; leading order within 2.5 percent
+(6) the inverse Gaussian is the mirror image
+     [ok] c_l(u; gamma) = -c_l(-u; -gamma)
+(7) symbolic proof of threshold uniqueness (eq:dvactau)
+     [ok] eq:dvactau verified symbolically; unique root for gamma >= 1 and 0 < gamma <= ell/L;
+          3 crossings confirmed inside (ell/L, 1) at l = 2, gamma = 0.80
+
+ASSERTIONS PASSED.
+
+===== scalar_sector.py --scan  (PASS, 1352.4s)  the supremum-of-crossings table =====
+==========================================================================
+Scalar perturbations on the Robin family
+==========================================================================
+(1) the action and the mode equation, symbolically
+  [ok] scalar action = (1/2)N[q^2 chidot^2/N^2 - n(n+2)chi^2 - m^2 q chi^2]
+  [ok] massless scalar harmonic n == tensor mode l = n
+  [ok] mode equation (q^2 y')' = -Nbar^2[n(n+2) + m^2 q] y
+  [ok] Frobenius exponents n/2, -(n+2)/2, independent of m
+(2) the scalar harmonic problem is the tensor problem
+  [ok] scalar(n) = tensor(l=n)/(2 pi^2) at matched kappa, worst 2.6e-12
+(3) antisymmetry, massless and massive
+  [ok] c_n(1-r) = -c_n(r) for n = 1,2,3,5,10 and m^2 = 0,1,2,4,10
+       worst residual 1.9e-15; c_n(1/2) = 0 in every case
+       both are IDENTITIES, not measurements: under r -> 1-r the saddle
+       and background map to their own conjugates, and conjugation
+       commutes exactly with the arithmetic of any integrator, while at
+       r = 1/2 the background is real so Re[i S] vanishes.  The residual
+       above measures this implementation, not the claim.  What needs
+       computing is check_unique_crossing() below.
+(3b) the crossing at r = 1/2 is the only one on the V-branch
+  [ok] exactly one sign change on the V-branch, bracketing r = 1/2,
+       for n = 1,2,3,5,10 at m^2 = 0,1,2,4,10 with phi(0) = 0
+       (bracket width 0.020), and the frozen value above r = 1 is
+       negative at every harmonic, so the family has no other crossing
+(4) the homogeneous mode n = 0
+  [ok] n=0 antisymmetric, c_0(1/2) = 0, closed form verified
+  [ok] n=0 refuses y(0)=0 where qbar(0)=0 (branches s = 0, -1)
+(5) the Hartle-Hawking closed form
+  [ok] c_n^HH = -(1/2) n(n+1)(n+2) q_f/(q_f+n(n+2)), worst 6.7e-13
+       verified at n = 1,2,3,5,10 and q_f = 4,10,40 (n=1 is new)
+(6) the quadrupole on the physical ray, and the correction
+  [ok] c_2 on the ray at |bphi|=0.025 has 3 sign changes:
+       near-pole 0.1770, zero 0.1950, zero 0.3310
+  [ok] for l=2 at THIS width the threshold is the last one, 0.3318,
+       which is above rstar 0.2063.  two_param_scan.py reports
+       min(zeros) = 0.195, a return to instability, not a
+       stabilisation threshold.  Other harmonics and other widths do
+       cross below rstar; see scan_ray().
+(7) the all-harmonic threshold
+
+  all-harmonic threshold on the physical ray, q_f = 10
+  |bphi|     n    last cross   #changes  < rstar?
+  0          1    0.50000      1         no
+  0          2    0.50000      1         no
+  0          3    0.50000      1         no
+  0          5    0.50000      1         no
+  0          10   0.50000      1         no
+  0          20   0.50000      1         no
+    -> sup_n r_n = 0.50000   (rstar = 0.2063, ratio 2.42)
+  0.01       1    0.40013      1         no
+  0.01       2    0.39287      1         no
+  0.01       3    0.37873      1         no
+  0.01       5    0.38529      3         no
+  0.01       10   0.47715      1         no
+  0.01       20   0.49413      1         no
+    -> sup_n r_n = 0.49413   (rstar = 0.2063, ratio 2.40)
+  0.025      1    0.24784      1         no
+  0.025      2    0.33184      3         no
+  0.025      3    0.42477      1         no
+  0.025      5    0.46983      1         no
+  0.025      10   0.49146      1         no
+  0.025      20   0.49769      1         no
+    -> sup_n r_n = 0.49769   (rstar = 0.2063, ratio 2.41)
+  0.026      1    0.23874      1         no
+  0.026      2    0.34456      3         no
+  0.026      3    0.42835      1         no
+  0.026      5    0.47108      1         no
+  0.026      10   0.49179      1         no
+  0.026      20   0.49778      1         no
+    -> sup_n r_n = 0.49778   (rstar = 0.2063, ratio 2.41)
+  0.042      1    0.13692      1         YES
+  0.042      2    0.41928      3         no
+  0.042      3    0.45840      1         no
+  0.042      5    0.48252      1         no
+  0.042      10   0.49495      1         no
+  0.042      20   0.49863      1         no
+    -> sup_n r_n = 0.49863   (rstar = 0.2063, ratio 2.42)
+  0.1        1    0.41292      3         no
+  0.1        2    0.46799      1         no
+  0.1        3    0.48302      1         no
+  0.1        5    0.49275      1         no
+  0.1        10   0.49789      1         no
+  0.1        20   0.49942      1         no
+    -> sup_n r_n = 0.49942   (rstar = 0.2063, ratio 2.42)
+  1          1    0.49155      1         no
+  1          2    0.49683      1         no
+  1          3    0.49831      1         no
+  1          5    0.49928      1         no
+  1          10   0.49979      1         no
+  1          20   0.49994      1         no
+    -> sup_n r_n = 0.49994   (rstar = 0.2063, ratio 2.42)
+  10         1    0.49916      1         no
+  10         2    0.49968      1         no
+  10         3    0.49983      1         no
+  10         5    0.49993      1         no
+  10         10   0.49998      1         no
+  10         20   0.49999      1         no
+    -> sup_n r_n = 0.49999   (rstar = 0.2063, ratio 2.42)
+
+  harmonics that individually cross BELOW rstar = 0.2063:
+    |bphi| = 0.042    n = 1   r_n = 0.13692
+  These do not lower sup_n r_n, which is the threshold that
+  smoothness requires.  Lower harmonics travel further, as the
+  WKB scaling l|1-2r| >~ 1 predicts.
+  sup_n r_n over the whole scan: min 0.49413, max 0.50000
+
+ASSERTIONS PASSED.
+Conclusion: the flip at betatilde_c/2 is a property of the background,
+not of the tensor sector.  It holds for scalar harmonics of any mass,
+including n = 0 and n = 1, which lie outside the tensor range.
+
+===== interference_quadrature.py --scan  (PASS, 1180.6s)  the oscillation and its measured period =====
+==========================================================================
+Quadrature inside the interference window
+==========================================================================
+(1) convergence in the working precision
+  dps    |Psi|                    rel. to dps=120
+  50     9.885859852e+41          3.25e-19
+  80     9.885859852e+41          1.50e-81
+  120    9.885859852e+41          0.00e+00
+  [ok] 50 digits agrees with 120 to 3.3e-19, and 80 with 120 to 1.5e-81
+(2) suppression below the single-saddle envelope
+  |Psi| = 9.8858599e+41, envelope = 7.29705e+42, ratio = 0.13548
+  [ok] the quadrature sits well below the envelope a single saddle
+       would give, as two interfering contributions should
+(3) the window is the oscillatory side of the paper's uniform law
+  r       |Psi| quadrature   exact/quad-1  law/quad-1    zeta
+  0.28    9.646775e+27       7.89e-88      3.056e-08     -0.6
+  0.30    2.256625e+29       -1.79e-93     3.056e-08     -1.7
+  0.32    3.338695e+30       -3.30e-99     3.056e-08     -2.7
+  0.40    1.011858e+35       -1.51e-119    3.056e-08     -6.7
+  0.60    1.701745e+43       -1.26e-120    3.056e-08     -15.8
+  0.80    1.143595e+45       -1.62e-119    3.056e-08     -23.7
+  1.00    9.88586e+41        -3.64e-119    3.056e-08     -30.4
+  1.20    7.624808e+34       -7.18e-61     3.056e-08     -35.9
+  1.30    1.296217e+30       7.34e-15      3.056e-08     -38.1
+  [ok] the quadrature reproduces the exact Airy-product formula to 7e-15
+       for zeta from -0.6 to -38.1, the caustic included, so the interval
+       is the oscillatory side of the same Airy function as the transition
+       of the paper.  The uniform law is off by the same 3.056e-08 at every
+       width: that is the large-argument error of its q_f factor, and it
+       does not grow towards the caustic.
+(4) the oscillation and its period
+  ratio |Psi|/envelope over r in [1.0000, 1.0384], dps=120
+     r = 1.0000   0.13548
+     r = 1.0048   0.03388
+     r = 1.0096   0.18191
+     r = 1.0144   0.21919
+     r = 1.0192   0.12425
+     r = 1.0240   0.04477
+     r = 1.0288   0.18635
+     r = 1.0336   0.21670
+     r = 1.0384   0.11895
+  minima at r = ['1.0036', '1.0228']
+  measured period 0.01920, analytic 0.01888 at r = 1.0132, difference 1.7%
+  [ok] the oscillation is present and its period is the predicted one,
+       to within the 6% resolution of the grid
+
+ASSERTIONS PASSED.
+
+===== determinant_zero_census.py --gate  (PASS, 34.6s)  the K-stability gate on the census =====
+==========================================================================
+Exact causal-contour crossings (eq:causalcross) and zero simplicity
+==========================================================================
+  [ok] Im q(t;N) = N r (t-1)(N^2 + 2r - q_f)/(N^2 + r^2); real parabola proved
+  [ok] l =  2: k = 1 at r = 0.46002 (N = 3.01330, |y_cf| = 7.0e-17);  3 crossings in r >= 0.05
+  [ok] l =  3: k = 1 at r = 0.79118 (N = 2.90132, |y_cf| = 4.0e-17);  5 crossings in r >= 0.05
+  [ok] l =  5: k = 1 at r = 1.48923 (N = 2.64982, |y_cf| = 3.5e-17);  8 crossings in r >= 0.05
+  [ok] l = 10: k = 1 at r = 2.87324 (N = 2.06241, |y_cf| = 1.5e-16); 16 crossings in r >= 0.05
+  [ok] small-r accumulation, r_{l,1} -> q_f/2, mpmath ODE check, and min |F| off-parabola = 4.11e-03
+  l    r          N_b        |y|          |dy/dN|      order
+  2    0.08081    3.13662    6.93e-07     6.3103e-02   simple
+  2    0.15942    3.11146    9.35e-07     9.2243e-02   simple
+  2    0.46002    3.01330    1.23e-06     1.7739e-01   simple
+  3    0.08932    3.13391    2.91e-07     5.7652e-02   simple
+  3    0.14671    3.11554    5.96e-07     7.6321e-02   simple
+  3    0.28537    3.07071    9.50e-07     1.1423e-01   simple
+  3    0.79118    2.90132    3.92e-07     2.3008e-01   simple
+  5    0.31534    3.06093    2.77e-07     1.0820e-01   simple
+  5    0.59201    2.96917    8.51e-07     1.6741e-01   simple
+  5    1.48923    2.64982    1.40e-06     3.3933e-01   simple
+  10   0.55696    2.98095    6.44e-07     1.4864e-01   simple
+  10   0.85184    2.88033    3.41e-07     2.0524e-01   simple
+  10   1.45130    2.66409    1.13e-06     3.1396e-01   simple
+  [ok] every crossing is a SIMPLE zero, |dy/dN| in [0.058, 0.34]
+       with g_l = 2(l+3)(l-1) TT harmonics on S^3, y_l^{-g_l/2} has a pole of order (l+3)(l-1)
+
+ASSERTIONS PASSED.
+
+===== claimmap.py  (PASS, 0.2s)  README's claim map matches the paper's labels =====
+Every reference to the paper in the code is an existing label.
+
+===== mutation_test.py --check  (PASS, 0.1s)  every mutant has a unique target =====
+All 14 mutation targets occur exactly once.

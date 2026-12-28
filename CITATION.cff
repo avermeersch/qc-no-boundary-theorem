@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+title: >-
+  Saddle-point stability and one-loop obstructions in Lorentzian quantum cosmology:
+  code and verification suite
+message: >-
+  If you use this software or its committed results, please cite both the
+  software and the paper it accompanies.
+type: software
+authors:
+  - family-names: Vermeersch
+    given-names: Aaron
+    email: aaron.vermeersch@egen.ai
+    affiliation: Egen AI
+abstract: >-
+  Reproduction scripts and an assertion-based verification suite for a study of
+  Robin initial data in Lorentzian minisuperspace quantum cosmology, which
+  shows that the sign of the imaginary part of the lapse at the contributing
+  saddle decides both the stability of the perturbations and the dependence
+  of the weight on the cosmological constant. The code
+  derives the reduction of the Robin lapse integral to Dirichlet form, checks
+  the closed-form wave function of the family against quadrature, computes
+  Picard-Lefschetz intersection numbers, establishes the dependence of the
+  weight on the cosmological constant and the stability threshold of the
+  perturbations, tests the criterion against arbitrary initial
+  perturbation states, locates the zeros of the fluctuation determinants in the
+  complex lapse plane, and verifies the high-multipole obstruction theorem for
+  one-loop saddle-point dominance. Every closed-form
+  claim in the accompanying paper is asserted symbolically rather than printed,
+  and verify.py runs the whole suite.
+license: MIT
+repository-code: 'https://github.com/avermeersch/qc-no-boundary-theorem'
+keywords:
+  - quantum cosmology
+  - no-boundary proposal
+  - Lorentzian path integral
+  - Picard-Lefschetz theory
+  - resurgence
+  - minisuperspace
+  - Robin boundary conditions
+preferred-citation:
+  type: article
+  title: >-
+    Saddle-point stability and one-loop obstructions in Lorentzian quantum cosmology
+  authors:
+    - family-names: Vermeersch
+      given-names: Aaron
+      affiliation: Egen AI
+  year: 2026
+  journal: 'FILL: journal once accepted'
